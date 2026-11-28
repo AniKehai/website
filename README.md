@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <img src="./public/icon.svg" width="64" height="auto" alt="AniKehai Logo">
+  <h1 align="center">AniKehai Website</h1>
+  <p align="center">The official minimalist landing page, installation guide, and feature showcase for the AniKehai browser extension.</p>
 
-## Getting Started
+  <p align="center">
+    <img src="https://img.shields.io/github/stars/AniKehai/extension?style=flat" alt="GitHub Stars">
+    <img src="https://img.shields.io/github/v/release/AniKehai/extension?style=flat&labelColor=808080" alt="Version">
+    <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="License">
+  </p>
+</div>
 
-First, run the development server:
+## About
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This repository contains the source code for the official **AniKehai** website. Built to match the sleek, dark, minimalist aesthetic of the extension itself, it acts as a central hub for users to:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Learn about features (Live Rich Presence, zero overhead, mobile support, cover art).
+- Access step-by-step installation guides tailored to their detected browser (Firefox, Chrome, Android / Kiwi Browser).
+- Explore supported anime streaming platforms with direct links and favicons.
+- Inspect a live interactive Discord profile card simulation demonstrating real-time playback and pause states.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## License
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Distributed under the [MIT License](https://github.com/AniKehai/extension/blob/main/LICENSE).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<p align="center">Made with ❤️ by Minkxx</p>
