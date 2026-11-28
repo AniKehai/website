@@ -21,7 +21,10 @@
     "linter": {
         "enabled": true,
         "rules": {
-            "preset": "recommended"
+            "preset": "recommended",
+            "a11y": {
+                "noSvgWithoutTitle": "off"
+            }
         },
         "domains": {
             "next": "recommended",
