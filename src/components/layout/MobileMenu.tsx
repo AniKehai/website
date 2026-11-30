@@ -1,36 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { FaDiscord, FaGithub, FaXmark } from "react-icons/fa6";
+import { FaXmark } from "react-icons/fa6";
 import { NavLink } from "@/components/layout/NavLink";
+import { NAV_ACTIONS, NAV_LINKS } from "@/constants";
 
 interface MobileMenuProps {
     isOpen: boolean;
     onClose: () => void;
 }
-
-const MOBILE_LINKS = [
-    { href: "/", label: "Home" },
-    { href: "/sites", label: "Supported Sites (13)" },
-    { href: "/troubleshooting", label: "Troubleshooting" },
-    { href: "/changelog", label: "Changelog" },
-    { href: "/about", label: "About" },
-    { href: "/faq", label: "FAQ" },
-];
-
-const MOBILE_ACTIONS = [
-    {
-        href: "https://discord.gg/w9Q7YUrzpn",
-        label: "Discord",
-        icon: FaDiscord,
-    },
-    {
-        href: "https://github.com/anikehai/extension",
-        label: "GitHub",
-        icon: FaGithub,
-    },
-    { href: "/install", label: "Install", icon: undefined },
-];
 
 export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
     if (!isOpen) return null;
@@ -38,7 +16,7 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
     return (
         <div className="fixed inset-0 z-50 bg-surface backdrop-blur-xl">
             {/* Close header bar */}
-            <div className="h-15 border-b border-on-surface-variant/10 flex items-center justify-between px-6">
+            <div className="h-15 border-b border-on-surface-variant/20 flex items-center justify-between px-6">
                 <span className="font-sans font-semibold text-on-surface">
                     Menu
                 </span>
@@ -59,7 +37,7 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
                 {/* Navigation links */}
                 <div className="space-y-3">
-                    {MOBILE_LINKS.map((link) => (
+                    {NAV_LINKS.map((link) => (
                         <NavLink
                             key={link.href}
                             {...link}
@@ -70,8 +48,8 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 </div>
 
                 {/* Actions */}
-                <div className="space-y-3 pt-4 border-t border-on-surface-variant/10">
-                    {MOBILE_ACTIONS.map((action) => (
+                <div className="space-y-3 pt-4 border-t border-on-surface/20">
+                    {NAV_ACTIONS.map((action) => (
                         <Link
                             key={action.href}
                             href={action.href}

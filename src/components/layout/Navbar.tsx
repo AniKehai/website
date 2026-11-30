@@ -3,34 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FaDiscord, FaGithub } from "react-icons/fa6";
 import { ActionButton } from "@/components/layout/ActionButton";
 import { HamburgerButton } from "@/components/layout/HamburgerButton";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLink } from "@/components/layout/NavLink";
-
-const NAV_LINKS = [
-    { href: "/", label: "Home" },
-    { href: "/sites", label: "Supported Sites (13)" },
-    { href: "/troubleshooting", label: "Troubleshooting" },
-    { href: "/changelog", label: "Changelog" },
-    { href: "/about", label: "About" },
-    { href: "/faq", label: "FAQ" },
-];
-
-const NAV_ACTIONS = [
-    {
-        href: "https://discord.gg/w9Q7YUrzpn",
-        label: "Discord",
-        icon: FaDiscord,
-    },
-    {
-        href: "https://github.com/anikehai/extension",
-        label: "GitHub",
-        icon: FaGithub,
-    },
-    { href: "/install/chrome", label: "Install", icon: undefined },
-];
+import { NAV_ACTIONS, NAV_LINKS } from "@/constants";
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
