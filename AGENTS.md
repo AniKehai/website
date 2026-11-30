@@ -20,7 +20,8 @@ You are building the **AniKehai** web application with **Next.js (App Router)**,
 - **Language:** TypeScript with `"strict": true`. Never use `any`; define explicit interfaces in `src/types/` for supported anime sites, browser install targets, changelog releases, and FAQ items.
 - **Styling:** Tailwind CSS using semantic design tokens from `DESIGN.md` (`bg-surface`, `text-on-surface`, `bg-surface-container-low`, `bg-surface-container`, `bg-surface-discord`, `text-on-surface-variant`, `border-outline`, `bg-primary`, `text-on-primary`, `text-accent`, `text-success`). Avoid hardcoded hex values in JSX except inside the Discord Rich Presence card when preserving native Discord contrast.
 - **Fonts:** Load `Plus_Jakarta_Sans`, `Geist`, and `Geist_Mono` via `next/font/google` in `src/app/layout.tsx` and attach CSS variables (`--font-display`, `--font-sans`, `--font-mono`). Apply `tabular-nums` to all timers, episode progress counters, and version badges.
-- **Images & Icons:** Store static raster assets (mascot logo, anime cover art, avatar) in `public/images/` and render with `next/image`. Use `lucide-react` or inline SVGs for UI, browser, and anime-site icons.
+- **Images & Icons:** Store static raster assets (mascot logo, anime cover art, avatar) in `public/images/` and render with `next/image`. Use `react-icons` (e.g., `FaIcon`, `SiIcon`, `FiIcon`, `BiIcon`, `MdIcon`, `TbIcon`, `GiIcon`, `IoIcon`) for UI and browser icons. For anime-site icons, leave the icon path as an empty string — icons will be added later. Do **not** fetch icons from Figma designs — always use the equivalent from `react-icons`.
+- **Navigation:** Use `Link` from `next/link` for all internal navigation. Do **not** use raw `<a>` anchor tags for routes within the application.
 
 ---
 
