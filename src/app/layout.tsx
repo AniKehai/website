@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 
 const display = Plus_Jakarta_Sans({
     variable: "--font-pjs",
@@ -32,7 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             lang="en"
             className={`${display.className} ${geistSans.className} ${geistMono.className} h-full antialiased`}
         >
-            <body className="min-h-full flex flex-col">{children}</body>
+            <body className="min-h-full flex flex-col">
+                <Navbar />
+                {children}
+                <Footer />
+            </body>
         </html>
     );
 }
