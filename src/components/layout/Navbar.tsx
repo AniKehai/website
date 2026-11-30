@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { FaDiscord, FaGithub } from "react-icons/fa6";
 import { ActionButton } from "@/components/layout/ActionButton";
+import { HamburgerButton } from "@/components/layout/HamburgerButton";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLink } from "@/components/layout/NavLink";
 
 const NAV_LINKS = [
@@ -26,10 +29,28 @@ const NAV_ACTIONS = [
         label: "GitHub",
         icon: FaGithub,
     },
-    { href: "/install", label: "Install", icon: undefined },
+    { href: "/install/chrome", label: "Install", icon: undefined },
 ];
 
 export const Navbar = () => {
+    const [isOpen, setIsOpen] = useState(false);
+
+    // Close mobile menu when resizing to desktop or pressing Escape
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth >= 768) setIsOpen(false);
+        };
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setIsOpen(false);
+        };
+        window.addEventListener("resize", handleResize);
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            window.removeEventListener("resize", handleResize);
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, []);
+
     return (
         <header className="sticky top-0 z-50 h-15 bg-surface/80 backdrop-blur-xl border-b border-on-surface-variant/10">
             <div className="max-w-6xl mx-auto h-full">
@@ -52,8 +73,8 @@ export const Navbar = () => {
                         </span>
                     </Link>
 
-                    {/* Primary Navigation */}
-                    <div className="flex gap-5 items-center shrink-0">
+                    {/* Desktop: Primary Navigation */}
+                    <div className="hidden md:flex gap-5 items-center shrink-0">
                         {NAV_LINKS.map((link) => (
                             <NavLink
                                 key={link.href}
@@ -63,14 +84,25 @@ export const Navbar = () => {
                         ))}
                     </div>
 
-                    {/* Right Actions */}
-                    <div className="flex gap-2 items-center shrink-0">
+                    {/* Desktop: Right Actions */}
+                    <div className="hidden md:flex gap-2 items-center shrink-0">
                         {NAV_ACTIONS.map((action) => (
                             <ActionButton key={action.href} {...action} />
                         ))}
                     </div>
+
+                    {/* Mobile: Hamburger toggle */}
+                    <div className="md:hidden flex items-center shrink-0">
+                        <HamburgerButton
+                            isOpen={isOpen}
+                            onToggle={() => setIsOpen(!isOpen)}
+                        />
+                    </div>
                 </nav>
             </div>
+
+            {/* Mobile Menu Overlay */}
+            <MobileMenu isOpen={isOpen} onClose={() => setIsOpen(false)} />
         </header>
     );
 };
