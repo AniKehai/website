@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="en"
-            className={`${display.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+            className={`${display.className} ${geistSans.className} ${geistMono.className} h-full antialiased`}
         >
             <body className="min-h-full flex flex-col">{children}</body>
         </html>
