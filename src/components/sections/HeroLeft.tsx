@@ -29,7 +29,7 @@ export const HeroLeft = () => {
             <div className="flex flex-row gap-3 items-center shrink-0">
                 <Link
                     href="/install/chrome"
-                    className="flex gap-2 items-center justify-center px-5 py-3 rounded-sm bg-primary border-primary/40 text-on-primary text-[14px] font-sans font-medium hover:bg-primary/90"
+                    className="flex gap-2 items-center justify-center px-5 py-3 rounded-sm bg-primary border border-primary/40 text-on-primary text-[14px] font-sans font-medium hover:bg-primary/90"
                 >
                     <FaDownload size={18} className="text-on-primary" />
                     <span>Add to Chrome</span>
@@ -38,7 +38,7 @@ export const HeroLeft = () => {
                     href="https://github.com/anikehai/extension"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex gap-2 items-center justify-center px-5 py-3 rounded-sm bg-surface-container border-border-color text-on-surface-variant text-[14px] font-sans font-medium hover:text-on-surface hover:border-on-surface/50"
+                    className="flex gap-2 items-center justify-center px-5 py-3 rounded-sm bg-surface-container-low border border-outline/20 text-on-surface-variant text-[14px] font-sans font-medium hover:text-on-surface hover:border-outline/50"
                 >
                     <span>View on GitHub</span>
                 </Link>

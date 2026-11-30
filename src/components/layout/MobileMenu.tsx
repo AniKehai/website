@@ -66,8 +66,8 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                             onClick={onClose}
                             className={`flex gap-2 items-center justify-center px-4 py-3 rounded-md w-full font-sans font-medium whitespace-nowrap transition-colors ${
                                 action.icon
-                                    ? "bg-surface-container border-border-color text-on-surface-variant text-[12px] tracking-[0.2px] hover:text-on-surface hover:border-on-surface/50"
-                                    : "bg-primary border-primary/40 text-on-primary text-[14px] hover:bg-primary/90"
+                                    ? "bg-surface-container border border-outline/20 text-on-surface-variant text-[12px] tracking-[0.2px] hover:text-on-surface hover:border-outline/50"
+                                    : "bg-primary border border-primary/40 text-on-primary text-[14px] hover:bg-primary/90"
                             }`}
                         >
                             {action.icon && <action.icon size={16} />}
