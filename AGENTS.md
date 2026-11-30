@@ -25,6 +25,14 @@ You are building the **AniKehai** web application with **Next.js (App Router)**,
 
 ---
 
+## 1.6 Manual Edits & Protected Files
+
+- Do **not** edit lines in any file that the user has modified manually until the user explicitly instructs you to do so.
+- If you need to make changes to a file the user has touched manually, ask for permission first.
+- This rule takes precedence over all other instructions and conventions in this document.
+
+---
+
 ## 2. Recommended Directory Structure
 
 ```text
