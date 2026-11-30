@@ -52,57 +52,59 @@ export const Navbar = () => {
     }, []);
 
     return (
-        <header className="sticky top-0 z-50 h-15 bg-surface/80 backdrop-blur-xl border-b border-on-surface-variant/10">
-            <div className="max-w-6xl mx-auto h-full">
-                <nav className="h-full flex items-center justify-between px-4">
-                    {/* Brand */}
-                    <Link
-                        href="/"
-                        className="flex gap-3 items-center rounded-sm shrink-0"
-                    >
-                        <Image
-                            src="/icon.svg"
-                            alt="AniKehai Logo"
-                            width={32}
-                            height={32}
-                            className="shrink-0"
-                            priority
-                        />
-                        <span className="font-sans font-semibold text-on-surface text-[18px] tracking-[-0.2px] whitespace-nowrap leading-6">
-                            AniKehai
-                        </span>
-                    </Link>
-
-                    {/* Desktop: Primary Navigation */}
-                    <div className="hidden md:flex gap-5 items-center shrink-0">
-                        {NAV_LINKS.map((link) => (
-                            <NavLink
-                                key={link.href}
-                                {...link}
-                                isActive={link.href === "/"}
+        <>
+            <header className="sticky top-0 z-50 h-15 bg-surface/80 backdrop-blur-6 border-b border-on-surface-variant/20">
+                <div className="max-w-6xl mx-auto h-full">
+                    <nav className="h-full flex items-center justify-between px-4">
+                        {/* Brand */}
+                        <Link
+                            href="/"
+                            className="flex gap-3 items-center rounded-sm shrink-0"
+                        >
+                            <Image
+                                src="/images/anikehai-logo.png"
+                                alt="AniKehai Logo"
+                                width={32}
+                                height={32}
+                                className="shrink-0"
+                                priority
                             />
-                        ))}
-                    </div>
+                            <span className="font-sans font-semibold text-on-surface text-[18px] tracking-[-0.2px] whitespace-nowrap leading-6">
+                                AniKehai
+                            </span>
+                        </Link>
 
-                    {/* Desktop: Right Actions */}
-                    <div className="hidden md:flex gap-2 items-center shrink-0">
-                        {NAV_ACTIONS.map((action) => (
-                            <ActionButton key={action.href} {...action} />
-                        ))}
-                    </div>
+                        {/* Desktop: Primary Navigation */}
+                        <div className="hidden md:flex gap-5 items-center shrink-0">
+                            {NAV_LINKS.map((link) => (
+                                <NavLink
+                                    key={link.href}
+                                    {...link}
+                                    isActive={link.href === "/"}
+                                />
+                            ))}
+                        </div>
 
-                    {/* Mobile: Hamburger toggle */}
-                    <div className="md:hidden flex items-center shrink-0">
-                        <HamburgerButton
-                            isOpen={isOpen}
-                            onToggle={() => setIsOpen(!isOpen)}
-                        />
-                    </div>
-                </nav>
-            </div>
+                        {/* Desktop: Right Actions */}
+                        <div className="hidden md:flex gap-2 items-center shrink-0">
+                            {NAV_ACTIONS.map((action) => (
+                                <ActionButton key={action.href} {...action} />
+                            ))}
+                        </div>
 
-            {/* Mobile Menu Overlay */}
+                        {/* Mobile: Hamburger toggle */}
+                        <div className="md:hidden flex items-center shrink-0">
+                            <HamburgerButton
+                                isOpen={isOpen}
+                                onToggle={() => setIsOpen(!isOpen)}
+                            />
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+            {/* Mobile Menu Overlay — sibling of header, breaks out of sticky stacking context */}
             <MobileMenu isOpen={isOpen} onClose={() => setIsOpen(false)} />
-        </header>
+        </>
     );
 };

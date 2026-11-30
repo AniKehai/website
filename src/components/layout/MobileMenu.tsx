@@ -36,7 +36,7 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-40 bg-surface/95 backdrop-blur-xl">
+        <div className="fixed inset-0 z-50 bg-surface backdrop-blur-xl">
             {/* Close header bar */}
             <div className="h-15 border-b border-on-surface-variant/10 flex items-center justify-between px-6">
                 <span className="font-sans font-semibold text-on-surface">
