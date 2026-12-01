@@ -108,4 +108,3 @@ When a Figma design URL is provided:
 4. **Strictly abide.** This rule applies to every Figma-sourced task without exception.
 
 ---
-
