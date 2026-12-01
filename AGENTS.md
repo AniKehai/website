@@ -95,3 +95,17 @@ src/
 - **Before writing Next.js APIs:** Check `node_modules/next/dist/docs/` for current routing, metadata, `next/image`, and `next/font` conventions.
 - **Accessibility:** Use semantic landmarks (`<header>`, `<main>`, `<nav>`, `<footer>`), `aria-expanded` / `aria-controls` on accordions and tabs, `aria-pressed` on the `Pause` / `Privacy` toggles, and `focus-visible:ring-2 focus-visible:ring-accent`.
 - **Verification:** Run `npx tsc --noEmit` and `npm run lint` (and `npm run build` before finishing) to ensure zero type errors, zero broken `next/link` routes, and clean static/SSR compilation.
+
+---
+
+## 5. Figma Design-to-Code Fidelity (MANDATORY)
+
+When a Figma design URL is provided:
+
+1. **Build one-on-one.** Reproduce the Figma design exactly as-is. Not a pixel of difference will be tolerated — spacing, typography, colors, borders, shadows, radii, layout, and all visual details must match the design precisely.
+2. **Screenshot and compare.** Use the Playwright CLI (`playwright screenshot`) to capture a screenshot of the built feature at the same viewport as the Figma frame. Compare the screenshot side-by-side with the Figma design.
+3. **Iterate until perfect.** Refine the code until the built feature matches the Figma design exactly and perfectly. Zero visual deviations are acceptable.
+4. **Strictly abide.** This rule applies to every Figma-sourced task without exception.
+
+---
+
