@@ -106,6 +106,7 @@
     --color-surface-container: var(--surface-container);
     --color-surface-discord: var(--surface-discord);
     --color-on-surface-variant: var(--on-surface-variant);
+    --color-border-color: var(--border-color);
 
     --color-outline: var(--outline);
     --color-primary: var(--primary);
