@@ -1,4 +1,4 @@
-export const VERSION = "2.9.1";
+export const VERSION = "2.9.3";
 
 export const LINKS = {
 	firefox: "https://addons.mozilla.org/en-US/firefox/addon/anikehai/",
@@ -25,13 +25,13 @@ export const SITES: SiteMeta[] = [
 	{
 		name: "Anikoto",
 		domains: [
-			"anikototv.to",
+			"anikototv.bz",
 			"anikoto.cz",
 			"anikoto.me",
 			"anikoto.net",
 			"anikototv.se",
 		],
-		favicon: "https://www.google.com/s2/favicons?sz=64&domain=anikototv.to",
+		favicon: "https://www.google.com/s2/favicons?sz=64&domain=anikototv.bz",
 	},
 	{
 		name: "Aniwave",
@@ -55,8 +55,8 @@ export const SITES: SiteMeta[] = [
 	},
 	{
 		name: "ReAnime",
-		domains: ["reanime.to", "reanime.cz", "reanime.wtf"],
-		favicon: "https://www.google.com/s2/favicons?sz=64&domain=reanime.to",
+		domains: ["reanime.bz", "reanime.cz", "reanime.wtf"],
+		favicon: "https://www.google.com/s2/favicons?sz=64&domain=reanime.bz",
 	},
 	{
 		name: "Miruro",
