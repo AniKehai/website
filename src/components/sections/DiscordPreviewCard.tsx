@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FaPause, FaShieldHalved } from "react-icons/fa6";
 
 const EPISODES = [
     {
@@ -31,8 +30,8 @@ const EPISODES = [
 ];
 
 export const DiscordPreviewCard = () => {
-    const [isPaused, setIsPaused] = useState(false);
-    const [privacyMode, setPrivacyMode] = useState(false);
+    const [isPaused, _setIsPaused] = useState(false);
+    const [privacyMode, _setPrivacyMode] = useState(false);
     const [episodeIndex, setEpisodeIndex] = useState(0);
     const [elapsedSeconds, setElapsedSeconds] = useState(0);
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -76,7 +75,7 @@ export const DiscordPreviewCard = () => {
         <div className="flex flex-col items-center relative size-full">
             {/* Ambient Radial Glow */}
             <div
-                className="absolute -inset-12 pointer-events-none -z-10"
+                className="absolute inset-0 sm:-inset-12 pointer-events-none -z-10"
                 style={{
                     backgroundImage:
                         "radial-gradient(circle at center, rgba(var(--primary),0.22) 0%, rgba(var(--plum),0.22) 42%, rgba(var(--plum),0) 72%)",
@@ -149,46 +148,6 @@ export const DiscordPreviewCard = () => {
                                 </span>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Interactive Demo Controls Bar */}
-            <div className="flex flex-col items-start max-w-md pt-3 relative shrink-0 w-full z-10">
-                <div className="bg-surface-container-low border border-border-color border-solid content-stretch flex flex-col items-start max-w-md p-2.25 relative rounded-lg shrink-0 w-full">
-                    <div className="flex gap-2 items-start relative size-full">
-                        <button
-                            type="button"
-                            onClick={() => setIsPaused(!isPaused)}
-                            aria-pressed={isPaused}
-                            className={`bg-surface-container border border-border-color border-solid flex gap-1.5 items-center justify-center pl-[72.77px] pr-[72.78px] py-1.75 relative rounded-md shrink-0 focus-visible:ring-2 focus-visible:ring-primary ${isPaused ? "bg-primary" : ""}`}
-                        >
-                            <FaPause
-                                size={16}
-                                className={`${isPaused ? "text-surface-discord" : "text-on-surface"}`}
-                            />
-                            <span
-                                className={`font-sans font-medium text-[12px] text-center tracking-[0.2px] whitespace-nowrap leading-4 ${isPaused ? "text-surface-discord" : "text-on-surface"}`}
-                            >
-                                Pause
-                            </span>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setPrivacyMode(!privacyMode)}
-                            aria-pressed={privacyMode}
-                            className={`bg-surface-container border border-border-color border-solid flex gap-1.5 items-center justify-center pl-[69.13px] pr-[69.14px] py-1.75 relative rounded-md shrink-0 focus-visible:ring-2 focus-visible:ring-primary ${privacyMode ? "bg-primary" : ""}`}
-                        >
-                            <FaShieldHalved
-                                size={16}
-                                className={`${privacyMode ? "text-surface-discord" : "text-on-surface-variant"}`}
-                            />
-                            <span
-                                className={`font-sans font-medium text-[12px] text-center tracking-[0.2px] whitespace-nowrap leading-4 ${privacyMode ? "text-surface-discord" : "text-on-surface-variant"}`}
-                            >
-                                Privacy
-                            </span>
-                        </button>
                     </div>
                 </div>
             </div>

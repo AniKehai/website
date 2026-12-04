@@ -6,7 +6,7 @@ import { TrustItem } from "@/components/sections/HeroTrustItem";
 
 export const HeroLeft = () => {
     return (
-        <div className="flex flex-col gap-6 w-full min-h-auto">
+        <div className="flex flex-col gap-6 px-4 sm:px-0 w-full min-h-auto">
             {/* Heading */}
             <div className="flex flex-col items-start shrink-0">
                 <h1 className="font-display font-bold text-[40px] sm:text-[52px] tracking-[-1.8px] leading-14 text-on-surface">
