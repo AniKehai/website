@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export const Footer = () => {
     return (
-        <footer className="bg-surface-container-low/60 px-4 sm:px-16 py-12 w-full">
-            <div className="content-stretch flex flex-col items-start max-w-6xl px-6 relative shrink-0 w-full mx-auto">
+        <footer className="bg-surface-container-low/60 py-12 w-full">
+            <div className="content-stretch flex flex-col items-start max-w-6xl px-4 sm:px-0 relative shrink-0 w-full mx-auto">
                 <div className="border-on-surface/10 border-b border-solid gap-y-8 grid grid-cols-1 sm:grid-cols-12 sm:gap-x-8 gap-y-4 sm:gap-y-8 pb-10.25 relative shrink-0 w-full">
                     {/* Brand Summary */}
                     <div className="col-span-full sm:col-[1/span_5] justify-self-stretch relative row-1 self-start shrink-0">

@@ -72,7 +72,7 @@ export const DiscordPreviewCard = () => {
         totalSeconds > 0 ? (elapsed / totalSeconds) * 100 : 0;
 
     return (
-        <div className="flex flex-col items-center relative size-full">
+        <div className="flex flex-col items-center justify-center relative size-full">
             {/* Ambient Radial Glow */}
             <div
                 className="absolute inset-0 sm:-inset-12 pointer-events-none -z-10"

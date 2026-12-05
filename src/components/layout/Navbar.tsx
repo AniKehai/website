@@ -31,8 +31,8 @@ export const Navbar = () => {
     return (
         <>
             <header className="sticky top-0 z-50 h-15 bg-surface/80 backdrop-blur-sm border-b border-on-surface-variant/20">
-                <div className="max-w-6xl mx-auto h-full">
-                    <nav className="h-full flex items-center justify-between px-4">
+                <div className="max-w-6xl mx-auto px-4 sm:px-0 h-full">
+                    <nav className="h-full flex items-center justify-between">
                         {/* Brand */}
                         <Link
                             href="/"
