@@ -55,11 +55,7 @@ export const Navbar = () => {
                         {/* Desktop: Primary Navigation */}
                         <div className="hidden shrink-0 items-center gap-5 lg:flex">
                             {NAV_LINKS.map((link) => (
-                                <NavLink
-                                    key={link.href}
-                                    {...link}
-                                    isActive={link.href === "/"}
-                                />
+                                <NavLink key={link.href} {...link} />
                             ))}
                         </div>
 

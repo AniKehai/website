@@ -58,3 +58,12 @@ export const FOOTER_COLUMNS = [
         ],
     },
 ];
+
+export const DEFAULT_DISCLAIMER =
+    "Not affiliated with Discord Inc. or any listed anime site.";
+
+/** Per-route footer disclaimer overrides. */
+export const FOOTER_DISCLAIMERS: Record<string, string> = {
+    "/compare/premid":
+        "Not affiliated with PreMiD, Discord Inc., or any listed anime site.",
+};

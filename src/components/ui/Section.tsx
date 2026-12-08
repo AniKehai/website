@@ -25,6 +25,8 @@ export const Container = ({
 
 interface SectionProps extends ContainerProps {
     id?: string;
+    /** Bottom hairline; turn off when the next element draws its own top border. */
+    bordered?: boolean;
 }
 
 /** Full-bleed landing section with a bottom hairline. Pass spacing/bg via className. */
@@ -32,9 +34,10 @@ export const Section = ({
     id,
     className = "",
     width,
+    bordered = true,
     children,
 }: SectionProps) => (
-    <section id={id} className={`border-b ${className}`}>
+    <section id={id} className={`${bordered ? "border-b" : ""} ${className}`}>
         <Container width={width}>{children}</Container>
     </section>
 );

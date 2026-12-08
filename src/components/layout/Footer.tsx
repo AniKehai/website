@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterDisclaimer } from "@/components/layout/FooterDisclaimer";
 import { Container } from "@/components/ui/Section";
 import { FOOTER_COLUMNS } from "@/constants";
 import { EXTENSION_VERSION } from "@/data";
@@ -6,7 +7,7 @@ import { isExternal } from "@/lib/utils";
 
 export const Footer = () => {
     return (
-        <footer className="bg-surface-container-low/60 py-12">
+        <footer className="border-t bg-surface-container-low/60 py-12">
             <Container>
                 <div className="grid gap-8 border-b pb-10 md:grid-cols-12">
                     {/* Brand Summary */}
@@ -60,10 +61,7 @@ export const Footer = () => {
                 {/* Bottom row */}
                 <div className="flex flex-col items-center justify-between gap-4 pt-6 text-xs font-medium leading-4 tracking-[0.2px] text-on-surface-variant sm:flex-row">
                     <p>© 2026 AniKehai · v{EXTENSION_VERSION} · MIT Licensed</p>
-                    <p>
-                        Not affiliated with Discord Inc. or any listed anime
-                        site.
-                    </p>
+                    <FooterDisclaimer />
                 </div>
             </Container>
         </footer>

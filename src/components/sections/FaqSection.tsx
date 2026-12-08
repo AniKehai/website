@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FAQS } from "@/data";
 
 export const FaqSection = () => (
-    <Section width="3xl" className="py-16">
+    <Section width="3xl" bordered={false} className="py-16">
         <div className="flex flex-col gap-8">
             <SectionHeading
                 title="Frequently asked questions"

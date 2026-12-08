@@ -32,12 +32,7 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
             <div className="flex-1 space-y-8 overflow-y-auto p-6">
                 <div className="space-y-3">
                     {NAV_LINKS.map((link) => (
-                        <NavLink
-                            key={link.href}
-                            {...link}
-                            isActive={link.href === "/"}
-                            onClick={onClose}
-                        />
+                        <NavLink key={link.href} {...link} onClick={onClose} />
                     ))}
                 </div>
 
