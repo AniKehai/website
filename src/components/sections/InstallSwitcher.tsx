@@ -5,6 +5,7 @@ import { LuDownload } from "react-icons/lu";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
+import { RichText } from "@/components/ui/RichText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StepNumber } from "@/components/ui/StepNumber";
 import { Tabs } from "@/components/ui/Tabs";
@@ -15,21 +16,6 @@ import {
 } from "@/data";
 
 const ID = "install";
-
-/** Renders `code` segments (wrapped in backticks) in the mono style. */
-const InlineText = ({ text }: { text: string }) =>
-    text.split("`").map((part, i) =>
-        i % 2 ? (
-            <code
-                key={part}
-                className="font-mono text-xs font-medium text-on-surface"
-            >
-                {part}
-            </code>
-        ) : (
-            part
-        ),
-    );
 
 export const InstallSwitcher = () => {
     const [active, setActive] = useState(DEFAULT_INSTALL_TARGET);
@@ -97,7 +83,7 @@ export const InstallSwitcher = () => {
                                             {title}
                                         </p>
                                         <p className="text-sm leading-5.5 text-on-surface-variant">
-                                            <InlineText text={body} />
+                                            <RichText text={body} />
                                         </p>
                                     </div>
                                 </li>

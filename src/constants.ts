@@ -33,10 +33,10 @@ export const FOOTER_COLUMNS = [
     {
         title: "Install",
         links: [
-            { label: "Firefox", href: "/#install" },
-            { label: "Edge", href: "/#install" },
+            { label: "Firefox", href: "/install/firefox" },
+            { label: "Edge", href: "/install/edge" },
             { label: "Chrome / Brave", href: "/install/chrome" },
-            { label: "Android", href: "/#install" },
+            { label: "Android", href: "/install/android" },
         ],
     },
     {

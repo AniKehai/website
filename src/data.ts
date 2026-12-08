@@ -257,3 +257,130 @@ export const CHOOSE_PREMID = [
     "You want presence for many services beyond anime.",
     "Your anime site isn’t supported by AniKehai yet.",
 ];
+
+/* ---------------- Install guides (/install/[browser]) ---------------- */
+
+export const LAST_UPDATED = "Nov 19, 2026";
+
+export interface InstallGuide {
+    title: string;
+    intro: string;
+    /** `body` supports `code` and **bold** markers; `code` renders a copy field. */
+    steps: { title: string; body: string; code?: string }[];
+}
+
+const INTRO_SUFFIX =
+    "Shows the anime you’re watching as a live Discord Rich Presence with zero desktop apps.";
+
+const EXTRACT_STEP = {
+    title: "Extract the ZIP",
+    body: "Unzip it into a normal folder you won’t delete later.",
+};
+
+const LINK_STEP_BODY =
+    "Click the AniKehai icon in your toolbar, press **Link with Discord**, and open any supported episode.";
+
+export const INSTALL_GUIDES: Record<string, InstallGuide> = {
+    chrome: {
+        title: "How to install AniKehai on Chrome, Brave, Opera & Vivaldi",
+        intro: `Loaded unpacked until we reach the Chrome Web Store. ${INTRO_SUFFIX}`,
+        steps: [
+            {
+                title: "Download the release ZIP",
+                body: `Grab \`${zip("chrome")}\` from GitHub Releases.`,
+            },
+            EXTRACT_STEP,
+            {
+                title: "Open the extensions page",
+                body: "Paste this into your address bar and press Enter:",
+                code: "chrome://extensions",
+            },
+            {
+                title: "Turn on Developer mode",
+                body: "Toggle the switch in the top-right corner of the extensions page.",
+            },
+            {
+                title: "Click “Load unpacked”",
+                body: `Select the folder you extracted. ${LINK_STEP_BODY}`,
+            },
+        ],
+    },
+    edge: {
+        title: "How to install AniKehai on Microsoft Edge",
+        intro: `Edge runs the Chromium build, so you load the same release ZIP unpacked. ${INTRO_SUFFIX}`,
+        steps: [
+            {
+                title: "Download the release ZIP",
+                body: `Grab \`${zip("chrome")}\` from GitHub Releases.`,
+            },
+            EXTRACT_STEP,
+            {
+                title: "Open the extensions page",
+                body: "Paste this into your address bar and press Enter:",
+                code: "edge://extensions",
+            },
+            {
+                title: "Turn on Developer mode",
+                body: "Toggle Developer mode in the left sidebar of the extensions page.",
+            },
+            {
+                title: "Click “Load unpacked”",
+                body: `Select the folder you extracted. ${LINK_STEP_BODY}`,
+            },
+        ],
+    },
+    firefox: {
+        title: "How to install AniKehai on Firefox",
+        intro: `Loaded as a temporary add-on in Firefox. ${INTRO_SUFFIX}`,
+        steps: [
+            {
+                title: "Download the release ZIP",
+                body: `Grab \`${zip("firefox")}\` from GitHub Releases.`,
+            },
+            EXTRACT_STEP,
+            {
+                title: "Open the debugging page",
+                body: "Paste this into your address bar and press Enter:",
+                code: "about:debugging#/runtime/this-firefox",
+            },
+            {
+                title: "Click “Load Temporary Add-on”",
+                body: "Choose the manifest file inside the folder you extracted.",
+            },
+            {
+                title: "Link Discord & watch",
+                body: `${LINK_STEP_BODY} Temporary add-ons are removed when Firefox restarts.`,
+            },
+        ],
+    },
+    android: {
+        title: "How to install AniKehai on Android",
+        intro: `Android needs a Chromium browser that supports extensions, such as Kiwi Browser. ${INTRO_SUFFIX}`,
+        steps: [
+            {
+                title: "Install Kiwi Browser",
+                body: "Use a Chromium-based Android browser that supports extensions, such as Kiwi Browser.",
+            },
+            {
+                title: "Download the release ZIP",
+                body: `Save \`${zip("chrome")}\` from GitHub Releases to your device.`,
+            },
+            {
+                title: "Open the extensions page",
+                body: "Paste this into the address bar and press Enter:",
+                code: "chrome://extensions",
+            },
+            {
+                title: "Turn on Developer mode",
+                body: "Toggle the switch at the top of the extensions page.",
+            },
+            {
+                title: "Add the ZIP",
+                body: `Tap the + (from .zip) button and pick the ZIP. ${LINK_STEP_BODY}`,
+            },
+        ],
+    },
+};
+
+export const getInstallTarget = (id: string) =>
+    INSTALL_TARGETS.find((target) => target.id === id);
