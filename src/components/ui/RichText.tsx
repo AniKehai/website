@@ -1,6 +1,8 @@
-/** Renders `code` and **bold** markers inside a plain string. */
+import Link from "next/link";
+
+/** Renders `code`, **bold** and [link](/href) markers inside a plain string. */
 export const RichText = ({ text }: { text: string }) =>
-    text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((part, i) => {
+    text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
         const key = `${i}-${part}`;
         if (part.startsWith("`")) {
             return (
@@ -17,6 +19,18 @@ export const RichText = ({ text }: { text: string }) =>
                 <strong key={key} className="font-medium text-on-surface">
                     {part.slice(2, -2)}
                 </strong>
+            );
+        }
+        const link = part.match(/^\[(.+)\]\((.+)\)$/);
+        if (link) {
+            return (
+                <Link
+                    key={key}
+                    href={link[2]}
+                    className="text-primary underline underline-offset-2 transition-opacity hover:opacity-80"
+                >
+                    {link[1]}
+                </Link>
             );
         }
         return part;

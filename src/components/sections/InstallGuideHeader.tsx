@@ -13,7 +13,10 @@ interface InstallGuideHeaderProps {
     guide: InstallGuide;
 }
 
-export const InstallGuideHeader = ({ target, guide }: InstallGuideHeaderProps) => (
+export const InstallGuideHeader = ({
+    target,
+    guide,
+}: InstallGuideHeaderProps) => (
     <header className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2.5">

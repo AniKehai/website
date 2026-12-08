@@ -1,10 +1,5 @@
 import type { IconType } from "react-icons";
-import {
-    FaAndroid,
-    FaChrome,
-    FaEdge,
-    FaFirefoxBrowser,
-} from "react-icons/fa6";
+import { FaAndroid, FaChrome, FaEdge, FaFirefoxBrowser } from "react-icons/fa6";
 import { LuCirclePlay, LuEye, LuWaves } from "react-icons/lu";
 
 export const DISCORD_SERVER_URL = "https://discord.gg/w9Q7YUrzpn";
@@ -165,16 +160,70 @@ export interface Site {
 }
 
 export const SITES: Site[] = [
-    { name: "Anikoto", domain: "anikototv.to", initials: "Ak", tone: "primary", featured: true },
-    { name: "Aniwave", domain: "aniwaves.ru", icon: LuWaves, tone: "discord", featured: true },
-    { name: "AnimePahe", domain: "animepahe.pw", initials: "AP", tone: "plum", featured: true },
-    { name: "HiAnime", domain: "hianime.fm", initials: "Hi", tone: "primary", featured: true },
-    { name: "Aniwatch", domain: "aniwatch.cx", icon: LuCirclePlay, tone: "warning", featured: true },
-    { name: "ReAnime", domain: "reanime.to", initials: "Re", tone: "plum", featured: true },
-    { name: "Miruro", domain: "miruro.cx", initials: "Mi", tone: "primary", featured: true },
-    { name: "KissAssAnime", domain: "kaa.lt", initials: "KA", tone: "discord", featured: true },
+    {
+        name: "Anikoto",
+        domain: "anikototv.to",
+        initials: "Ak",
+        tone: "primary",
+        featured: true,
+    },
+    {
+        name: "Aniwave",
+        domain: "aniwaves.ru",
+        icon: LuWaves,
+        tone: "discord",
+        featured: true,
+    },
+    {
+        name: "AnimePahe",
+        domain: "animepahe.pw",
+        initials: "AP",
+        tone: "plum",
+        featured: true,
+    },
+    {
+        name: "HiAnime",
+        domain: "hianime.fm",
+        initials: "Hi",
+        tone: "primary",
+        featured: true,
+    },
+    {
+        name: "Aniwatch",
+        domain: "aniwatch.cx",
+        icon: LuCirclePlay,
+        tone: "warning",
+        featured: true,
+    },
+    {
+        name: "ReAnime",
+        domain: "reanime.to",
+        initials: "Re",
+        tone: "plum",
+        featured: true,
+    },
+    {
+        name: "Miruro",
+        domain: "miruro.cx",
+        initials: "Mi",
+        tone: "primary",
+        featured: true,
+    },
+    {
+        name: "KissAssAnime",
+        domain: "kaa.lt",
+        initials: "KA",
+        tone: "discord",
+        featured: true,
+    },
     { name: "MyAnimeX", domain: "myanimex.com", initials: "MX", tone: "plum" },
-    { name: "VoirAnime", domain: "voiranime.cx", icon: LuEye, tone: "primary", featured: true },
+    {
+        name: "VoirAnime",
+        domain: "voiranime.cx",
+        icon: LuEye,
+        tone: "primary",
+        featured: true,
+    },
     { name: "AniGum", domain: "anigum.com", initials: "AG", tone: "discord" },
     { name: "bAnime", domain: "banime.top", initials: "bA", tone: "warning" },
     { name: "AnimeX", domain: "animex.one", initials: "AX", tone: "primary" },
@@ -384,3 +433,29 @@ export const INSTALL_GUIDES: Record<string, InstallGuide> = {
 
 export const getInstallTarget = (id: string) =>
     INSTALL_TARGETS.find((target) => target.id === id);
+
+/* ---------------- Troubleshooting ---------------- */
+
+/** `body` supports `code`, **bold** and [link](/href) markers. */
+export const TROUBLESHOOTING_STEPS = [
+    {
+        title: "1. Check the extension is connected",
+        body: "Open the AniKehai popup from your toolbar. If it doesn’t say connected, press **Link with Discord** and approve OAuth2.",
+    },
+    {
+        title: "2. Play an episode on a supported site",
+        body: `AniKehai only updates while an episode is playing on one of the ${SITES.length} supported domains. [Check supported sites](/sites).`,
+    },
+    {
+        title: "3. Turn on Discord’s “Share your activity” setting",
+        body: "Enable **Activity Privacy → Share your activity** in Discord settings, then reload the episode.",
+    },
+    {
+        title: "4. Check the privacy and broadcast toggles",
+        body: "Privacy mode shows “Anime — Private Session.” Broadcast off sends nothing at all. Your Discord account stays linked either way.",
+    },
+    {
+        title: "5. Use a supported browser",
+        body: "Works on Firefox, Chrome, Edge, Brave, Opera, Vivaldi, and Android extension browsers (Kiwi/Lemur). Safari and iOS are not supported.",
+    },
+];
