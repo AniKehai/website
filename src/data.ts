@@ -1,5 +1,10 @@
 import type { IconType } from "react-icons";
-import { FaAndroid, FaChrome, FaEdge, FaFirefoxBrowser } from "react-icons/fa6";
+import {
+    FaAndroid,
+    FaChrome,
+    FaEdge,
+    FaFirefoxBrowser,
+} from "react-icons/fa6";
 import { LuCirclePlay, LuEye, LuWaves } from "react-icons/lu";
 
 export const DISCORD_SERVER_URL = "https://discord.gg/w9Q7YUrzpn";
@@ -155,33 +160,36 @@ export interface Site {
     tone: SiteTone;
     initials?: string;
     icon?: IconType;
+    /** Listed first in "Other supported sites" on every site page. */
+    featured?: boolean;
 }
 
 export const SITES: Site[] = [
-    {
-        name: "Anikoto",
-        domain: "anikototv.to",
-        initials: "Ak",
-        tone: "primary",
-    },
-    { name: "Aniwave", domain: "aniwaves.ru", icon: LuWaves, tone: "discord" },
-    { name: "AnimePahe", domain: "animepahe.pw", initials: "AP", tone: "plum" },
-    { name: "HiAnime", domain: "hianime.fm", initials: "Hi", tone: "primary" },
-    {
-        name: "Aniwatch",
-        domain: "aniwatch.cx",
-        icon: LuCirclePlay,
-        tone: "warning",
-    },
-    { name: "ReAnime", domain: "reanime.to", initials: "Re", tone: "plum" },
-    { name: "Miruro", domain: "miruro.cx", initials: "Mi", tone: "primary" },
-    { name: "KissAssAnime", domain: "kaa.lt", initials: "KA", tone: "discord" },
+    { name: "Anikoto", domain: "anikototv.to", initials: "Ak", tone: "primary", featured: true },
+    { name: "Aniwave", domain: "aniwaves.ru", icon: LuWaves, tone: "discord", featured: true },
+    { name: "AnimePahe", domain: "animepahe.pw", initials: "AP", tone: "plum", featured: true },
+    { name: "HiAnime", domain: "hianime.fm", initials: "Hi", tone: "primary", featured: true },
+    { name: "Aniwatch", domain: "aniwatch.cx", icon: LuCirclePlay, tone: "warning", featured: true },
+    { name: "ReAnime", domain: "reanime.to", initials: "Re", tone: "plum", featured: true },
+    { name: "Miruro", domain: "miruro.cx", initials: "Mi", tone: "primary", featured: true },
+    { name: "KissAssAnime", domain: "kaa.lt", initials: "KA", tone: "discord", featured: true },
     { name: "MyAnimeX", domain: "myanimex.com", initials: "MX", tone: "plum" },
-    { name: "VoirAnime", domain: "voiranime.cx", icon: LuEye, tone: "primary" },
+    { name: "VoirAnime", domain: "voiranime.cx", icon: LuEye, tone: "primary", featured: true },
     { name: "AniGum", domain: "anigum.com", initials: "AG", tone: "discord" },
     { name: "bAnime", domain: "banime.top", initials: "bA", tone: "warning" },
     { name: "AnimeX", domain: "animex.one", initials: "AX", tone: "primary" },
 ];
+
+export const getSiteSlug = ({ name }: Site) => name.toLowerCase();
+
+export const getSite = (slug: string) =>
+    SITES.find((site) => getSiteSlug(site) === slug);
+
+/** Sibling sites for a site page: featured first, then the rest, minus itself. */
+export const getRelatedSites = (current: Site, limit = 8) =>
+    [...SITES.filter((s) => s.featured), ...SITES.filter((s) => !s.featured)]
+        .filter((s) => s.domain !== current.domain)
+        .slice(0, limit);
 
 /* ---------------- FAQ ---------------- */
 

@@ -7,6 +7,7 @@ const VARIANTS = {
     primary: "border-primary/40 bg-primary text-on-primary hover:bg-primary/90",
     secondary:
         "border-border bg-surface-container text-on-surface hover:border-outline/50",
+    subtle: "border-border bg-surface-container-low text-on-surface hover:border-outline/50",
     muted: "border-border bg-surface-container text-on-surface-variant hover:border-outline/50 hover:text-on-surface",
 };
 
@@ -15,6 +16,8 @@ const SIZES = {
     sm: "gap-1.5 px-4 py-1.5 text-sm leading-5",
     md: "gap-1.5 px-3.5 py-2 text-sm leading-5",
     lg: "gap-2 px-5 py-3 text-sm leading-5",
+    mdWide: "gap-1.5 px-4 py-2 text-sm leading-5",
+    lgSlim: "gap-2 px-4 py-3 text-sm leading-5",
     card: "gap-2 px-3.75 py-2.25 text-sm leading-5",
 };
 

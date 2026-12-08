@@ -58,7 +58,7 @@ export const SupportedSites = () => {
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {visible.map((site) => (
                             <li key={site.domain}>
-                                <SiteCard {...site} />
+                                <SiteCard site={site} />
                             </li>
                         ))}
                     </ul>

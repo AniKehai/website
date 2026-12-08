@@ -6,8 +6,13 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StepNumber } from "@/components/ui/StepNumber";
 import { Tabs } from "@/components/ui/Tabs";
-import { DEFAULT_INSTALL_TARGET, INSTALL_TARGETS, RELEASES_URL } from "@/data";
+import {
+    DEFAULT_INSTALL_TARGET,
+    INSTALL_TARGETS,
+    RELEASES_URL,
+} from "@/data";
 
 const ID = "install";
 
@@ -85,13 +90,8 @@ export const InstallSwitcher = () => {
 
                         <ol className="flex flex-col gap-4 border-t pt-8 lg:col-span-7 lg:col-start-6 lg:self-center lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                             {target.steps.map(({ title, body }, index) => (
-                                <li
-                                    key={title}
-                                    className="flex items-start gap-3"
-                                >
-                                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-surface-container font-mono text-xs font-medium leading-4 text-primary">
-                                        {index + 1}
-                                    </span>
+                                <li key={title} className="flex items-start gap-3">
+                                    <StepNumber>{index + 1}</StepNumber>
                                     <div>
                                         <p className="text-sm font-medium leading-5 text-on-surface">
                                             {title}
