@@ -1,17 +1,60 @@
+import type { IconType } from "react-icons";
 import { FaDiscord, FaGithub } from "react-icons/fa6";
-import { DISCORD_SERVER_URL, GITHUB_REPO_URL } from "@/data";
+import {
+    DISCORD_SERVER_URL,
+    EXTENSION_VERSION,
+    GITHUB_REPO_URL,
+    ISSUES_URL,
+    SITES,
+} from "@/data";
 
 export const NAV_LINKS = [
     { href: "/", label: "Home" },
-    { href: "/sites", label: "Supported Sites (13)" },
+    { href: "/sites", label: `Supported Sites (${SITES.length})` },
     { href: "/troubleshooting", label: "Troubleshooting" },
     { href: "/changelog", label: "Changelog" },
     { href: "/about", label: "About" },
     { href: "/faq", label: "FAQ" },
 ];
 
-export const NAV_ACTIONS = [
+export const NAV_ACTIONS: { href: string; label: string; icon?: IconType }[] = [
     { href: DISCORD_SERVER_URL, label: "Discord", icon: FaDiscord },
     { href: GITHUB_REPO_URL, label: "GitHub", icon: FaGithub },
-    { href: "/install/chrome", label: "Install", icon: undefined },
+    { href: "/install/chrome", label: "Install" },
+];
+
+export const TRUST_ITEMS = [
+    "100% Browser-Native",
+    "MIT Open Source",
+    `${SITES.length} Sites Supported`,
+];
+
+export const FOOTER_COLUMNS = [
+    {
+        title: "Install",
+        links: [
+            { label: "Firefox", href: "/#install" },
+            { label: "Edge", href: "/#install" },
+            { label: "Chrome / Brave", href: "/install/chrome" },
+            { label: "Android", href: "/#install" },
+        ],
+    },
+    {
+        title: "Project",
+        links: [
+            { label: "Changelog", href: "/changelog" },
+            { label: "Privacy", href: "/privacy" },
+            { label: "PreMiD alternative", href: "/compare/premid" },
+            { label: "Troubleshooting", href: "/troubleshooting" },
+        ],
+    },
+    {
+        title: "Community",
+        links: [
+            { label: "GitHub", href: GITHUB_REPO_URL },
+            { label: `Releases (v${EXTENSION_VERSION})`, href: "/changelog" },
+            { label: "Report an issue", href: ISSUES_URL },
+            { label: "Discord server", href: DISCORD_SERVER_URL },
+        ],
+    },
 ];

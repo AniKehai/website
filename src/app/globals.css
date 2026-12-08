@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+    color-scheme: dark;
+
     /* ---- Surfaces (dark mode default) ---- */
     --surface: #0b0a0f;
     --on-surface: #f4f4f8;
@@ -33,13 +35,13 @@
     --glass-navbar: rgba(11, 10, 15, 0.8);
     --glass-blur: blur(24px);
 
-    /* ---- Shapes (border-radius scale) ---- */
-    --radius-sm: 6px;
-    --radius: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 20px;
-    --radius-full: 9999px;
+    /* Sky Blue -> Plum-Violet ambient glow behind the hero Discord card */
+    --gradient-ambient-glow: radial-gradient(
+        ellipse 66% 85% at 50% 45%,
+        color-mix(in srgb, var(--primary) 22%, transparent) 0%,
+        color-mix(in srgb, var(--plum) 22%, transparent) 42%,
+        transparent 72%
+    );
 
     /* ---- Motion ---- */
     --duration-state-change: 150ms;
@@ -55,23 +57,10 @@
     --font-mono: var(--font-geist-mono, "Geist Mono", monospace);
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --surface: #ffffff;
-        --on-surface: #171717;
-        --surface-container-low: #f5f3f8;
-        --surface-container: #e9e6f0;
-        --surface-discord: #f4f3f6;
-        --on-surface-variant: #6e6a7a;
-        --outline: #7c5d8c;
-        --border-color: rgba(11, 10, 15, 0.08);
-        --border-highlight: rgba(255, 255, 255, 0.3);
-        --glass-navbar: rgba(255, 255, 255, 0.7);
-        --glass-blur: blur(24px);
-    }
-}
-
+/* Opt-in themes. The design is dark-only, so the OS colour scheme is
+   intentionally NOT followed; add `class="light"` to <html> to switch. */
 .light {
+    color-scheme: light;
     --surface: #ffffff;
     --on-surface: #171717;
     --surface-container-low: #f5f3f8;
@@ -86,6 +75,7 @@
 }
 
 .dark {
+    color-scheme: dark;
     --surface: #0b0a0f;
     --on-surface: #f4f4f8;
     --surface-container-low: #12101a;
@@ -99,6 +89,18 @@
     --glass-blur: blur(24px);
 }
 
+/* Shape scale (DESIGN.md): sm 6 / base 8 / md 12 / lg 16 / xl 20 */
+@theme {
+    --radius-sm: 6px;
+    --radius-base: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: ease-out;
+}
+
 @theme inline {
     --color-surface: var(--surface);
     --color-on-surface: var(--on-surface);
@@ -106,7 +108,8 @@
     --color-surface-container: var(--surface-container);
     --color-surface-discord: var(--surface-discord);
     --color-on-surface-variant: var(--on-surface-variant);
-    --color-border-color: var(--border-color);
+    --color-border: var(--border-color);
+    --color-glass: var(--glass-navbar);
 
     --color-outline: var(--outline);
     --color-primary: var(--primary);
@@ -124,14 +127,49 @@
     --color-background: var(--background);
     --color-foreground: var(--foreground);
 
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
-    --font-display: var(--font-pjs, "Plus Jakarta Sans", sans-serif);
+    --shadow-elevated:
+        0 16px 40px -12px rgb(0 0 0 / 0.65),
+        inset 0 1px 0 var(--border-highlight);
+
+    --font-sans:
+        var(--font-geist-sans), Geist, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+    --font-display:
+        var(--font-pjs), "Plus Jakarta Sans", ui-sans-serif, sans-serif;
 }
 
-body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    margin: 0;
+@layer base {
+    /* Tailwind v4 defaults borders to currentColor; use the design token */
+    *,
+    ::before,
+    ::after {
+        border-color: var(--border-color);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4rem;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        margin: 0;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

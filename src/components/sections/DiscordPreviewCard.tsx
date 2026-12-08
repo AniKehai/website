@@ -1,170 +1,111 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Card } from "@/components/ui/Card";
+import { EPISODES } from "@/data";
 
-const EPISODES = [
-    {
-        title: "Fruits Basket: The Final",
-        episode: "Episode 10: I Just Love Her",
-        duration: "23:50",
-        progress: 44,
-    },
-    {
-        title: "Oshi no Ko",
-        episode: "Episode 5: The Truth",
-        duration: "24:00",
-        progress: 30,
-    },
-    {
-        title: "Spy x Family",
-        episode: "Episode 12: Interview",
-        duration: "23:30",
-        progress: 65,
-    },
-    {
-        title: "Demon Slayer: Kimetsu no Yaiba",
-        episode: "Episode 8: Kagaya Ubuyashiki",
-        duration: "24:10",
-        progress: 15,
-    },
-];
+/** How long each simulated episode is shown before rotating. */
+const ROTATE_AFTER_SECONDS = 12;
+
+const toSeconds = (time: string) => {
+    const [minutes, seconds] = time.split(":").map(Number);
+    return minutes * 60 + seconds;
+};
+
+const toClock = (total: number) =>
+    `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 
 export const DiscordPreviewCard = () => {
-    const [episodeIndex, setEpisodeIndex] = useState(0);
-    const [elapsedSeconds, setElapsedSeconds] = useState(0);
-    const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-    const currentEpisode = EPISODES[episodeIndex];
-    const totalSeconds =
-        parseInt(currentEpisode.duration.split(":")[0], 10) * 60 +
-        parseInt(currentEpisode.duration.split(":")[1], 10);
-    const elapsed = Math.min(elapsedSeconds, totalSeconds);
+    const [playback, setPlayback] = useState({
+        index: 0,
+        elapsed: toSeconds(EPISODES[0].startAt),
+        ticks: 0,
+    });
 
     useEffect(() => {
-        intervalRef.current = setInterval(() => {
-            setElapsedSeconds((prev) => {
-                if (prev >= totalSeconds) {
-                    setEpisodeIndex((idx) => (idx + 1) % EPISODES.length);
-                    return 0;
+        const timer = setInterval(() => {
+            setPlayback(({ index, elapsed, ticks }) => {
+                if (ticks + 1 < ROTATE_AFTER_SECONDS) {
+                    return { index, elapsed: elapsed + 1, ticks: ticks + 1 };
                 }
-                return prev + 1;
+                const next = (index + 1) % EPISODES.length;
+                return {
+                    index: next,
+                    elapsed: toSeconds(EPISODES[next].startAt),
+                    ticks: 0,
+                };
             });
         }, 1000);
 
-        return () => {
-            if (intervalRef.current) clearInterval(intervalRef.current);
-        };
-    }, [totalSeconds]);
+        return () => clearInterval(timer);
+    }, []);
 
-    const formatTime = (seconds: number) => {
-        const m = Math.floor(seconds / 60)
-            .toString()
-            .padStart(2, "0");
-        const s = (seconds % 60).toString().padStart(2, "0");
-        return `${m}:${s}`;
-    };
-
-    const progressPercent =
-        totalSeconds > 0 ? (elapsed / totalSeconds) * 100 : 0;
+    const { title, episode, duration } = EPISODES[playback.index];
+    const progress = (playback.elapsed / toSeconds(duration)) * 100;
 
     return (
-        <div className="flex flex-col items-center justify-center relative size-full">
-            {/* Ambient Radial Glow */}
+        <div className="relative isolate flex w-full flex-col items-center">
+            {/* Ambient radial glow */}
             <div
-                className="absolute -inset-12 pointer-events-none -z-10"
-                style={{
-                    backgroundImage:
-                        "radial-gradient(circle at center, rgba(var(--primary),0.22) 0%, rgba(var(--plum),0.22) 42%, rgba(var(--plum),0) 72%)",
-                }}
+                aria-hidden
+                className="pointer-events-none absolute -inset-12 -z-10 bg-(image:--gradient-ambient-glow)"
             />
 
             {/* Discord Profile Card */}
-            <div className="bg-surface-discord border border-on-surface-variant/10 border-solid content-stretch flex flex-col gap-4 items-start max-w-md p-5.25 relative rounded-2xl shrink-0 w-full z-10">
-                {/* Drop shadow + inner edge highlight */}
-                <div className="absolute -inset-px pointer-events-none rounded-2xl shadow-[0px_16px_40px_-12px_rgba(0,0,0,0.65)]">
-                    <div
-                        aria-hidden
-                        className="absolute bg-transparent bg-clip-padding border-0 border-transparent border-solid inset-0 rounded-2xl"
-                    />
-                    <div className="absolute inset-0 rounded-[inherit] shadow-[inset_0px_1px_0px_1px_rgba(255,255,255,0.06)]" />
-                </div>
-
+            <Card
+                aria-label="Discord Rich Presence preview"
+                className="flex w-full max-w-md flex-col gap-4 bg-surface-discord p-5"
+            >
                 {/* User Header */}
-                <div className="border-on-surface-variant/10 border-b border-solid relative shrink-0 w-full">
-                    <div className="bg-clip-padding border-0 border-transparent border-solid content-stretch flex items-center pb-3.25 relative size-full">
-                        <div className="relative shrink-0">
-                            <div className="bg-clip-padding border-0 border-transparent border-solid content-stretch flex gap-3 items-center relative size-full">
-                                <div className="content-stretch flex flex-col items-start relative shrink-0">
-                                    <div className="border border-on-surface-variant/10 border-solid max-w-11 relative rounded-full shrink-0 size-11 bg-surface-container">
-                                        <div className="absolute inset-0 flex items-center justify-center text-on-surface-variant text-[10px] font-sans font-medium">
-                                            M
-                                        </div>
-                                    </div>
-                                    <div className="absolute bg-success border-2 border-surface-discord border-solid -bottom-0.5 -right-0.5 rounded-full size-3.5" />
-                                </div>
-                                <div className="content-stretch flex flex-col items-start relative shrink-0">
-                                    <div className="content-stretch flex items-center relative shrink-0 w-full">
-                                        <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0">
-                                            <h3 className="font-sans font-semibold text-on-surface text-[18px] tracking[-0.2px] leading-none whitespace-nowrap">
-                                                Minkxx
-                                            </h3>
-                                        </div>
-                                    </div>
-                                    <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full">
-                                        <p className="font-mono font-medium text-on-surface-variant text-[12px] leading-4 whitespace-nowrap">
-                                            minkxx23 · he/him
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <div className="flex items-center gap-3 border-b pb-3">
+                    <div className="relative shrink-0">
+                        <div className="size-11 rounded-full border" />
+                        <div className="absolute -right-0.5 -bottom-0.5 size-3.5 rounded-full border-2 border-surface-discord bg-success" />
+                    </div>
+                    <div className="flex flex-col">
+                        <h3 className="text-lg font-semibold leading-6 tracking-[-0.2px] text-on-surface">
+                            Minkxx
+                        </h3>
+                        <p className="font-mono text-xs font-medium leading-4 text-on-surface-variant">
+                            minkxx23 · he/him
+                        </p>
                     </div>
                 </div>
 
-                {/* Activity Section */}
-                <div className="relative shrink-0 w-full">
-                    <div className="bg-clip-padding border-0 border-transparent border-solid content-stretch flex flex-col gap-3 items-start relative size-full">
-                        <div className="content-stretch flex items-center relative shrink-0 w-full">
-                            <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-                                <h4 className="font-sans font-medium text-on-surface-variant text-[12px] tracking-[0.6px] uppercase leading-4 w-full">
-                                    WATCHING ANIME
-                                </h4>
-                            </div>
-                        </div>
-                        <div className="content-stretch flex gap-3.5 items-center relative shrink-0 w-full">
-                            {/* Anime cover art */}
-                            <div className="bg-surface-container border border-on-surface-variant/10 border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-px relative rounded-xl shrink-0 size-16">
-                                <div className="flex-[1_0_0] min-h-px relative w-full" />
-                            </div>
-                            <div className="content-stretch flex flex-[1_0_0] flex-col gap-0.5 items-start min-w-px relative">
-                                <h3 className="font-sans font-semibold text-on-surface text-[18px] tracking[-0.2px] leading-6 w-full">
-                                    {currentEpisode.title}
-                                </h3>
-                                <p className="font-sans text-[14px] leading-5.5 text-on-surface-variant w-full">
-                                    {currentEpisode.episode}
-                                </p>
-                            </div>
-                        </div>
+                {/* Activity */}
+                <div className="flex flex-col gap-3">
+                    <h4 className="text-xs font-medium uppercase leading-4 tracking-[0.6px] text-on-surface-variant">
+                        Watching anime
+                    </h4>
 
-                        {/* Progress Bar + Tabular Timestamps */}
-                        <div className="content-stretch flex flex-col gap-1.5 items-start pt-1 relative shrink-0 w-full">
-                            <div className="bg-surface-container h-1.5 overflow-clip relative rounded-full shrink-0 w-full">
-                                <div
-                                    className={`absolute bg-primary inset-[0_${progressPercent}%_0_0] rounded-full transition-all duration-1000`}
-                                />
-                            </div>
-                            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
-                                <span className="font-mono font-medium text-on-surface-variant text-[12px] leading-4 whitespace-nowrap tabular-nums">
-                                    {formatTime(elapsed)}
-                                </span>
-                                <span className="font-mono font-medium text-on-surface-variant text-[12px] leading-4 whitespace-nowrap tabular-nums">
-                                    {currentEpisode.duration}
-                                </span>
-                            </div>
+                    <div className="flex items-center gap-3.5">
+                        <div className="size-16 shrink-0 rounded-md border bg-surface-container" />
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                            <h3 className="truncate text-lg font-semibold leading-6 tracking-[-0.2px] text-on-surface">
+                                {title}
+                            </h3>
+                            <p className="truncate text-sm leading-5.5 text-on-surface-variant">
+                                {episode}
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Progress bar + tabular timestamps */}
+                    <div className="flex flex-col gap-1.5 pt-1">
+                        <div className="h-1.5 overflow-clip rounded-full bg-surface-container">
+                            <div
+                                key={playback.index}
+                                className="h-full rounded-full bg-primary transition-[width] duration-1000 ease-linear"
+                                style={{ width: `${progress}%` }}
+                            />
+                        </div>
+                        <div className="flex items-center justify-between font-mono text-xs font-medium leading-4 tabular-nums text-on-surface-variant">
+                            <span>{toClock(playback.elapsed)}</span>
+                            <span>{duration}</span>
                         </div>
                     </div>
                 </div>
-            </div>
+            </Card>
         </div>
     );
 };

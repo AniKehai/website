@@ -7,6 +7,7 @@ import { ActionButton } from "@/components/layout/ActionButton";
 import { HamburgerButton } from "@/components/layout/HamburgerButton";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLink } from "@/components/layout/NavLink";
+import { Container } from "@/components/ui/Section";
 import { NAV_ACTIONS, NAV_LINKS } from "@/constants";
 
 export const Navbar = () => {
@@ -15,7 +16,7 @@ export const Navbar = () => {
     // Close mobile menu when resizing to desktop or pressing Escape
     useEffect(() => {
         const handleResize = () => {
-            if (window.innerWidth >= 768) setIsOpen(false);
+            if (window.innerWidth >= 1024) setIsOpen(false);
         };
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") setIsOpen(false);
@@ -30,13 +31,13 @@ export const Navbar = () => {
 
     return (
         <>
-            <header className="sticky top-0 z-50 h-15 bg-surface/80 backdrop-blur-sm border-b border-on-surface-variant/20">
-                <div className="max-w-6xl mx-auto px-4 sm:px-0 h-full">
-                    <nav className="h-full flex items-center justify-between">
+            <header className="sticky top-0 z-50 h-16 border-b bg-glass backdrop-blur-xl">
+                <Container className="h-full">
+                    <nav className="flex h-full items-center justify-between">
                         {/* Brand */}
                         <Link
                             href="/"
-                            className="flex gap-3 items-center rounded-sm shrink-0"
+                            className="flex shrink-0 items-center gap-2.5 rounded-base"
                         >
                             <Image
                                 src="/images/anikehai-logo.png"
@@ -46,13 +47,13 @@ export const Navbar = () => {
                                 className="shrink-0"
                                 priority
                             />
-                            <span className="font-sans font-semibold text-on-surface text-[18px] tracking-[-0.2px] whitespace-nowrap leading-6">
+                            <span className="whitespace-nowrap text-lg font-semibold leading-6 tracking-[-0.2px] text-on-surface">
                                 AniKehai
                             </span>
                         </Link>
 
                         {/* Desktop: Primary Navigation */}
-                        <div className="hidden md:flex gap-5 items-center shrink-0">
+                        <div className="hidden shrink-0 items-center gap-5 lg:flex">
                             {NAV_LINKS.map((link) => (
                                 <NavLink
                                     key={link.href}
@@ -63,21 +64,21 @@ export const Navbar = () => {
                         </div>
 
                         {/* Desktop: Right Actions */}
-                        <div className="hidden md:flex gap-2 items-center shrink-0">
+                        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
                             {NAV_ACTIONS.map((action) => (
                                 <ActionButton key={action.href} {...action} />
                             ))}
                         </div>
 
                         {/* Mobile: Hamburger toggle */}
-                        <div className="md:hidden flex items-center shrink-0">
+                        <div className="flex shrink-0 items-center lg:hidden">
                             <HamburgerButton
                                 isOpen={isOpen}
                                 onToggle={() => setIsOpen(!isOpen)}
                             />
                         </div>
                     </nav>
-                </div>
+                </Container>
             </header>
 
             {/* Mobile Menu Overlay — sibling of header, breaks out of sticky stacking context */}

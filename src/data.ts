@@ -1,2 +1,210 @@
+import type { IconType } from "react-icons";
+import { FaAndroid, FaChrome, FaEdge, FaFirefoxBrowser } from "react-icons/fa6";
+import { LuCirclePlay, LuEye, LuWaves } from "react-icons/lu";
+
 export const DISCORD_SERVER_URL = "https://discord.gg/w9Q7YUrzpn";
 export const GITHUB_REPO_URL = "https://github.com/anikehai/extension";
+export const RELEASES_URL = `${GITHUB_REPO_URL}/releases/latest`;
+export const ISSUES_URL = `${GITHUB_REPO_URL}/issues/new`;
+export const EXTENSION_VERSION = "2.9.1";
+
+/* ---------------- Hero: Discord preview ---------------- */
+
+export const EPISODES = [
+    {
+        title: "Fruits Basket: The Final",
+        episode: "Episode 10: I Just Love Her",
+        duration: "23:50",
+        startAt: "13:16",
+    },
+    {
+        title: "Oshi no Ko",
+        episode: "Episode 5: The Truth",
+        duration: "24:00",
+        startAt: "07:12",
+    },
+    {
+        title: "Spy x Family",
+        episode: "Episode 12: Interview",
+        duration: "23:30",
+        startAt: "15:16",
+    },
+    {
+        title: "Demon Slayer: Kimetsu no Yaiba",
+        episode: "Episode 8: Kagaya Ubuyashiki",
+        duration: "24:10",
+        startAt: "03:37",
+    },
+];
+
+/* ---------------- Install switcher ---------------- */
+
+export interface InstallTarget {
+    id: string;
+    label: string;
+    icon: IconType;
+    badge: string;
+    title: string;
+    description: string;
+    cta: string;
+    steps: { title: string; body: string }[];
+}
+
+const zip = (browser: string) => `anikehai-${EXTENSION_VERSION}-${browser}.zip`;
+
+const LINK_DISCORD_STEP = {
+    title: "Link Discord & watch",
+    body: "Click the AniKehai icon, approve Discord OAuth2, and play any episode.",
+};
+
+export const DEFAULT_INSTALL_TARGET = "chrome";
+
+export const INSTALL_TARGETS: InstallTarget[] = [
+    {
+        id: "firefox",
+        label: "Firefox",
+        icon: FaFirefoxBrowser,
+        badge: `v${EXTENSION_VERSION} · Temporary add-on`,
+        title: "AniKehai for Firefox",
+        description: "Load the release ZIP as a temporary add-on in Firefox.",
+        cta: "Download Extension ZIP",
+        steps: [
+            {
+                title: "Download & unzip",
+                body: `Extract \`${zip("firefox")}\` to a permanent folder.`,
+            },
+            {
+                title: "Load temporary add-on",
+                body: "Open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on, and select the manifest file.",
+            },
+            LINK_DISCORD_STEP,
+        ],
+    },
+    {
+        id: "edge",
+        label: "Edge",
+        icon: FaEdge,
+        badge: `v${EXTENSION_VERSION} · Load unpacked`,
+        title: "AniKehai for Edge",
+        description:
+            "Edge runs the Chromium build, so the same release ZIP works.",
+        cta: "Download Extension ZIP",
+        steps: [
+            {
+                title: "Download & unzip",
+                body: `Extract \`${zip("chrome")}\` to a permanent folder.`,
+            },
+            {
+                title: "Load unpacked",
+                body: "Open `edge://extensions`, enable Developer mode, and select the folder.",
+            },
+            LINK_DISCORD_STEP,
+        ],
+    },
+    {
+        id: "chrome",
+        label: "Chrome",
+        icon: FaChrome,
+        badge: `v${EXTENSION_VERSION} · Load unpacked`,
+        title: "AniKehai for Chromium",
+        description:
+            "Works on Chrome, Brave, Vivaldi, and Opera while Chrome Web Store review completes.",
+        cta: "Download Extension ZIP",
+        steps: [
+            {
+                title: "Download & unzip",
+                body: `Extract \`${zip("chrome")}\` to a permanent folder.`,
+            },
+            {
+                title: "Load unpacked",
+                body: "Open `chrome://extensions`, enable Developer mode, and select the folder.",
+            },
+            LINK_DISCORD_STEP,
+        ],
+    },
+    {
+        id: "android",
+        label: "Android",
+        icon: FaAndroid,
+        badge: `v${EXTENSION_VERSION} · Kiwi Browser`,
+        title: "AniKehai for Android",
+        description:
+            "Runs inside Kiwi Browser, which supports Chrome extensions on Android.",
+        cta: "Download Extension ZIP",
+        steps: [
+            {
+                title: "Download the ZIP",
+                body: `Save \`${zip("chrome")}\` to your device.`,
+            },
+            {
+                title: "Install in Kiwi",
+                body: "Open `chrome://extensions` in Kiwi Browser, enable Developer mode, and add the ZIP.",
+            },
+            LINK_DISCORD_STEP,
+        ],
+    },
+];
+
+/* ---------------- Supported sites ---------------- */
+
+export type SiteTone = "primary" | "plum" | "discord" | "warning";
+
+export interface Site {
+    name: string;
+    domain: string;
+    tone: SiteTone;
+    initials?: string;
+    icon?: IconType;
+}
+
+export const SITES: Site[] = [
+    {
+        name: "Anikoto",
+        domain: "anikototv.to",
+        initials: "Ak",
+        tone: "primary",
+    },
+    { name: "Aniwave", domain: "aniwaves.ru", icon: LuWaves, tone: "discord" },
+    { name: "AnimePahe", domain: "animepahe.pw", initials: "AP", tone: "plum" },
+    { name: "HiAnime", domain: "hianime.fm", initials: "Hi", tone: "primary" },
+    {
+        name: "Aniwatch",
+        domain: "aniwatch.cx",
+        icon: LuCirclePlay,
+        tone: "warning",
+    },
+    { name: "ReAnime", domain: "reanime.to", initials: "Re", tone: "plum" },
+    { name: "Miruro", domain: "miruro.cx", initials: "Mi", tone: "primary" },
+    { name: "KissAssAnime", domain: "kaa.lt", initials: "KA", tone: "discord" },
+    { name: "MyAnimeX", domain: "myanimex.com", initials: "MX", tone: "plum" },
+    { name: "VoirAnime", domain: "voiranime.cx", icon: LuEye, tone: "primary" },
+    { name: "AniGum", domain: "anigum.com", initials: "AG", tone: "discord" },
+    { name: "bAnime", domain: "banime.top", initials: "bA", tone: "warning" },
+    { name: "AnimeX", domain: "animex.one", initials: "AX", tone: "primary" },
+];
+
+/* ---------------- FAQ ---------------- */
+
+export const FAQS = [
+    {
+        question: "Do I need a desktop app running?",
+        answer: "No. Since v2, AniKehai runs 100% in your browser using Discord OAuth2 and WebSockets—no Electron app or background middleware.",
+    },
+    {
+        question:
+            "Rich Presence isn’t showing on my Discord profile—how do I fix it?",
+        answer: "Make sure your Discord activity privacy settings allow sharing detected activities, then click the AniKehai icon and confirm your account is linked. Keep the anime tab open and playing. Still stuck? Check the troubleshooting guide.",
+    },
+    {
+        question: "Can I hide what I’m watching without logging out?",
+        answer: "Yes. Use the Pause and Privacy controls in the AniKehai popup to clear your presence instantly. Your Discord account stays linked, so you can turn it back on whenever you like.",
+    },
+    {
+        question: "Why isn’t AniKehai on the Chrome Web Store yet?",
+        answer: "The Chrome Web Store review is still in progress. Until it completes, load the release ZIP as an unpacked extension—it takes about a minute and works on Chrome, Brave, Vivaldi, and Opera.",
+    },
+    {
+        question: "Does AniKehai work on Android?",
+        answer: "Yes, through Kiwi Browser, which supports Chrome extensions on Android. Install the same release ZIP and link Discord the way you would on desktop.",
+    },
+];

@@ -1,0 +1,77 @@
+"use client";
+
+import { useState } from "react";
+import { LuArrowUpRight, LuSearch } from "react-icons/lu";
+import { SiteCard } from "@/components/sections/SiteCard";
+import { Button } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ISSUES_URL, SITES } from "@/data";
+
+export const SupportedSites = () => {
+    const [query, setQuery] = useState("");
+
+    const term = query.trim().toLowerCase();
+    const visible = SITES.filter(
+        ({ name, domain }) =>
+            name.toLowerCase().includes(term) || domain.includes(term),
+    );
+
+    return (
+        <Section className="bg-surface-container-low/40 py-16">
+            <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                    <SectionHeading
+                        title={`${SITES.length} Supported Anime Sites`}
+                        description="Automatic title, episode, and progress detection across every listed domain."
+                    />
+
+                    <div className="flex flex-wrap items-center gap-3">
+                        <div className="relative w-full sm:w-56">
+                            <LuSearch
+                                size={18}
+                                aria-hidden
+                                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-outline"
+                            />
+                            <input
+                                type="text"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder="Filter sites..."
+                                aria-label="Filter supported anime sites"
+                                autoComplete="off"
+                                className="h-10 w-full rounded-base border bg-surface-container pr-3.5 pl-9 text-sm text-on-surface transition-colors placeholder:text-outline focus-visible:border-primary/40 focus-visible:outline-none"
+                            />
+                        </div>
+                        <Button
+                            href={ISSUES_URL}
+                            variant="secondary"
+                            size="md"
+                            trailingIcon={LuArrowUpRight}
+                        >
+                            Request a site
+                        </Button>
+                    </div>
+                </div>
+
+                {visible.length > 0 ? (
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {visible.map((site) => (
+                            <li key={site.domain}>
+                                <SiteCard {...site} />
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p
+                        role="status"
+                        className="py-8 text-center text-sm leading-5.5 text-on-surface-variant"
+                    >
+                        No sites match “{query.trim()}”. Use “Request a site” to
+                        suggest it.
+                    </p>
+                )}
+            </div>
+        </Section>
+    );
+};
