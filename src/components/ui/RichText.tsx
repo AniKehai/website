@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isExternal } from "@/lib/utils";
 
 /** Renders `code`, **bold** and [link](/href) markers inside a plain string. */
 export const RichText = ({ text }: { text: string }) =>
@@ -27,6 +28,8 @@ export const RichText = ({ text }: { text: string }) =>
                 <Link
                     key={key}
                     href={link[2]}
+                    target={isExternal(link[2]) ? "_blank" : undefined}
+                    rel={isExternal(link[2]) ? "noreferrer" : undefined}
                     className="text-primary underline underline-offset-2 transition-opacity hover:opacity-80"
                 >
                     {link[1]}

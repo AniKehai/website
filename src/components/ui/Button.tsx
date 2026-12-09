@@ -46,7 +46,7 @@ export const Button = ({
     onClick,
 }: ButtonProps) => {
     const external = isExternal(href);
-    const iconSize = size === "lg" ? 18 : 16;
+    const iconSize = size === "lg" || size === "ctaSecondary" ? 18 : 16;
 
     return (
         <Link

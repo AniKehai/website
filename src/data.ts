@@ -459,3 +459,19 @@ export const TROUBLESHOOTING_STEPS = [
         body: "Works on Firefox, Chrome, Edge, Brave, Opera, Vivaldi, and Android extension browsers (Kiwi/Lemur). Safari and iOS are not supported.",
     },
 ];
+
+/* ---------------- Privacy policy ---------------- */
+
+export const RELEASE_DATE = "November 19, 2026";
+export const EFFECTIVE_DATE = RELEASE_DATE;
+export const RELEASE_NOTES_URL = `${GITHUB_REPO_URL}/releases/tag/v${EXTENSION_VERSION}`;
+export const ALL_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
+
+export const POLICY_SECTIONS = [
+    { id: "legal-entity", label: "01. Legal Entity & Controller" },
+    { id: "information", label: "02. Information We Process" },
+    { id: "permissions", label: "03. Browser Permissions" },
+    { id: "third-party", label: "04. Third-Party Services" },
+    { id: "retention", label: "05. Retention & Your Rights" },
+    { id: "disclaimers", label: "06. Disclaimers & Contact" },
+];
