@@ -508,7 +508,7 @@ export const TROUBLESHOOTING_STEPS = [
     },
     {
         title: "2. Play an episode on a supported site",
-        body: `AniKehai only updates while an episode is playing on one of the ${SITES.length} supported domains. [Check supported sites](/sites).`,
+        body: `AniKehai only updates while an episode is playing on one of the ${SITES.length} supported domains. [Check supported sites](/#sites).`,
     },
     {
         title: "3. Turn on Discord’s “Share your activity” setting",

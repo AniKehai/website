@@ -19,7 +19,7 @@ export const SupportedSites = () => {
     );
 
     return (
-        <Section className="bg-surface-container-low/40 py-16">
+        <Section id="sites" className="bg-surface-container-low/40 py-16">
             <div className="flex flex-col gap-8">
                 <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <SectionHeading

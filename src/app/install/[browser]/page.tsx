@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { InstallGuideHeader } from "@/components/sections/InstallGuideHeader";
 import { InstallSteps } from "@/components/sections/InstallSteps";
 import { OtherBrowsers } from "@/components/sections/OtherBrowsers";
@@ -18,9 +19,11 @@ export async function generateMetadata({
     return guide ? { title: guide.title, description: guide.intro } : {};
 }
 
-export default async function InstallPage({
+async function InstallContent({
     params,
-}: PageProps<"/install/[browser]">) {
+}: {
+    params: Promise<{ browser: string }>;
+}) {
     const { browser } = await params;
     const guide = INSTALL_GUIDES[browser];
     const target = getInstallTarget(browser);
@@ -34,5 +37,36 @@ export default async function InstallPage({
                 <OtherBrowsers currentId={target.id} />
             </Container>
         </main>
+    );
+}
+
+function InstallSkeleton() {
+    return (
+        <main className="flex-1">
+            <Container width="4xl" className="flex flex-col gap-10 py-12">
+                <div className="flex flex-col items-center gap-4 py-12">
+                    <div className="h-8 w-48 bg-surface-container rounded-base animate-pulse" />
+                    <div className="h-4 w-64 bg-surface-container rounded-base animate-pulse" />
+                </div>
+                <div className="space-y-6">
+                    {["header", "steps", "other", "footer"].map((key) => (
+                        <div
+                            key={`install-skeleton-${key}`}
+                            className="h-24 bg-surface-container rounded-lg border animate-pulse"
+                        />
+                    ))}
+                </div>
+            </Container>
+        </main>
+    );
+}
+
+export default function InstallPage({
+    params,
+}: PageProps<"/install/[browser]">) {
+    return (
+        <Suspense fallback={<InstallSkeleton />}>
+            <InstallContent params={params} />
+        </Suspense>
     );
 }
