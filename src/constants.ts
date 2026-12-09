@@ -10,11 +10,11 @@ import {
 
 export const NAV_LINKS = [
     { href: "/", label: "Home" },
-    { href: "/sites", label: `Supported Sites (${SITES.length})` },
+    // { href: "/sites", label: `Supported Sites (${SITES.length})` },
     { href: "/troubleshooting", label: "Troubleshooting" },
     { href: "/changelog", label: "Changelog" },
     { href: "/about", label: "About" },
-    { href: "/faq", label: "FAQ" },
+    // { href: "/faq", label: "FAQ" },
 ];
 
 export const NAV_ACTIONS: { href: string; label: string; icon?: IconType }[] = [
