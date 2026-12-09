@@ -7,7 +7,7 @@ export const RelatedSites = ({ site }: { site: Site }) => (
         <CardTitle>Other supported sites</CardTitle>
         <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
             {getRelatedSites(site).map((related) => (
-                <li key={related.domain}>
+                <li key={related.key}>
                     <SiteCard site={related} compact />
                 </li>
             ))}

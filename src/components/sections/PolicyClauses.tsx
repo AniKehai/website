@@ -17,7 +17,7 @@ export const PolicyClauses = () => (
             aside="Controller & Operator"
             title="Legal Entity & Data Controller"
         >
-            <PolicyText text="**AniKehai** is an independent, non-commercial, open-source software project published and maintained by **Minkxx** (“Project Maintainer”, “we”, or “us”) under the MIT License. For the purposes of applicable data protection laws (including GDPR, UK GDPR, and CCPA/CPRA), the Project Maintainer acts as the sole controller of the software’s client-side operations." />
+            <PolicyText text="**AniKehai** is an independent, non-commercial, open-source software project published and maintained by **Minkxx** (“Project Maintainer”, “we”, or “us”) under the MIT License. For the purposes of applicable data protection laws (including GDPR, UK GDPR, and CCPA/CPRA), the Project Maintainer acts as the sole controller of the extension’s client-side operations and of the AniKehai API (api.anikehai.workers.dev) described below." />
             <dl className="grid gap-3 rounded-base border bg-surface-container p-4 sm:grid-cols-2">
                 <div className="flex flex-col">
                     <dt className={LABEL}>Operator / Maintainer</dt>
@@ -59,15 +59,23 @@ export const PolicyClauses = () => (
             number="02"
             title="Information We Process"
         >
-            <PolicyText text="AniKehai operates entirely inside your browser without a backend server. We do not collect, sell, rent, or transmit your personal browsing history to any AniKehai-operated server." />
-            <div className="flex flex-col gap-3 md:flex-row">
+            <PolicyText text="AniKehai is a browser extension with an optional account backed by the AniKehai API, a Cloudflare Worker at api.anikehai.workers.dev. We do not sell or rent your data, and we do not collect your browsing history." />
+            <div className="grid gap-3 md:grid-cols-2">
                 <PolicyMiniCard
                     title="Supported Site Metadata"
-                    body={`On the ${SITES.length} supported anime domains only, the extension reads the episode title, episode number, cover artwork URL, and playback timestamps.`}
+                    body={`On the ${SITES.length} supported anime sites only, the extension reads the episode title, episode number, cover artwork URL, and playback timestamps. This is processed in your browser to build your Rich Presence and is sent to Discord.`}
+                />
+                <PolicyMiniCard
+                    title="Account & Leaderboard Data"
+                    body="When you sign in, the API exchanges your Discord OAuth token for a 7-day session token. With leaderboard participation enabled, it stores your Discord ID, username, display name, avatar hash, server membership, and watch-time totals (daily, weekly, monthly, all-time). You appear on the public leaderboard only if you are also a member of the AniKehai Discord server."
+                />
+                <PolicyMiniCard
+                    title="Anonymous Telemetry"
+                    body="The extension sends anonymous install, update, site-usage, and de-duplicated error reports to help us fix bugs. You can turn this off in the extension’s Account settings."
                 />
                 <PolicyMiniCard
                     title="Website & Analytics"
-                    body="This website uses no user accounts, no advertising trackers, and no third-party behavioral analytics cookies."
+                    body="This website uses no user accounts, no advertising trackers, and no third-party behavioral analytics cookies. It loads public changelog, leaderboard, and usage-count data from the AniKehai API."
                 />
             </div>
         </PolicySection>
@@ -77,7 +85,7 @@ export const PolicyClauses = () => (
             number="03"
             title="Browser Permissions & Justification"
         >
-            <PolicyText text="AniKehai requests the minimum browser permissions necessary to detect anime playback and update your Discord Rich Presence:" />
+            <PolicyText text="AniKehai requests only the browser permissions it needs to detect anime playback, sign you in, and update your Discord Rich Presence:" />
             <PermissionsTable />
         </PolicySection>
 
@@ -93,6 +101,10 @@ export const PolicyClauses = () => (
                     body="Receives your Rich Presence payload (anime title, episode, cover art, and timestamps) directly over an encrypted WebSocket connection from your browser."
                 />
                 <PolicyMiniCard
+                    title="Cloudflare (AniKehai API hosting)"
+                    body="The AniKehai API runs on Cloudflare Workers, so requests from the extension and website are processed on Cloudflare’s infrastructure under its own privacy policy."
+                />
+                <PolicyMiniCard
                     title="AniList (Optional Cover Art Fallback)"
                     body="When an anime site restricts hotlinking of its cover artwork, AniKehai queries AniList’s public GraphQL API using only the anime title to fetch a displayable cover image."
                 />
@@ -104,8 +116,8 @@ export const PolicyClauses = () => (
             number="05"
             title="Data Retention, Controls & User Rights"
         >
-            <PolicyText text="Because AniKehai stores zero data on external servers, all state resides solely in your browser’s local extension storage and can be cleared or restricted at any time:" />
-            <div className="flex flex-col gap-3 md:flex-row">
+            <PolicyText text="Your settings live in your browser’s local extension storage. Account data held by the API is limited to what is described above, and you stay in control of it. Session tokens expire after 7 days." />
+            <div className="grid gap-3 md:grid-cols-2">
                 <PolicyMiniCard
                     titleSize="sm"
                     title="Privacy Mode"
@@ -113,13 +125,18 @@ export const PolicyClauses = () => (
                 />
                 <PolicyMiniCard
                     titleSize="sm"
-                    title="Broadcast Toggle"
-                    body="Immediately halts all Discord status updates without signing out."
+                    title="Activity Toggle"
+                    body="Immediately halts all Discord status updates without signing out. You can also disable individual sites."
                 />
                 <PolicyMiniCard
                     titleSize="sm"
-                    title="Full Erasure"
-                    body="Signing out or uninstalling the extension erases all local tokens."
+                    title="Leaderboard & Telemetry"
+                    body="Turn off leaderboard participation to stop sharing watch-time totals, and opt out of anonymous telemetry, in the extension’s settings."
+                />
+                <PolicyMiniCard
+                    titleSize="sm"
+                    title="Sign-out & Deletion"
+                    body="Signing out or uninstalling the extension erases all local tokens. To request deletion of server-side account data, contact the maintainer using the details in Section 06."
                 />
             </div>
         </PolicySection>

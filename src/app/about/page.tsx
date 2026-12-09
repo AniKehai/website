@@ -30,7 +30,7 @@ export default function AboutPage() {
                 <div className="flex flex-col gap-4 md:flex-row">
                     <InfoCard
                         title="What it does"
-                        body={`Turns your active episode into a live Rich Presence with title, episode, cover art, and a progress bar reflecting playing and paused states across ${SITES.length} anime sites.`}
+                        body={`Turns your active episode into a live Rich Presence with title, episode, cover art, and a progress bar reflecting playing and paused states across ${SITES.length} anime sites—with customizable presence and an optional watch-time leaderboard.`}
                     />
                     <InfoCard
                         title="Who makes it"

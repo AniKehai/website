@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { FooterDisclaimer } from "@/components/layout/FooterDisclaimer";
 import { Container } from "@/components/ui/Section";
-import { FOOTER_COLUMNS } from "@/constants";
-import { EXTENSION_VERSION } from "@/data";
+import { getFooterColumns } from "@/constants";
+import { getLatestVersion } from "@/lib/cached-api";
 import { isExternal } from "@/lib/utils";
 
-export const Footer = () => {
+export const Footer = async () => {
+    const version = await getLatestVersion();
+
     return (
         <footer className="border-t bg-surface-container-low/60 py-12">
             <Container>
@@ -29,7 +31,7 @@ export const Footer = () => {
 
                     {/* Navigation Columns */}
                     <div className="grid gap-6 sm:grid-cols-3 md:col-span-7 md:col-start-6">
-                        {FOOTER_COLUMNS.map(({ title, links }) => (
+                        {getFooterColumns(version).map(({ title, links }) => (
                             <div key={title} className="flex flex-col gap-2.5">
                                 <h3 className="text-xs font-medium uppercase leading-4 tracking-[0.6px] text-on-surface">
                                     {title}
@@ -60,7 +62,7 @@ export const Footer = () => {
 
                 {/* Bottom row */}
                 <div className="flex flex-col items-center justify-between gap-4 pt-6 text-xs font-medium leading-4 tracking-[0.2px] text-on-surface-variant sm:flex-row">
-                    <p>© 2026 AniKehai · v{EXTENSION_VERSION} · MIT Licensed</p>
+                    <p>© 2026 AniKehai · v{version} · MIT Licensed</p>
                     <FooterDisclaimer />
                 </div>
             </Container>

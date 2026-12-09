@@ -4,9 +4,14 @@ import { SiteBadge } from "@/components/ui/SiteBadge";
 import { StepNumber } from "@/components/ui/StepNumber";
 import type { Site } from "@/data";
 
-export const SiteDetails = ({ site }: { site: Site }) => {
+interface SiteDetailsProps {
+    site: Site;
+    /** Local + API-merged domains for this site. */
+    domains: string[];
+}
+
+export const SiteDetails = ({ site, domains }: SiteDetailsProps) => {
     const { name } = site;
-    const domains = [site.domain];
 
     return (
         <div className="grid gap-6 lg:grid-cols-12">

@@ -9,7 +9,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StepNumber } from "@/components/ui/StepNumber";
 import { Tabs } from "@/components/ui/Tabs";
-import { DEFAULT_INSTALL_TARGET, INSTALL_TARGETS, RELEASES_URL } from "@/data";
+import { DEFAULT_INSTALL_TARGET, INSTALL_TARGETS } from "@/data";
 
 const ID = "install";
 
@@ -62,7 +62,7 @@ export const InstallSwitcher = () => {
                                 {target.description}
                             </p>
                             <Button
-                                href={RELEASES_URL}
+                                href={target.href}
                                 icon={LuDownload}
                                 className="w-full"
                             >

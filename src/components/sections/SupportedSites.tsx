@@ -13,8 +13,9 @@ export const SupportedSites = () => {
 
     const term = query.trim().toLowerCase();
     const visible = SITES.filter(
-        ({ name, domain }) =>
-            name.toLowerCase().includes(term) || domain.includes(term),
+        ({ name, domains }) =>
+            name.toLowerCase().includes(term) ||
+            domains.some((domain) => domain.includes(term)),
     );
 
     return (
@@ -57,7 +58,7 @@ export const SupportedSites = () => {
                 {visible.length > 0 ? (
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {visible.map((site) => (
-                            <li key={site.domain}>
+                            <li key={site.key}>
                                 <SiteCard site={site} />
                             </li>
                         ))}

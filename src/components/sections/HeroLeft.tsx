@@ -1,10 +1,12 @@
-import { LuCircleCheck, LuDownload } from "react-icons/lu";
+import { LuCircleCheck, LuDownload, LuUsers } from "react-icons/lu";
 import { TrustItem } from "@/components/sections/HeroTrustItem";
 import { Button } from "@/components/ui/Button";
 import { TRUST_ITEMS } from "@/constants";
 import { GITHUB_REPO_URL } from "@/data";
+import type { Stats } from "@/lib/api";
+import { formatCompact } from "@/lib/format";
 
-export const HeroLeft = () => {
+export const HeroLeft = ({ stats }: { stats?: Stats | null }) => {
     return (
         <div className="flex flex-col items-start gap-6">
             <h1 className="font-display text-[32px] font-bold leading-9 tracking-[-1px] text-on-surface md:text-[52px] md:leading-14 md:tracking-[-1.8px]">
@@ -43,6 +45,18 @@ export const HeroLeft = () => {
                         }
                     />
                 ))}
+                {stats && (
+                    <TrustItem
+                        label={`${formatCompact(stats.dailyActiveUsers)} active today · ${formatCompact(stats.weeklyActiveUsers)} this week`}
+                        icon={
+                            <LuUsers
+                                size={16}
+                                aria-hidden
+                                className="text-primary"
+                            />
+                        }
+                    />
+                )}
             </div>
         </div>
     );

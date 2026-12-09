@@ -1,12 +1,6 @@
 import { LuDownload } from "react-icons/lu";
 import { Button } from "@/components/ui/Button";
-import {
-    EXTENSION_VERSION,
-    type InstallGuide,
-    type InstallTarget,
-    LAST_UPDATED,
-    RELEASES_URL,
-} from "@/data";
+import { type InstallGuide, type InstallTarget, LAST_UPDATED } from "@/data";
 
 interface InstallGuideHeaderProps {
     target: InstallTarget;
@@ -35,8 +29,8 @@ export const InstallGuideHeader = ({
             </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button href={RELEASES_URL} icon={LuDownload}>
-                Download Release ZIP (v{EXTENSION_VERSION})
+            <Button href={target.href} icon={LuDownload}>
+                {target.cta}
             </Button>
             <Button href="/troubleshooting" variant="secondary" size="lgSlim">
                 Troubleshooting checklist

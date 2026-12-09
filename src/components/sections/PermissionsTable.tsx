@@ -2,18 +2,33 @@ import { SITES } from "@/data";
 
 const ROWS = [
     {
-        permission: `Host permissions (${SITES.length} sites)`,
-        purpose: `Allows content scripts to run exclusively on the ${SITES.length} listed anime streaming domains to read playback state.`,
+        permission: "host_permissions",
+        purpose: `Runs content scripts on the ${SITES.length} supported anime sites and connects to discord.com and gateway.discord.gg (sign-in and Rich Presence), graphql.anilist.co (cover art fallback), and api.anikehai.workers.dev (account, leaderboard, and telemetry).`,
     },
     {
         permission: "storage",
         purpose:
-            "Saves your local preferences (Privacy toggle, Broadcast toggle) and your Discord OAuth2 session locally on your device.",
+            "Saves your settings (Privacy Mode, activity toggle, presence options, disabled sites) and your sign-in session locally in the browser.",
     },
     {
-        permission: "identity / OAuth2",
+        permission: "tabs",
         purpose:
-            "Authenticates directly with Discord’s official OAuth2 endpoint so the extension can open a Rich Presence WebSocket.",
+            "Detects which tab is playing an anime on a supported site, and completes the Discord sign-in redirect on Firefox and Android.",
+    },
+    {
+        permission: "scripting",
+        purpose:
+            "Injects the playback-detection script into supported anime pages so title, episode, and progress can be read.",
+    },
+    {
+        permission: "alarms",
+        purpose:
+            "Schedules the periodic activity check and clears your presence after a configurable period of inactivity.",
+    },
+    {
+        permission: "identity (Chromium)",
+        purpose:
+            "Opens Discord’s official OAuth2 sign-in flow in Chromium browsers. Firefox and Android redirect through anikehai.vercel.app/auth instead.",
     },
 ];
 
@@ -24,7 +39,7 @@ export const PermissionsTable = () => (
     <div className="overflow-x-auto rounded-base border bg-surface-container">
         <table className="w-full min-w-md table-fixed border-collapse">
             <colgroup>
-                <col className="w-[28%]" />
+                <col className="w-[32%]" />
                 <col />
             </colgroup>
             <thead>

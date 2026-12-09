@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
+import { ChangelogTimeline } from "@/components/sections/ChangelogTimeline";
 import { OlderVersionsCard } from "@/components/sections/OlderVersionsCard";
 import { ReleaseCard } from "@/components/sections/ReleaseCard";
 import { Container } from "@/components/ui/Section";
-import { EXTENSION_VERSION } from "@/data";
+import { getChangelogs, getLatestVersion } from "@/lib/cached-api";
 
-export const metadata: Metadata = {
-    title: `AniKehai changelog & release notes (v${EXTENSION_VERSION})`,
-    description: `Current release is v${EXTENSION_VERSION}. Full release notes and signed ZIP archives are published on GitHub.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const version = await getLatestVersion();
+    return {
+        title: `AniKehai changelog & release notes (v${version})`,
+        description: `Current release is v${version}. Full release notes and ZIP archives are published on GitHub.`,
+    };
+}
 
-export default function ChangelogPage() {
+export default async function ChangelogPage() {
+    const [entries, version] = await Promise.all([
+        getChangelogs(20),
+        getLatestVersion(),
+    ]);
+
     return (
         <main className="flex-1">
             <Container width="3xl" className="flex flex-col gap-8 pt-12 pb-29">
@@ -20,13 +29,19 @@ export default function ChangelogPage() {
                     <p className="text-[17px] leading-6.5 tracking-[-0.1px] text-on-surface-variant">
                         Current release is{" "}
                         <code className="font-mono text-xs font-medium text-primary">
-                            v{EXTENSION_VERSION}
+                            v{version}
                         </code>
-                        . Full release notes and signed ZIP archives are
-                        published on GitHub.
+                        . Full release notes and ZIP archives are published on
+                        GitHub.
                     </p>
                 </header>
-                <ReleaseCard />
+
+                {entries && entries.length > 0 ? (
+                    <ChangelogTimeline entries={entries} />
+                ) : (
+                    <ReleaseCard version={version} />
+                )}
+
                 <OlderVersionsCard />
             </Container>
         </main>

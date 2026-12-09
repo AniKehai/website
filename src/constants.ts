@@ -1,20 +1,14 @@
 import type { IconType } from "react-icons";
 import { FaDiscord, FaGithub } from "react-icons/fa6";
-import {
-    DISCORD_SERVER_URL,
-    EXTENSION_VERSION,
-    GITHUB_REPO_URL,
-    ISSUES_URL,
-    SITES,
-} from "@/data";
+import { DISCORD_SERVER_URL, GITHUB_REPO_URL, ISSUES_URL, SITES } from "@/data";
 
 export const NAV_LINKS = [
     { href: "/", label: "Home" },
-    // { href: "/sites", label: `Supported Sites (${SITES.length})` },
+    { href: "/sites", label: `Supported Sites (${SITES.length})` },
     { href: "/troubleshooting", label: "Troubleshooting" },
     { href: "/changelog", label: "Changelog" },
     { href: "/about", label: "About" },
-    // { href: "/faq", label: "FAQ" },
+    { href: "/faq", label: "FAQ" },
 ];
 
 export const NAV_ACTIONS: { href: string; label: string; icon?: IconType }[] = [
@@ -29,7 +23,7 @@ export const TRUST_ITEMS = [
     `${SITES.length} Sites Supported`,
 ];
 
-export const FOOTER_COLUMNS = [
+export const getFooterColumns = (version: string) => [
     {
         title: "Install",
         links: [
@@ -51,8 +45,9 @@ export const FOOTER_COLUMNS = [
     {
         title: "Community",
         links: [
+            { label: "Leaderboard", href: "/#leaderboard" },
             { label: "GitHub", href: GITHUB_REPO_URL },
-            { label: `Releases (v${EXTENSION_VERSION})`, href: "/changelog" },
+            { label: `Releases (v${version})`, href: "/changelog" },
             { label: "Report an issue", href: ISSUES_URL },
             { label: "Discord server", href: DISCORD_SERVER_URL },
         ],
