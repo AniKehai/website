@@ -1,4 +1,4 @@
-import type { Site, SiteTone } from "@/data";
+import { SITE_ICONS, type Site, type SiteTone } from "@/data";
 
 const TONES: Record<SiteTone, string> = {
     primary: "border-primary/30 bg-primary/15 text-primary",
@@ -14,18 +14,26 @@ const SIZES = {
 };
 
 interface SiteBadgeProps {
-    site: Pick<Site, "initials" | "icon" | "tone">;
+    site: Pick<Site, "key" | "initials" | "tone">;
     size?: keyof typeof SIZES;
 }
 
 /** Tinted rounded square with the site's initials or icon. */
 export const SiteBadge = ({
-    site: { initials, icon: Icon, tone },
+    site: { key, initials, tone },
     size = "lg",
-}: SiteBadgeProps) => (
-    <span
-        className={`flex shrink-0 items-center justify-center rounded-base border font-display font-semibold ${SIZES[size]} ${TONES[tone]}`}
-    >
-        {Icon ? <Icon size={size === "sm" ? 16 : 18} aria-hidden /> : initials}
-    </span>
-);
+}: SiteBadgeProps) => {
+    const Icon = SITE_ICONS[key];
+
+    return (
+        <span
+            className={`flex shrink-0 items-center justify-center rounded-base border font-display font-semibold ${SIZES[size]} ${TONES[tone]}`}
+        >
+            {Icon ? (
+                <Icon size={size === "sm" ? 16 : 18} aria-hidden />
+            ) : (
+                initials
+            )}
+        </span>
+    );
+};

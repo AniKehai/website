@@ -1,11 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-    /* config options here */
     cacheComponents: true,
     partialPrefetching: true,
     reactCompiler: true,
     allowedDevOrigins: ["10.39.180.67"],
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "*.anilist.co",
+            },
+            {
+                protocol: "https",
+                hostname: "cdn.discordapp.com",
+            },
+        ],
+    },
     turbopack: {
         rules: {
             "*.css": {

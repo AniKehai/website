@@ -1,12 +1,17 @@
 import { LuCircleCheck, LuDownload, LuUsers } from "react-icons/lu";
 import { TrustItem } from "@/components/sections/HeroTrustItem";
 import { Button } from "@/components/ui/Button";
-import { TRUST_ITEMS } from "@/constants";
+import { getTrustItems } from "@/constants";
 import { GITHUB_REPO_URL } from "@/data";
 import type { Stats } from "@/lib/api";
 import { formatCompact } from "@/lib/format";
 
-export const HeroLeft = ({ stats }: { stats?: Stats | null }) => {
+interface HeroLeftProps {
+    stats?: Stats | null;
+    siteCount: number;
+}
+
+export const HeroLeft = ({ stats, siteCount }: HeroLeftProps) => {
     return (
         <div className="flex flex-col items-start gap-6">
             <h1 className="font-display text-[32px] font-bold leading-9 tracking-[-1px] text-on-surface md:text-[52px] md:leading-14 md:tracking-[-1.8px]">
@@ -32,7 +37,7 @@ export const HeroLeft = ({ stats }: { stats?: Stats | null }) => {
 
             {/* 3-Item Trust Strip */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
-                {TRUST_ITEMS.map((label) => (
+                {getTrustItems(siteCount).map((label) => (
                     <TrustItem
                         key={label}
                         label={label}

@@ -8,9 +8,10 @@ import { HamburgerButton } from "@/components/layout/HamburgerButton";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLink } from "@/components/layout/NavLink";
 import { Container } from "@/components/ui/Section";
-import { NAV_ACTIONS, NAV_LINKS } from "@/constants";
+import { getNavLinks, NAV_ACTIONS } from "@/constants";
 
-export const Navbar = () => {
+export const Navbar = ({ siteCount }: { siteCount: number }) => {
+    const navLinks = getNavLinks(siteCount);
     const [isOpen, setIsOpen] = useState(false);
 
     // Close mobile menu when resizing to desktop or pressing Escape
@@ -54,7 +55,7 @@ export const Navbar = () => {
 
                         {/* Desktop: Primary Navigation */}
                         <div className="hidden shrink-0 items-center gap-5 lg:flex">
-                            {NAV_LINKS.map((link) => (
+                            {navLinks.map((link) => (
                                 <NavLink key={link.href} {...link} />
                             ))}
                         </div>
@@ -78,7 +79,11 @@ export const Navbar = () => {
             </header>
 
             {/* Mobile Menu Overlay — sibling of header, breaks out of sticky stacking context */}
-            <MobileMenu isOpen={isOpen} onClose={() => setIsOpen(false)} />
+            <MobileMenu
+                links={navLinks}
+                isOpen={isOpen}
+                onClose={() => setIsOpen(false)}
+            />
         </>
     );
 };

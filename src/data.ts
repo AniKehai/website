@@ -171,10 +171,16 @@ export interface Site {
     domain: string;
     tone: SiteTone;
     initials?: string;
-    icon?: IconType;
     /** Listed first in "Other supported sites" on every site page. */
     featured?: boolean;
 }
+
+/** Icons are looked up by site key so `Site` stays serializable for client components. */
+export const SITE_ICONS: Record<string, IconType> = {
+    aniwave: LuWaves,
+    aniwatch: LuCirclePlay,
+    voiranime: LuEye,
+};
 
 const defineSites = (sites: Omit<Site, "domain">[]): Site[] =>
     sites.map((site) => ({ ...site, domain: site.domains[0] }));
@@ -198,7 +204,6 @@ export const SITES = defineSites([
         key: "aniwave",
         name: "AniWave",
         domains: ["aniwaves.ru"],
-        icon: LuWaves,
         tone: "discord",
         featured: true,
     },
@@ -222,7 +227,6 @@ export const SITES = defineSites([
         key: "aniwatch",
         name: "AniWatch",
         domains: ["aniwatch.cx"],
-        icon: LuCirclePlay,
         tone: "warning",
         featured: true,
     },
@@ -268,7 +272,6 @@ export const SITES = defineSites([
         key: "voiranime",
         name: "VoirAnime",
         domains: ["voiranime.cx"],
-        icon: LuEye,
         tone: "primary",
         featured: true,
     },
@@ -301,8 +304,12 @@ export const getSite = (slug: string) =>
     SITES.find((site) => getSiteSlug(site) === slug);
 
 /** Sibling sites for a site page: featured first, then the rest, minus itself. */
-export const getRelatedSites = (current: Site, limit = 8) =>
-    [...SITES.filter((s) => s.featured), ...SITES.filter((s) => !s.featured)]
+export const getRelatedSites = (
+    current: Site,
+    sites: Site[] = SITES,
+    limit = 8,
+) =>
+    [...sites.filter((s) => s.featured), ...sites.filter((s) => !s.featured)]
         .filter((s) => s.key !== current.key)
         .slice(0, limit);
 
@@ -508,7 +515,7 @@ export const TROUBLESHOOTING_STEPS = [
     },
     {
         title: "2. Play an episode on a supported site",
-        body: `AniKehai only updates while an episode is playing on one of the ${SITES.length} supported domains. [Check supported sites](/#sites).`,
+        body: `AniKehai only updates while an episode is playing on one of the ${SITES.length} supported domains. [Check supported sites](/sites).`,
     },
     {
         title: "3. Turn on Discord’s “Share your activity” setting",

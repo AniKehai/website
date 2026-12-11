@@ -9,6 +9,7 @@
     --surface-container-low: #12101a;
     --surface-container: #191624;
     --surface-discord: #111214;
+    --surface-discord-raised: #1a1b1e;
     --on-surface-variant: #b2afc4;
 
     /* ---- Brand & semantics ---- */
@@ -66,6 +67,7 @@
     --surface-container-low: #f5f3f8;
     --surface-container: #e9e6f0;
     --surface-discord: #f4f3f6;
+    --surface-discord-raised: #ffffff;
     --on-surface-variant: #6e6a7a;
     --outline: #7c5d8c;
     --border-color: rgba(11, 10, 15, 0.08);
@@ -81,6 +83,7 @@
     --surface-container-low: #12101a;
     --surface-container: #191624;
     --surface-discord: #111214;
+    --surface-discord-raised: #1a1b1e;
     --on-surface-variant: #b2afc4;
     --outline: #7c5d8c;
     --border-color: rgba(244, 244, 248, 0.1);
@@ -107,6 +110,7 @@
     --color-surface-container-low: var(--surface-container-low);
     --color-surface-container: var(--surface-container);
     --color-surface-discord: var(--surface-discord);
+    --color-surface-discord-raised: var(--surface-discord-raised);
     --color-on-surface-variant: var(--on-surface-variant);
     --color-border: var(--border-color);
     --color-glass: var(--glass-navbar);

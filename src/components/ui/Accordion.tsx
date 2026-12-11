@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { LuPlus } from "react-icons/lu";
+import { RichText } from "@/components/ui/RichText";
 
 interface AccordionProps {
     items: { question: string; answer: string }[];
@@ -56,7 +57,7 @@ export const Accordion = ({ items, defaultOpen = 0 }: AccordionProps) => {
                         >
                             <div className="overflow-hidden">
                                 <p className="px-5 pt-1 pb-4 text-sm leading-5.5 text-on-surface-variant">
-                                    {answer}
+                                    <RichText text={answer} />
                                 </p>
                             </div>
                         </section>

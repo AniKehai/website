@@ -46,6 +46,25 @@ export interface Stats {
     weeklyActiveUsers: number;
 }
 
+export interface FaqEntry {
+    id: number;
+    question: string;
+    answer: string;
+    sortOrder: number;
+}
+
+export type AnnouncementLevel = "info" | "warning" | "success";
+
+export interface Announcement {
+    id: number;
+    message: string;
+    level: AnnouncementLevel;
+    /** Optional "Learn more" link: a site path or an https URL. */
+    href: string | null;
+    active: boolean;
+    updatedAt: string;
+}
+
 export interface ApiSite {
     key: string;
     displayName: string;
@@ -102,6 +121,18 @@ export async function fetchStats(): Promise<Stats | null> {
 export async function fetchApiSites(): Promise<ApiSite[] | null> {
     const data = await get<{ sites: ApiSite[] }>("/v1/sites");
     return data && Array.isArray(data.sites) ? data.sites : null;
+}
+
+export async function fetchFaqs(): Promise<FaqEntry[] | null> {
+    const data = await get<{ faqs: FaqEntry[] }>("/v1/faqs");
+    return data && Array.isArray(data.faqs) ? data.faqs : null;
+}
+
+export async function fetchAnnouncement(): Promise<Announcement | null> {
+    const data = await get<{ announcement: Announcement | null }>(
+        "/v1/announcement",
+    );
+    return data?.announcement ?? null;
 }
 
 /**

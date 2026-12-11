@@ -6,24 +6,24 @@ import { SiteCard } from "@/components/sections/SiteCard";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ISSUES_URL, SITES } from "@/data";
+import { ISSUES_URL, type Site } from "@/data";
 
-export const SupportedSites = () => {
+export const SupportedSites = ({ sites }: { sites: Site[] }) => {
     const [query, setQuery] = useState("");
 
     const term = query.trim().toLowerCase();
-    const visible = SITES.filter(
+    const visible = sites.filter(
         ({ name, domains }) =>
             name.toLowerCase().includes(term) ||
             domains.some((domain) => domain.includes(term)),
     );
 
     return (
-        <Section id="sites" className="bg-surface-container-low/40 py-16">
+        <Section className="bg-surface-container-low/40 py-16">
             <div className="flex flex-col gap-8">
                 <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <SectionHeading
-                        title={`${SITES.length} Supported Anime Sites`}
+                        title={`${sites.length} Supported Anime Sites`}
                         description="Automatic title, episode, and progress detection across every listed domain."
                     />
 

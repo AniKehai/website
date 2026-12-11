@@ -1,6 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
+import { FaPlay } from "react-icons/fa6";
+import { LuEllipsis } from "react-icons/lu";
 import { Card } from "@/components/ui/Card";
 import { EPISODES } from "@/data";
 
@@ -41,7 +44,8 @@ export const DiscordPreviewCard = () => {
     }, []);
 
     const { title, episode, duration } = EPISODES[playback.index];
-    const progress = (playback.elapsed / toSeconds(duration)) * 100;
+    const total = toSeconds(duration);
+    const progress = (playback.elapsed / total) * 100;
 
     return (
         <div className="relative isolate flex w-full flex-col items-center">
@@ -72,36 +76,62 @@ export const DiscordPreviewCard = () => {
                     </div>
                 </div>
 
-                {/* Activity */}
-                <div className="flex flex-col gap-3">
-                    <h4 className="text-xs font-medium uppercase leading-4 tracking-[0.6px] text-on-surface-variant">
-                        Watching anime
-                    </h4>
-
-                    <div className="flex items-center gap-3.5">
-                        <div className="size-16 shrink-0 rounded-md border bg-surface-container" />
-                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <h3 className="truncate text-lg font-semibold leading-6 tracking-[-0.2px] text-on-surface">
-                                {title}
-                            </h3>
-                            <p className="truncate text-sm leading-5.5 text-on-surface-variant">
-                                {episode}
-                            </p>
-                        </div>
+                {/* Activity panel */}
+                <div className="flex flex-col gap-2.5 rounded-lg border border-(--border-highlight) bg-surface-discord-raised p-3.5">
+                    <div className="flex items-center justify-between">
+                        <p className="text-xs font-medium leading-4.5 text-on-surface">
+                            Watching Anime
+                        </p>
+                        <LuEllipsis
+                            size={18}
+                            aria-hidden
+                            className="text-on-surface-variant"
+                        />
                     </div>
 
-                    {/* Progress bar + tabular timestamps */}
-                    <div className="flex flex-col gap-1.5 pt-1">
-                        <div className="h-1.5 overflow-clip rounded-full bg-surface-container">
-                            <div
-                                key={playback.index}
-                                className="h-full rounded-full bg-primary transition-[width] duration-1000 ease-linear"
-                                style={{ width: `${progress}%` }}
+                    <div className="flex items-center gap-3.5">
+                        {/* Activity icon and play badge */}
+                        <div className="relative size-17 shrink-0">
+                            <Image
+                                src="/images/anikehai-logo.png"
+                                alt=""
+                                fill
+                                sizes="68px"
+                                className="size-full rounded-md object-cover"
                             />
+                            {/* Play badge overlay */}
+                            <div className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full border-2 border-surface-discord-raised bg-white text-black drop-shadow-[0_1px_1px_rgb(0_0_0/0.05)]">
+                                <FaPlay size={10} className="ml-0.5" />
+                            </div>
                         </div>
-                        <div className="flex items-center justify-between font-mono text-xs font-medium leading-4 tabular-nums text-on-surface-variant">
-                            <span>{toClock(playback.elapsed)}</span>
-                            <span>{duration}</span>
+
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                            <h4 className="truncate text-[15px] font-semibold leading-[20.63px] text-on-surface">
+                                {title}
+                            </h4>
+                            <p className="truncate text-[13px] leading-[17.88px] text-on-surface-variant">
+                                {episode}
+                            </p>
+
+                            {/* Inline progress bar + tabular timestamps */}
+                            <div className="flex items-center gap-2.5 pt-1.5 font-mono text-xs leading-4.5 tabular-nums text-on-surface-variant">
+                                <span>{toClock(playback.elapsed)}</span>
+                                <div
+                                    role="progressbar"
+                                    aria-label="Playback progress"
+                                    aria-valuemin={0}
+                                    aria-valuemax={total}
+                                    aria-valuenow={playback.elapsed}
+                                    className="h-1 min-w-px flex-1 overflow-clip rounded-full bg-white/15"
+                                >
+                                    <div
+                                        key={playback.index}
+                                        className="h-full rounded-full bg-white transition-[width] duration-1000 ease-linear"
+                                        style={{ width: `${progress}%` }}
+                                    />
+                                </div>
+                                <span>{duration}</span>
+                            </div>
                         </div>
                     </div>
                 </div>

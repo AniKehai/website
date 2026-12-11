@@ -3,14 +3,15 @@
 import { FaXmark } from "react-icons/fa6";
 import { NavLink } from "@/components/layout/NavLink";
 import { Button } from "@/components/ui/Button";
-import { NAV_ACTIONS, NAV_LINKS } from "@/constants";
+import { NAV_ACTIONS } from "@/constants";
 
 interface MobileMenuProps {
+    links: { href: string; label: string }[];
     isOpen: boolean;
     onClose: () => void;
 }
 
-export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
+export const MobileMenu = ({ links, isOpen, onClose }: MobileMenuProps) => {
     if (!isOpen) return null;
 
     return (
@@ -31,7 +32,7 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
             {/* Menu content */}
             <div className="flex-1 space-y-8 overflow-y-auto p-6">
                 <div className="space-y-3">
-                    {NAV_LINKS.map((link) => (
+                    {links.map((link) => (
                         <NavLink key={link.href} {...link} onClick={onClose} />
                     ))}
                 </div>
