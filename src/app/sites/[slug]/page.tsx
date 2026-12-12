@@ -7,6 +7,7 @@ import { SiteDetails } from "@/features/sites/SiteDetails";
 import { SiteHeader } from "@/features/sites/SiteHeader";
 import { TroubleshootCallout } from "@/features/sites/TroubleshootCallout";
 import { getSites } from "@/shared/api/queries";
+import { pageMetadata } from "@/shared/seo/metadata";
 import { Container } from "@/shared/ui/Section";
 
 export function generateStaticParams() {
@@ -20,10 +21,11 @@ export async function generateMetadata({
     const site = (await getSites()).find((s) => s.key === slug);
     if (!site) return {};
 
-    return {
-        title: `${site.name} Discord Rich Presence`,
-        description: `Show the anime you’re watching on ${site.name} on your Discord profile with title, episode, cover art, and live progress—no desktop app required.`,
-    };
+    return pageMetadata(
+        `/sites/${encodeURIComponent(site.key)}`,
+        `${site.name} Discord Rich Presence`,
+        `Show what you’re watching on ${site.name} in Discord. Check supported domains including ${site.domain}, link your account and start an episode.`,
+    );
 }
 
 export default async function SitePage({ params }: PageProps<"/sites/[slug]">) {

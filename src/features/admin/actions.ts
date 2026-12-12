@@ -48,6 +48,7 @@ const success = (message: string): FormState => ({
 /** Public pages read these through cache tags; refresh them and the admin list. */
 const refresh = (tag: "sites" | "changelogs" | "faqs" | "announcement") => {
     updateTag(tag);
+    if (tag === "sites") revalidatePath("/sitemap.xml");
     revalidatePath(`/admin/${tag}`);
     if (tag === "faqs") revalidatePath("/");
     else revalidatePath("/", "layout");

@@ -4,13 +4,14 @@ import { PolicyClauses } from "@/features/privacy/PolicyClauses";
 import { PolicyHeader } from "@/features/privacy/PolicyHeader";
 import { PolicyToc } from "@/features/privacy/PolicyToc";
 import { getLatestVersion, getSites } from "@/shared/api/queries";
+import { pageMetadata } from "@/shared/seo/metadata";
 import { Container } from "@/shared/ui/Section";
 
-export const metadata: Metadata = {
-    title: "Privacy Policy, Permissions & Legal Notice",
-    description:
-        "How the AniKehai browser extension and website process information, the exact browser permissions required, and the legal entity responsible for the project.",
-};
+export const metadata: Metadata = pageMetadata(
+    "/privacy",
+    "Privacy policy and extension permissions",
+    "See what AniKehai reads in your browser, which Discord account details it uses, how watch time is stored and how to control sharing.",
+);
 
 export default async function PrivacyPage() {
     const [version, sites] = await Promise.all([

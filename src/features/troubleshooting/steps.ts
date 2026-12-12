@@ -16,7 +16,7 @@ export const TROUBLESHOOTING_STEPS = [
     },
     {
         title: "4. Check the privacy and broadcast toggles",
-        body: "Privacy mode shows “Anime — Private Session.” Broadcast off sends nothing at all. Your Discord account stays linked either way.",
+        body: "Turn off **Hide Activity** to share your status. If the title is private, check **Go Incognito**. To show episode names, enable **Show Episode Title**.",
     },
     {
         title: "5. Use a supported browser",

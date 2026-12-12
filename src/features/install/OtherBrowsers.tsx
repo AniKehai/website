@@ -3,9 +3,9 @@ import { LuArrowRight } from "react-icons/lu";
 import { INSTALL_TARGETS } from "@/features/install/browsers";
 import { CardTitle } from "@/shared/ui/CardTitle";
 
-export const OtherBrowsers = ({ currentId }: { currentId: string }) => (
+export const OtherBrowsers = ({ currentId }: { currentId?: string }) => (
     <section className="flex flex-col gap-4">
-        <CardTitle>Other browsers</CardTitle>
+        {currentId && <CardTitle>Other browsers</CardTitle>}
         <ul className="flex flex-col gap-3 sm:flex-row">
             {INSTALL_TARGETS.filter(({ id }) => id !== currentId).map(
                 ({ id, label, icon: Icon }) => (

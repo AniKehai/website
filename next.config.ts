@@ -5,6 +5,20 @@ const nextConfig: NextConfig = {
     partialPrefetching: true,
     reactCompiler: true,
     allowedDevOrigins: ["10.39.180.67"],
+    async headers() {
+        const headers = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+        return [
+            {
+                source: "/:path*",
+                has: [{ type: "host", value: "preview[.]anikehai[.]app" }],
+                headers,
+            },
+            ...["/admin/:path*", "/auth", "/api/:path*"].map((source) => ({
+                source,
+                headers,
+            })),
+        ];
+    },
     images: {
         remotePatterns: [
             {

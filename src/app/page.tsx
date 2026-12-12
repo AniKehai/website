@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { FaqSection } from "@/features/faq/FaqSection";
 import { DiscordPreviewCard } from "@/features/home/DiscordPreviewCard";
 import { HeroLeft } from "@/features/home/HeroLeft";
-
 import { InstallSwitcher } from "@/features/install/InstallSwitcher";
 import { LeaderboardSection } from "@/features/leaderboard/LeaderboardSection";
 import { WeeklyLeaderboard } from "@/features/leaderboard/WeeklyLeaderboard";
@@ -12,15 +11,16 @@ import {
     getLatestVersion,
     getLeaderboard,
     getSites,
-    getStats,
 } from "@/shared/api/queries";
+import { pageMetadata } from "@/shared/seo/metadata";
+import { SiteIdentity } from "@/shared/seo/SiteIdentity";
 import { Section } from "@/shared/ui/Section";
 
-async function HeroStats() {
-    const [stats, sites] = await Promise.all([getStats(), getSites()]);
-    return <HeroLeft stats={stats} siteCount={sites.length} />;
-}
-
+export const metadata = pageMetadata(
+    "/",
+    "AniKehai – Anime Discord Rich Presence Extension",
+    "Show what anime you’re watching on Discord with episode titles, cover art and live progress. Install the free extension for Chrome, Firefox, Edge or Android.",
+);
 async function InstallSection() {
     return <InstallSwitcher version={await getLatestVersion()} />;
 }
@@ -33,19 +33,11 @@ export default function Home() {
     return (
         <WeeklyLeaderboard initial={getLeaderboard("weekly", 10)}>
             <main className="flex-1">
+                <SiteIdentity />
                 <Section className="overflow-clip py-20">
                     <div className="flex flex-col gap-12 lg:grid lg:grid-cols-12 lg:items-center">
                         <div className="lg:col-span-7">
-                            <Suspense
-                                fallback={
-                                    <HeroLeft
-                                        stats={null}
-                                        siteCount={SITES.length}
-                                    />
-                                }
-                            >
-                                <HeroStats />
-                            </Suspense>
+                            <HeroLeft />
                         </div>
                         <div className="lg:col-span-5 lg:col-start-8">
                             <DiscordPreviewCard />

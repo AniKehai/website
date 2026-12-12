@@ -1,17 +1,15 @@
+import Link from "next/link";
+import { Suspense } from "react";
 import { LuCircleCheck, LuDownload, LuUsers } from "react-icons/lu";
 import { TrustItem } from "@/features/home/HeroTrustItem";
+import { getSites, getStats } from "@/shared/api/queries";
 import { formatCompact } from "@/shared/format";
 import { getTrustItems } from "@/shared/layout/navigation";
 import { GITHUB_REPO_URL } from "@/shared/links";
+import { guidePath } from "@/shared/seo/metadata";
 import { Button } from "@/shared/ui/Button";
-import type { Stats } from "@/types/api";
 
-interface HeroLeftProps {
-    stats?: Stats | null;
-    siteCount: number;
-}
-
-export const HeroLeft = ({ stats, siteCount }: HeroLeftProps) => {
+export const HeroLeft = () => {
     return (
         <div className="flex flex-col items-start gap-6">
             <h1 className="font-display text-[32px] font-bold leading-9 tracking-[-1px] text-on-surface md:text-[52px] md:leading-14 md:tracking-[-1.8px]">
@@ -22,7 +20,14 @@ export const HeroLeft = ({ stats, siteCount }: HeroLeftProps) => {
             <p className="max-w-xl text-[17px] leading-6.5 tracking-[-0.1px] text-on-surface-variant">
                 AniKehai turns your active anime tab into a live Discord Rich
                 Presence with cover art, episode titles, and real-time progress.
-                Zero desktop apps—everything runs inside your browser.
+                It runs in your browser.{" "}
+                <Link
+                    className="text-primary underline underline-offset-4"
+                    href={guidePath}
+                >
+                    See how to show anime on Discord
+                </Link>
+                .
             </p>
 
             {/* Primary + Secondary CTAs */}
@@ -35,34 +40,42 @@ export const HeroLeft = ({ stats, siteCount }: HeroLeftProps) => {
                 </Button>
             </div>
 
-            {/* 3-Item Trust Strip */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
-                {getTrustItems(siteCount).map((label) => (
-                    <TrustItem
-                        key={label}
-                        label={label}
-                        icon={
-                            <LuCircleCheck
-                                size={16}
-                                aria-hidden
-                                className="text-success"
-                            />
-                        }
-                    />
-                ))}
-                {stats && (
-                    <TrustItem
-                        label={`${formatCompact(stats.dailyActiveUsers)} active today · ${formatCompact(stats.weeklyActiveUsers)} this week`}
-                        icon={
-                            <LuUsers
-                                size={16}
-                                aria-hidden
-                                className="text-primary"
-                            />
-                        }
-                    />
-                )}
-            </div>
+            <Suspense fallback={<div aria-hidden="true" className="min-h-6" />}>
+                <TrustStrip />
+            </Suspense>
         </div>
     );
 };
+
+async function TrustStrip() {
+    const [stats, sites] = await Promise.all([getStats(), getSites()]);
+    return (
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+            {getTrustItems(sites.length).map((label) => (
+                <TrustItem
+                    key={label}
+                    label={label}
+                    icon={
+                        <LuCircleCheck
+                            size={16}
+                            aria-hidden
+                            className="text-success"
+                        />
+                    }
+                />
+            ))}
+            {stats && (
+                <TrustItem
+                    label={`${formatCompact(stats.dailyActiveUsers)} active today · ${formatCompact(stats.weeklyActiveUsers)} this week`}
+                    icon={
+                        <LuUsers
+                            size={16}
+                            aria-hidden
+                            className="text-primary"
+                        />
+                    }
+                />
+            )}
+        </div>
+    );
+}

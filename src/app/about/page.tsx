@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { EtymologyCard } from "@/features/about/EtymologyCard";
 import { InfoCard } from "@/features/about/InfoCard";
 import { getSites } from "@/shared/api/queries";
+import { pageMetadata } from "@/shared/seo/metadata";
 import { Button } from "@/shared/ui/Button";
 import { Container } from "@/shared/ui/Section";
 
-export const metadata: Metadata = {
-    title: "About AniKehai",
-    description:
-        "A free, open-source browser extension that shows the anime you’re watching as a live Discord Rich Presence.",
-};
+export const metadata: Metadata = pageMetadata(
+    "/about",
+    "About AniKehai, the open-source Discord anime extension",
+    "Learn how AniKehai detects anime playback in your browser, updates Discord Rich Presence and lets you control what appears on your profile.",
+);
 
 export default async function AboutPage() {
     const sites = await getSites();

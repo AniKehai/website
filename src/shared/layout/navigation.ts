@@ -5,6 +5,7 @@ import {
     GITHUB_REPO_URL,
     ISSUES_URL,
 } from "@/shared/links";
+import { guidePath } from "@/shared/seo/metadata";
 
 export const getNavLinks = (siteCount: number) => [
     { href: "/", label: "Home" },
@@ -31,6 +32,7 @@ export const getFooterColumns = (version: string | null) => [
     {
         title: "Install",
         links: [
+            { label: "Discord setup guide", href: guidePath },
             { label: "Firefox", href: "/install/firefox" },
             { label: "Edge", href: "/install/edge" },
             { label: "Chrome / Brave", href: "/install/chrome" },

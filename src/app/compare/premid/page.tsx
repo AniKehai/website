@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { ComparisonTable } from "@/features/comparison/ComparisonTable";
 import { CHOOSE_ANIKEHAI, CHOOSE_PREMID } from "@/features/comparison/content";
 import { DecisionCard } from "@/features/comparison/DecisionCard";
+import { pageMetadata } from "@/shared/seo/metadata";
 import { Container } from "@/shared/ui/Section";
 
-export const metadata: Metadata = {
-    title: "AniKehai as a PreMiD alternative for anime",
-    description:
-        "Both tools put what you’re watching on Discord, but take different approaches. Here’s how AniKehai and PreMiD compare.",
-};
+export const metadata: Metadata = pageMetadata(
+    "/compare/premid",
+    "AniKehai vs PreMiD for anime on Discord",
+    "Compare setup, browser support and anime playback features to decide which Discord Rich Presence tool fits how you watch.",
+);
 
 export default function ComparePreMiD() {
     return (

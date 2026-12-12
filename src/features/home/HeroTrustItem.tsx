@@ -1,5 +1,3 @@
-"use client";
-
 interface TrustItemProps {
     icon: React.ReactNode;
     label: string;

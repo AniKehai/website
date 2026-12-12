@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ContentRefresh } from "@/shared/layout/ContentRefresh";
+import { origin } from "@/shared/seo/metadata";
 import "./globals.css";
 import { Suspense } from "react";
 import { getSites } from "@/shared/api/queries";
@@ -27,11 +28,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL(origin),
     title: "AniKehai",
-    description:
-        "AniKehai — Anime Discord Rich Presence for your Discord profile",
+    robots:
+        process.env.VERCEL_ENV === "preview"
+            ? { index: false, follow: false }
+            : {
+                  googleBot: { "max-image-preview": "large" },
+              },
 };
-
 async function SiteNavigation() {
     const sites = await getSites();
     return <Navbar siteCount={sites.length} />;

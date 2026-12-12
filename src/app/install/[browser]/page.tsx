@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getInstallTarget, INSTALL_GUIDES } from "@/features/install/browsers";
@@ -6,6 +7,7 @@ import { InstallGuideHeader } from "@/features/install/InstallGuideHeader";
 import { InstallSteps } from "@/features/install/InstallSteps";
 import { OtherBrowsers } from "@/features/install/OtherBrowsers";
 import { getLatestVersion } from "@/shared/api/queries";
+import { guidePath, pageMetadata } from "@/shared/seo/metadata";
 import { Container } from "@/shared/ui/Section";
 
 export function generateStaticParams() {
@@ -17,7 +19,25 @@ export async function generateMetadata({
 }: PageProps<"/install/[browser]">): Promise<Metadata> {
     const { browser } = await params;
     const guide = INSTALL_GUIDES[browser];
-    return guide ? { title: guide.title, description: guide.intro } : {};
+    const target = getInstallTarget(browser);
+    if (!guide || !target) return {};
+    const title =
+        browser === "android"
+            ? "How to show anime on Discord on Android"
+            : `AniKehai for ${target.label} – Anime Discord Rich Presence`;
+    const descriptions: Record<string, string> = {
+        chrome: "Download the AniKehai ZIP, load it in Chrome, Brave, Opera or Vivaldi and link Discord to show anime titles and episode progress on your profile.",
+        firefox:
+            "Install AniKehai from Firefox Add-ons, link your Discord account and share the anime you watch on desktop or Android.",
+        edge: "Get AniKehai from Microsoft Edge Add-ons, connect Discord and show anime episodes and playback progress while you watch in Edge.",
+        android:
+            "Set up Discord Rich Presence for anime on Android. Choose a compatible browser, install AniKehai and link your Discord account.",
+    };
+    return pageMetadata(
+        `/install/${target.id}`,
+        title,
+        descriptions[target.id] ?? guide.intro,
+    );
 }
 
 async function InstallContent({
@@ -39,6 +59,13 @@ async function InstallContent({
                     guide={guide}
                 />
                 <InstallSteps browser={target.label} steps={guide.steps} />
+                <Link
+                    className="text-primary underline underline-offset-4"
+                    href={guidePath}
+                >
+                    Next, set up anime activity on Discord and check your
+                    profile
+                </Link>
                 <OtherBrowsers currentId={target.id} />
             </Container>
         </main>

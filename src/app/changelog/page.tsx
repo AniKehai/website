@@ -7,15 +7,14 @@ import {
     getLatestVersion,
     getSites,
 } from "@/shared/api/queries";
+import { pageMetadata } from "@/shared/seo/metadata";
 import { Container } from "@/shared/ui/Section";
 
-export async function generateMetadata(): Promise<Metadata> {
-    const version = await getLatestVersion();
-    return {
-        title: `AniKehai changelog & release notes${version ? ` (v${version})` : ""}`,
-        description: `Full release notes and ZIP archives are published on GitHub.`,
-    };
-}
+export const metadata: Metadata = pageMetadata(
+    "/changelog",
+    "AniKehai changelog and extension release notes",
+    "See the latest AniKehai extension features, fixes and improvements. Find release notes and download links for previous versions.",
+);
 
 export default async function ChangelogPage() {
     const [entries, version, sites] = await Promise.all([

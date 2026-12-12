@@ -1,4 +1,7 @@
+import Link from "next/link";
+import { detectionTips } from "@/features/sites/detectionTips";
 import { SiteBadge } from "@/features/sites/SiteBadge";
+import { guidePath } from "@/shared/seo/metadata";
 import { Card } from "@/shared/ui/Card";
 import { CardTitle } from "@/shared/ui/CardTitle";
 import { StepNumber } from "@/shared/ui/StepNumber";
@@ -6,6 +9,7 @@ import type { Site } from "@/types/sites";
 
 export const SiteDetails = ({ site }: { site: Site }) => {
     const { name, domains } = site;
+    const tip = detectionTips[site.key];
 
     return (
         <div className="grid gap-6 lg:grid-cols-12">
@@ -36,8 +40,13 @@ export const SiteDetails = ({ site }: { site: Site }) => {
                     <li className="flex items-start gap-3">
                         <StepNumber>1</StepNumber>
                         <p>
-                            Install AniKehai in Firefox, Chromium, or a
-                            supported Android browser.
+                            <Link
+                                className="text-primary underline underline-offset-4"
+                                href={guidePath}
+                            >
+                                Set up AniKehai
+                            </Link>{" "}
+                            in the browser you use for {name}.
                         </p>
                     </li>
                     <li className="flex items-start gap-3">
@@ -58,6 +67,14 @@ export const SiteDetails = ({ site }: { site: Site }) => {
                         </p>
                     </li>
                 </ol>
+                {tip && (
+                    <aside className="border-t pt-4 text-sm leading-6 text-on-surface-variant">
+                        <h3 className="font-semibold text-on-surface">
+                            Checking episode detection on {name}
+                        </h3>
+                        {tip}
+                    </aside>
+                )}
             </Card>
         </div>
     );
