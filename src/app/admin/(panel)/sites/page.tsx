@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import { ErrorCard } from "@/components/admin/fields";
-import { SitesManager } from "@/components/admin/SitesManager";
-import { SITES } from "@/data";
-import { adminGetSites } from "@/lib/admin-api";
-import { requireAdmin } from "@/lib/admin-session";
+import { adminGetSites } from "@/features/admin/api";
+import { ErrorCard } from "@/features/admin/fields";
+import { SitesManager } from "@/features/admin/SitesManager";
+import { requireAdmin } from "@/features/admin/session";
+import { SITES } from "@/features/sites/catalog";
 
 async function Content() {
     await requireAdmin();

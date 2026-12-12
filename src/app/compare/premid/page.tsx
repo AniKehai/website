@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComparisonTable } from "@/components/sections/ComparisonTable";
-import { DecisionCard } from "@/components/sections/DecisionCard";
-import { Container } from "@/components/ui/Section";
-import { CHOOSE_ANIKEHAI, CHOOSE_PREMID } from "@/data";
+import { ComparisonTable } from "@/features/comparison/ComparisonTable";
+import { CHOOSE_ANIKEHAI, CHOOSE_PREMID } from "@/features/comparison/content";
+import { DecisionCard } from "@/features/comparison/DecisionCard";
+import { Container } from "@/shared/ui/Section";
 
 export const metadata: Metadata = {
     title: "AniKehai as a PreMiD alternative for anime",

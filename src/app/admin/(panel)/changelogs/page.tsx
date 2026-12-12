@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { ChangelogManager } from "@/components/admin/ChangelogManager";
-import { ErrorCard } from "@/components/admin/fields";
-import { adminGetChangelogs } from "@/lib/admin-api";
-import { requireAdmin } from "@/lib/admin-session";
+import { adminGetChangelogs } from "@/features/admin/api";
+import { ChangelogManager } from "@/features/admin/ChangelogManager";
+import { ErrorCard } from "@/features/admin/fields";
+import { requireAdmin } from "@/features/admin/session";
 
 async function Content() {
     await requireAdmin();

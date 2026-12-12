@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { RelatedSites } from "@/components/sections/RelatedSites";
-import { SiteDetails } from "@/components/sections/SiteDetails";
-import { SiteHeader } from "@/components/sections/SiteHeader";
-import { TroubleshootCallout } from "@/components/sections/TroubleshootCallout";
-import { Container } from "@/components/ui/Section";
-import { getSiteSlug, SITES } from "@/data";
-import { getSites } from "@/lib/cached-api";
+import { SITES } from "@/features/sites/catalog";
+import { getSiteSlug } from "@/features/sites/helpers";
+import { RelatedSites } from "@/features/sites/RelatedSites";
+import { SiteDetails } from "@/features/sites/SiteDetails";
+import { SiteHeader } from "@/features/sites/SiteHeader";
+import { TroubleshootCallout } from "@/features/sites/TroubleshootCallout";
+import { getSites } from "@/shared/api/queries";
+import { Container } from "@/shared/ui/Section";
 
 export function generateStaticParams() {
     return SITES.map((site) => ({ slug: getSiteSlug(site) }));

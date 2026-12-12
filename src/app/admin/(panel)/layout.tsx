@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { logoutAction } from "@/app/admin/actions";
-import { AdminNav } from "@/components/admin/AdminNav";
-import { BTN_SECONDARY } from "@/components/admin/fields";
-import { Container } from "@/components/ui/Section";
+import { AdminNav } from "@/features/admin/AdminNav";
+import { logoutAction } from "@/features/admin/actions";
+import { BTN_SECONDARY } from "@/features/admin/fields";
+import { Container } from "@/shared/ui/Section";
 
 export default function AdminPanelLayout({
     children,

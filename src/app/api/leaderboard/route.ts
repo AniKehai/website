@@ -1,4 +1,4 @@
-import { getLeaderboard } from "@/lib/cached-api";
+import { getLeaderboard } from "@/shared/api/queries";
 
 export async function GET(request: Request) {
     const period = new URL(request.url).searchParams.get("period");

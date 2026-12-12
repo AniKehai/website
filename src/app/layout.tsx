@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { ContentRefresh } from "@/shared/layout/ContentRefresh";
 import "./globals.css";
-import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { getSites } from "@/lib/cached-api";
+import { Suspense } from "react";
+import { getSites } from "@/shared/api/queries";
+import { AnnouncementBanner } from "@/shared/layout/AnnouncementBanner";
+import { Footer } from "@/shared/layout/Footer";
+import { Navbar } from "@/shared/layout/Navbar";
 
 const display = Plus_Jakarta_Sans({
     variable: "--font-pjs",
@@ -30,19 +32,33 @@ export const metadata: Metadata = {
         "AniKehai — Anime Discord Rich Presence for your Discord profile",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+async function SiteNavigation() {
     const sites = await getSites();
+    return <Navbar siteCount={sites.length} />;
+}
 
+export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="en"
             className={`${display.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
         >
             <body className="flex min-h-full flex-col">
-                <AnnouncementBanner />
-                <Navbar siteCount={sites.length} />
+                <ContentRefresh />
+                <Suspense fallback={null}>
+                    <AnnouncementBanner />
+                </Suspense>
+                <Suspense
+                    fallback={
+                        <div aria-hidden="true" className="h-16 shrink-0" />
+                    }
+                >
+                    <SiteNavigation />
+                </Suspense>
                 {children}
-                <Footer />
+                <Suspense fallback={null}>
+                    <Footer />
+                </Suspense>
             </body>
         </html>
     );

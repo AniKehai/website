@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
-import { ChangelogTimeline } from "@/components/sections/ChangelogTimeline";
-import { OlderVersionsCard } from "@/components/sections/OlderVersionsCard";
-import { ReleaseCard } from "@/components/sections/ReleaseCard";
-import { Container } from "@/components/ui/Section";
-import { getChangelogs, getLatestVersion } from "@/lib/cached-api";
+import { ChangelogTimeline } from "@/features/releases/ChangelogTimeline";
+import { OlderVersionsCard } from "@/features/releases/OlderVersionsCard";
+import { ReleaseCard } from "@/features/releases/ReleaseCard";
+import {
+    getChangelogs,
+    getLatestVersion,
+    getSites,
+} from "@/shared/api/queries";
+import { Container } from "@/shared/ui/Section";
 
 export async function generateMetadata(): Promise<Metadata> {
     const version = await getLatestVersion();
     return {
-        title: `AniKehai changelog & release notes (v${version})`,
-        description: `Current release is v${version}. Full release notes and ZIP archives are published on GitHub.`,
+        title: `AniKehai changelog & release notes${version ? ` (v${version})` : ""}`,
+        description: `Full release notes and ZIP archives are published on GitHub.`,
     };
 }
 
 export default async function ChangelogPage() {
-    const [entries, version] = await Promise.all([
+    const [entries, version, sites] = await Promise.all([
         getChangelogs(20),
         getLatestVersion(),
+        getSites(),
     ]);
 
     return (
@@ -27,11 +32,16 @@ export default async function ChangelogPage() {
                         AniKehai changelog & release notes
                     </h1>
                     <p className="text-[17px] leading-6.5 tracking-[-0.1px] text-on-surface-variant">
-                        Current release is{" "}
-                        <code className="font-mono text-xs font-medium text-primary">
-                            v{version}
-                        </code>
-                        . Full release notes and ZIP archives are published on
+                        {version && (
+                            <>
+                                Current release is{" "}
+                                <code className="font-mono text-xs font-medium text-primary">
+                                    v{version}
+                                </code>
+                                .{" "}
+                            </>
+                        )}
+                        Full release notes and ZIP archives are published on
                         GitHub.
                     </p>
                 </header>
@@ -39,7 +49,7 @@ export default async function ChangelogPage() {
                 {entries && entries.length > 0 ? (
                     <ChangelogTimeline entries={entries} />
                 ) : (
-                    <ReleaseCard version={version} />
+                    <ReleaseCard siteCount={sites.length} />
                 )}
 
                 <OlderVersionsCard />

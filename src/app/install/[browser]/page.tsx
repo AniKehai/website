@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { InstallGuideHeader } from "@/components/sections/InstallGuideHeader";
-import { InstallSteps } from "@/components/sections/InstallSteps";
-import { OtherBrowsers } from "@/components/sections/OtherBrowsers";
-import { Container } from "@/components/ui/Section";
-import { getInstallTarget, INSTALL_GUIDES } from "@/data";
+import { getInstallTarget, INSTALL_GUIDES } from "@/features/install/browsers";
+import { InstallGuideHeader } from "@/features/install/InstallGuideHeader";
+import { InstallSteps } from "@/features/install/InstallSteps";
+import { OtherBrowsers } from "@/features/install/OtherBrowsers";
+import { getLatestVersion } from "@/shared/api/queries";
+import { Container } from "@/shared/ui/Section";
 
 export function generateStaticParams() {
     return Object.keys(INSTALL_GUIDES).map((browser) => ({ browser }));
@@ -32,7 +33,11 @@ async function InstallContent({
     return (
         <main className="flex-1">
             <Container width="4xl" className="flex flex-col gap-10 py-12">
-                <InstallGuideHeader target={target} guide={guide} />
+                <InstallGuideHeader
+                    version={await getLatestVersion()}
+                    target={target}
+                    guide={guide}
+                />
                 <InstallSteps browser={target.label} steps={guide.steps} />
                 <OtherBrowsers currentId={target.id} />
             </Container>

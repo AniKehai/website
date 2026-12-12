@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { FaqManager } from "@/components/admin/FaqManager";
-import { ErrorCard } from "@/components/admin/fields";
-import { adminGetFaqs } from "@/lib/admin-api";
-import { requireAdmin } from "@/lib/admin-session";
+import { adminGetFaqs } from "@/features/admin/api";
+import { FaqManager } from "@/features/admin/FaqManager";
+import { ErrorCard } from "@/features/admin/fields";
+import { requireAdmin } from "@/features/admin/session";
 
 async function Content() {
     await requireAdmin();

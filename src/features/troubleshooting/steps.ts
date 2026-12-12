@@ -1,0 +1,25 @@
+/* ---------------- Troubleshooting ---------------- */
+
+/** `body` supports `code`, **bold** and [link](/href) markers. */
+export const TROUBLESHOOTING_STEPS = [
+    {
+        title: "1. Check the extension is connected",
+        body: "Open the AniKehai popup from your toolbar. If it doesn’t say connected, press **Link with Discord** and approve OAuth2.",
+    },
+    {
+        title: "2. Play an episode on a supported site",
+        body: `AniKehai only updates while an episode is playing on a supported domain. [Check supported sites](/#sites).`,
+    },
+    {
+        title: "3. Turn on Discord’s “Share your activity” setting",
+        body: "Enable **Activity Privacy → Share your activity** in Discord settings, then reload the episode.",
+    },
+    {
+        title: "4. Check the privacy and broadcast toggles",
+        body: "Privacy mode shows “Anime — Private Session.” Broadcast off sends nothing at all. Your Discord account stays linked either way.",
+    },
+    {
+        title: "5. Use a supported browser",
+        body: "Works on Firefox, Chrome, Edge, Brave, Opera, Vivaldi, and Android extension browsers (Kiwi/Lemur). Safari and iOS are not supported.",
+    },
+];

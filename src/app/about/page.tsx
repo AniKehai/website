@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { EtymologyCard } from "@/components/sections/EtymologyCard";
-import { InfoCard } from "@/components/sections/InfoCard";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Section";
-import { SITES } from "@/data";
+import { EtymologyCard } from "@/features/about/EtymologyCard";
+import { InfoCard } from "@/features/about/InfoCard";
+import { getSites } from "@/shared/api/queries";
+import { Button } from "@/shared/ui/Button";
+import { Container } from "@/shared/ui/Section";
 
 export const metadata: Metadata = {
     title: "About AniKehai",
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
         "A free, open-source browser extension that shows the anime you’re watching as a live Discord Rich Presence.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+    const sites = await getSites();
     return (
         <main className="flex-1">
             <Container width="3xl" className="flex flex-col gap-8 py-12">
@@ -30,7 +31,7 @@ export default function AboutPage() {
                 <div className="flex flex-col gap-4 md:flex-row">
                     <InfoCard
                         title="What it does"
-                        body={`Turns your active episode into a live Rich Presence with title, episode, cover art, and a progress bar reflecting playing and paused states across ${SITES.length} anime sites—with customizable presence and an optional watch-time leaderboard.`}
+                        body={`Turns your active episode into a live Rich Presence with title, episode, cover art, and a progress bar reflecting playing and paused states across ${sites.length} anime sites—with customizable presence and an optional watch-time leaderboard.`}
                     />
                     <InfoCard
                         title="Who makes it"

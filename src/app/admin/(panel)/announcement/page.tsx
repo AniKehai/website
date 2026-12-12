@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { AnnouncementForm } from "@/components/admin/AnnouncementForm";
-import { ErrorCard } from "@/components/admin/fields";
-import { adminGetAnnouncement } from "@/lib/admin-api";
-import { requireAdmin } from "@/lib/admin-session";
+import { AnnouncementForm } from "@/features/admin/AnnouncementForm";
+import { adminGetAnnouncement } from "@/features/admin/api";
+import { ErrorCard } from "@/features/admin/fields";
+import { requireAdmin } from "@/features/admin/session";
 
 async function Content() {
     await requireAdmin();

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AuthStatus } from "@/components/sections/AuthStatus";
-import { Container } from "@/components/ui/Section";
+import { AuthStatus } from "@/features/auth/AuthStatus";
+import { Container } from "@/shared/ui/Section";
 
 export const metadata: Metadata = {
     title: "Discord sign-in",

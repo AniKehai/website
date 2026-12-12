@@ -1,5 +1,5 @@
-import { LoginForm } from "@/components/admin/LoginForm";
-import { Container } from "@/components/ui/Section";
+import { LoginForm } from "@/features/admin/LoginForm";
+import { Container } from "@/shared/ui/Section";
 
 export default function AdminLoginPage() {
     return (
