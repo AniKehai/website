@@ -20,14 +20,17 @@ export default async function PrivacyPage() {
     ]);
     return (
         <main className="flex-1">
-            <Container width="5xl" className="flex flex-col gap-10 py-12">
+            <Container
+                width="5xl"
+                className="flex flex-col gap-6 py-7 sm:gap-10 sm:py-12"
+            >
                 <PolicyHeader version={version} />
 
-                <div className="grid gap-8 lg:grid-cols-12">
+                <div className="grid min-w-0 grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12">
                     <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
                         <PolicyToc />
                     </aside>
-                    <div className="lg:col-span-8">
+                    <div className="min-w-0 lg:col-span-8">
                         <PolicyClauses siteCount={sites.length} />
                     </div>
                 </div>

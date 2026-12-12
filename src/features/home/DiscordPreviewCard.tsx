@@ -66,14 +66,14 @@ export const DiscordPreviewCard = () => {
             {/* Discord Profile Card */}
             <Card
                 aria-label="Discord Rich Presence preview"
-                className="flex w-full max-w-md flex-col gap-4 bg-surface-discord p-5"
+                className="flex w-full max-w-md flex-col gap-4 bg-surface-discord p-3 sm:p-5"
             >
                 <Suspense fallback={<PreviewProfile />}>
                     <WeeklyProfile />
                 </Suspense>
 
                 {/* Activity panel */}
-                <div className="flex flex-col gap-2.5 rounded-lg border border-(--border-highlight) bg-surface-discord-raised p-3.5">
+                <div className="flex flex-col gap-2.5 rounded-lg border border-(--border-highlight) bg-surface-discord-raised p-2.5 sm:p-3.5">
                     <div className="flex items-center justify-between">
                         <p className="text-xs font-medium leading-4.5 text-on-surface">
                             Watching Anime
@@ -87,7 +87,7 @@ export const DiscordPreviewCard = () => {
 
                     <div ref={changeRef} className="flex items-center gap-3.5">
                         {/* Episode cover and play badge */}
-                        <div className="relative size-17 shrink-0">
+                        <div className="relative size-14 shrink-0 sm:size-17">
                             <Image
                                 key={coverUrl}
                                 src={

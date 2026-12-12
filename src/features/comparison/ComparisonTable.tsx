@@ -3,9 +3,9 @@ import { Card } from "@/shared/ui/Card";
 
 export const ComparisonTable = () => (
     <Card className="relative overflow-clip bg-surface-container-low">
-        <div className="overflow-x-auto">
-            <table className="w-full min-w-xl table-fixed border-collapse text-left">
-                <thead>
+        <div className="min-w-0 wrap-anywhere">
+            <table className="block w-full sm:table table-fixed border-collapse text-left">
+                <thead className="max-sm:sr-only max-sm:whitespace-normal">
                     <tr className="border-b bg-surface-container">
                         <th
                             scope="col"
@@ -27,25 +27,37 @@ export const ComparisonTable = () => (
                         </th>
                     </tr>
                 </thead>
-                <tbody className="divide-y text-sm leading-5.5">
+                <tbody className="divide-y max-sm:block text-sm leading-5.5">
                     {COMPARISON_ROWS.map(({ feature, anikehai, premid }) => (
-                        <tr key={feature}>
+                        <tr key={feature} className="max-sm:block max-sm:p-4">
                             <th
                                 scope="row"
-                                className="px-5 py-3.5 font-normal text-on-surface"
+                                className="block font-semibold sm:table-cell sm:px-5 sm:py-3.5 sm:font-normal text-on-surface"
                             >
                                 {feature}
                             </th>
                             <td
-                                className={`px-5 py-3.5 ${
+                                className={`block pt-3 sm:table-cell sm:px-5 sm:py-3.5 ${
                                     anikehai.positive
                                         ? "font-medium text-success"
                                         : "text-on-surface"
                                 }`}
                             >
+                                <span
+                                    aria-hidden
+                                    className="block text-xs font-medium text-primary sm:hidden"
+                                >
+                                    AniKehai
+                                </span>
                                 {anikehai.text}
                             </td>
-                            <td className="px-5 py-3.5 text-on-surface-variant">
+                            <td className="block pt-3 text-on-surface-variant sm:table-cell sm:px-5 sm:py-3.5">
+                                <span
+                                    aria-hidden
+                                    className="block text-xs font-medium text-on-surface-variant sm:hidden"
+                                >
+                                    PreMiD
+                                </span>
                                 {premid}
                             </td>
                         </tr>

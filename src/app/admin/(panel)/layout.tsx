@@ -11,7 +11,10 @@ export default function AdminPanelLayout({
 }) {
     return (
         <main className="flex-1">
-            <Container width="5xl" className="flex flex-col gap-8 py-12">
+            <Container
+                width="5xl"
+                className="flex flex-col gap-6 py-6 wrap-anywhere sm:gap-8 sm:py-12"
+            >
                 <header className="flex flex-col gap-4 border-b pb-6">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <h1 className="font-display text-[32px] font-semibold leading-9.5 tracking-[-0.8px] text-on-surface">

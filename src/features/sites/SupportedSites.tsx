@@ -42,7 +42,7 @@ export const SupportedSites = ({ sites }: { sites: Site[] }) => {
                                 placeholder="Filter sites..."
                                 aria-label="Filter supported anime sites"
                                 autoComplete="off"
-                                className="h-10 w-full rounded-base border bg-surface-container pr-3.5 pl-9 text-sm text-on-surface transition-colors placeholder:text-outline focus-visible:border-primary/40 focus-visible:outline-none"
+                                className="h-11 min-w-0 w-full max-lg:text-base lg:h-10 rounded-base border bg-surface-container pr-3.5 pl-9 text-sm text-on-surface transition-colors placeholder:text-outline focus-visible:border-primary/40 focus-visible:outline-none"
                             />
                         </div>
                         <Button

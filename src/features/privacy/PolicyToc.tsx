@@ -26,12 +26,12 @@ export const PolicyToc = () => {
     return (
         <nav
             aria-label="Policy sections"
-            className="flex flex-col gap-3 rounded-lg border bg-surface-container-low p-5"
+            className="flex flex-col gap-3 rounded-lg border bg-surface-container-low p-3 sm:p-5"
         >
             <p className="text-xs font-medium uppercase leading-4 tracking-[0.6px] text-on-surface-variant">
                 Policy sections
             </p>
-            <ul className="flex flex-col gap-1.5">
+            <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1">
                 {POLICY_SECTIONS.map(({ id, label }) => {
                     const isActive = active === id;
                     return (
@@ -40,7 +40,7 @@ export const PolicyToc = () => {
                                 href={`#${id}`}
                                 onClick={() => setActive(id)}
                                 aria-current={isActive ? "location" : undefined}
-                                className={`block rounded-sm px-3 py-2 text-sm font-medium leading-5 transition-colors ${
+                                className={`flex min-h-11 items-center rounded-sm lg:min-h-0 px-3 py-2 text-sm font-medium leading-5 transition-colors ${
                                     isActive
                                         ? "border bg-surface-container text-on-surface"
                                         : "text-on-surface-variant hover:text-on-surface"

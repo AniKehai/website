@@ -6,7 +6,7 @@ export const LeaderboardRow = ({ entry }: { entry: LeaderboardEntry }) => {
     const avatar = getAvatarUrl(entry);
 
     return (
-        <li className="flex items-center gap-4 px-5 py-3">
+        <li className="flex items-center gap-2 px-3 py-3 sm:gap-4 sm:px-5">
             <span
                 className={`w-6 shrink-0 text-center font-mono text-xs font-medium leading-4 tabular-nums ${
                     entry.rank <= 3 ? "text-primary" : "text-on-surface-variant"

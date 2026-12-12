@@ -54,7 +54,7 @@ export const Button = ({
             onClick={onClick}
             target={external ? "_blank" : undefined}
             rel={external ? "noreferrer" : undefined}
-            className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-base border font-medium action-motion ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+            className={`inline-flex max-w-full items-center justify-center text-center wrap-anywhere max-lg:min-h-11 rounded-base border font-medium action-motion ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
         >
             {Icon && <Icon size={iconSize} aria-hidden />}
             <span>{children}</span>

@@ -32,7 +32,7 @@ export const HeroLeft = () => {
             </p>
 
             {/* Primary + Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1 max-sm:w-full max-sm:[&>a]:w-full">
                 <BrowserInstallButton />
                 <Button href={GITHUB_REPO_URL} variant="secondary">
                     View on GitHub

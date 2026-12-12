@@ -35,9 +35,12 @@ export const Footer = async () => {
                     </div>
 
                     {/* Navigation Columns */}
-                    <div className="grid gap-6 sm:grid-cols-3 md:col-span-7 md:col-start-6">
+                    <div className="grid grid-cols-2 gap-5 wrap-anywhere sm:grid-cols-3 sm:gap-6 md:col-span-7 md:col-start-6">
                         {getFooterColumns(version).map(({ title, links }) => (
-                            <div key={title} className="flex flex-col gap-2.5">
+                            <div
+                                key={title}
+                                className="flex flex-col gap-0 md:gap-2.5"
+                            >
                                 <h3 className="text-xs font-medium uppercase leading-4 tracking-[0.6px] text-on-surface">
                                     {title}
                                 </h3>
@@ -55,7 +58,7 @@ export const Footer = async () => {
                                                 ? "noreferrer"
                                                 : undefined
                                         }
-                                        className="text-sm leading-5.5 text-on-surface-variant transition-colors hover:text-on-surface"
+                                        className="flex items-center max-md:min-h-11 text-sm leading-5.5 text-on-surface-variant transition-colors hover:text-on-surface"
                                     >
                                         {label}
                                     </Link>

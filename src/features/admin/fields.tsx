@@ -5,13 +5,13 @@ import { useFormStatus } from "react-dom";
 import type { FormState } from "@/features/admin/actions";
 
 const CONTROL =
-    "w-full rounded-base border bg-surface-container px-3.5 py-2 text-sm leading-5.5 text-on-surface transition-colors placeholder:text-outline focus-visible:border-primary/40 focus-visible:outline-none";
+    "min-w-0 w-full max-lg:min-h-11 max-lg:text-base rounded-base border bg-surface-container px-3.5 py-2 text-sm leading-5.5 text-on-surface transition-colors placeholder:text-outline focus-visible:border-primary/40 focus-visible:outline-none";
 
 export const BTN_PRIMARY =
-    "inline-flex items-center justify-center rounded-base border border-primary/40 bg-primary px-4 py-2 text-sm font-medium leading-5 text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-60";
+    "inline-flex max-lg:min-h-11 items-center justify-center rounded-base border border-primary/40 bg-primary px-4 py-2 text-sm font-medium leading-5 text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-60";
 
 export const BTN_SECONDARY =
-    "inline-flex items-center justify-center rounded-base border bg-surface-container px-4 py-2 text-sm font-medium leading-5 text-on-surface transition-colors hover:border-outline/50 disabled:opacity-60";
+    "inline-flex max-lg:min-h-11 items-center justify-center rounded-base border bg-surface-container px-4 py-2 text-sm font-medium leading-5 text-on-surface transition-colors hover:border-outline/50 disabled:opacity-60";
 
 interface FieldProps {
     label: string;

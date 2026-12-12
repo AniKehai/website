@@ -20,9 +20,9 @@ export const PolicySection = ({
     <section
         id={id}
         aria-labelledby={`${id}-title`}
-        className="flex scroll-mt-8 flex-col gap-4 rounded-lg border bg-surface-container-low p-7 shadow-elevated"
+        className="flex min-w-0 scroll-mt-4 wrap-anywhere flex-col gap-4 rounded-lg border bg-surface-container-low p-4 sm:p-7 shadow-elevated"
     >
-        <div className="flex items-center justify-between font-mono text-xs font-medium leading-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-medium leading-4">
             <span className="uppercase text-primary">Section {number}</span>
             {aside && <span className="text-on-surface-variant">{aside}</span>}
         </div>

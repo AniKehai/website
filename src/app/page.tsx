@@ -34,8 +34,8 @@ export default function Home() {
         <WeeklyLeaderboard initial={getLeaderboard("weekly", 10)}>
             <main className="flex-1">
                 <SiteIdentity />
-                <Section className="overflow-clip py-20">
-                    <div className="flex flex-col gap-12 lg:grid lg:grid-cols-12 lg:items-center">
+                <Section className="overflow-clip py-10 sm:py-20">
+                    <div className="flex flex-col gap-8 sm:gap-12 lg:grid lg:grid-cols-12 lg:items-center">
                         <div className="lg:col-span-7">
                             <HeroLeft />
                         </div>

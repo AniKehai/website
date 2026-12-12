@@ -38,7 +38,7 @@ export const ChangelogManager = ({
     }, [state]);
 
     return (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <Card className="flex flex-col gap-4 self-start bg-surface-container-low p-6 lg:col-span-5">
                 <h2 className="text-lg font-semibold leading-6 tracking-[-0.2px] text-on-surface">
                     {editing

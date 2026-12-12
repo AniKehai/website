@@ -42,17 +42,17 @@ export const PolicyHeader = ({ version }: { version: string | null }) => (
             </p>
         </div>
 
-        <dl className="grid grid-cols-2 gap-3 pt-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-2 sm:gap-3 pt-2 lg:grid-cols-4">
             {SUMMARY.map(({ label, value, tone }) => (
                 <div
                     key={label}
-                    className="flex flex-col gap-1 rounded-base border bg-surface-container-low p-3.5"
+                    className="flex flex-col gap-1 rounded-base border bg-surface-container-low p-2.5 sm:p-3.5"
                 >
                     <dt className="text-xs font-medium uppercase leading-4 tracking-[0.6px] text-on-surface-variant">
                         {label}
                     </dt>
                     <dd
-                        className={`text-lg font-semibold leading-6 tracking-[-0.2px] ${tone}`}
+                        className={`text-base font-semibold leading-5 sm:text-lg sm:leading-6 tracking-[-0.2px] ${tone}`}
                     >
                         {value}
                     </dd>

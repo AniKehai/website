@@ -14,7 +14,7 @@ export const HamburgerButton = ({ isOpen, onToggle }: HamburgerButtonProps) => {
             onClick={onToggle}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="flex items-center justify-center p-2 rounded-sm hover:bg-surface-container transition-colors"
+            className="flex items-center justify-center p-2.5 rounded-sm hover:bg-surface-container transition-colors"
         >
             {isOpen ? (
                 <FaXmark size={24} className="text-on-surface" />

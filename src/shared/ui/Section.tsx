@@ -19,7 +19,9 @@ export const Container = ({
     className = "",
     children,
 }: ContainerProps) => (
-    <div className={`mx-auto w-full px-6 ${WIDTHS[width]} ${className}`}>
+    <div
+        className={`mx-auto min-w-0 w-full px-4 sm:px-6 ${WIDTHS[width]} ${className}`}
+    >
         {children}
     </div>
 );

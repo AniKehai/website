@@ -93,7 +93,7 @@ export const AnnouncementForm = ({
                         />
                         Show the banner
                     </label>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         <SubmitButton>Save announcement</SubmitButton>
                     </div>
                     <FormMessage state={state} />
@@ -101,7 +101,10 @@ export const AnnouncementForm = ({
             </Card>
 
             {current && (
-                <form action={clearAction} className="flex items-center gap-3">
+                <form
+                    action={clearAction}
+                    className="flex flex-wrap items-center gap-3"
+                >
                     <SubmitButton variant="secondary" pendingLabel="Removing…">
                         Remove announcement
                     </SubmitButton>

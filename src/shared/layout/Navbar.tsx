@@ -14,21 +14,13 @@ export const Navbar = ({ siteCount }: { siteCount: number }) => {
     const navLinks = getNavLinks(siteCount);
     const [isOpen, setIsOpen] = useState(false);
 
-    // Close mobile menu when resizing to desktop or pressing Escape
     useEffect(() => {
-        const handleResize = () => {
-            if (window.innerWidth >= 1024) setIsOpen(false);
-        };
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape") setIsOpen(false);
-        };
-        window.addEventListener("resize", handleResize);
-        window.addEventListener("keydown", handleKeyDown);
-        return () => {
-            window.removeEventListener("resize", handleResize);
-            window.removeEventListener("keydown", handleKeyDown);
-        };
-    }, []);
+        if (!isOpen) return;
+        const desktop = window.matchMedia("(min-width: 64rem)");
+        const close = () => setIsOpen(false);
+        desktop.addEventListener("change", close);
+        return () => desktop.removeEventListener("change", close);
+    }, [isOpen]);
 
     return (
         <>

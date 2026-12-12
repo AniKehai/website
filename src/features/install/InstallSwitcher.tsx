@@ -54,7 +54,7 @@ export const InstallSwitcher = ({ version }: { version: string | null }) => {
                         role="tabpanel"
                         id={`${ID}-panel`}
                         aria-labelledby={`${ID}-tab-${target.id}`}
-                        className="grid w-full gap-8 bg-surface-container-low p-8 lg:grid-cols-12"
+                        className="grid w-full grid-cols-1 gap-5 bg-surface-container-low p-4 sm:gap-8 sm:p-8 lg:grid-cols-12"
                     >
                         <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:self-center">
                             <span className="rounded-full border border-primary/30 bg-primary/15 px-2.5 py-0.5 font-mono text-xs font-medium leading-4 text-primary">
