@@ -1,14 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LeaderboardRow } from "@/components/sections/LeaderboardRow";
 import { Card } from "@/components/ui/Card";
 import { Tabs } from "@/components/ui/Tabs";
-import {
-    fetchLeaderboard,
-    type LeaderboardPeriod,
-    type LeaderboardResponse,
-} from "@/lib/api";
+import type { LeaderboardPeriod, LeaderboardResponse } from "@/lib/api";
+
+const pending = new Map<
+    LeaderboardPeriod,
+    Promise<LeaderboardResponse | null>
+>();
+function readPeriod(period: LeaderboardPeriod) {
+    const existing = pending.get(period);
+    if (existing) return existing;
+    const request = fetch(`/api/leaderboard?period=${period}`, {
+        signal: AbortSignal.timeout(10000),
+    })
+        .then(
+            async (response): Promise<LeaderboardResponse | null> =>
+                response.ok ? response.json() : null,
+        )
+        .catch(() => null)
+        .finally(() => pending.delete(period));
+    pending.set(period, request);
+    return request;
+}
 
 const ID = "leaderboard";
 
@@ -35,16 +51,32 @@ export const LeaderboardTabs = ({ initial }: LeaderboardTabsProps) => {
     const hasLoaded = period in cache;
     const data = cache[period];
 
+    const lastRead = useRef<Partial<Record<LeaderboardPeriod, number>>>({});
     useEffect(() => {
-        if (hasLoaded) return;
-        let cancelled = false;
-        fetchLeaderboard(period, 10).then((result) => {
-            if (!cancelled) setCache((prev) => ({ ...prev, [period]: result }));
-        });
-        return () => {
-            cancelled = true;
+        let active = true;
+        if (data && !lastRead.current[period])
+            lastRead.current[period] = Date.now();
+        const refresh = () => {
+            if (
+                document.hidden ||
+                (hasLoaded &&
+                    (!data ||
+                        Date.now() - (lastRead.current[period] ?? 0) < 300000))
+            )
+                return;
+            lastRead.current[period] = Date.now();
+            void readPeriod(period).then((result) => {
+                if (active && (result || !data))
+                    setCache((prev) => ({ ...prev, [period]: result }));
+            });
         };
-    }, [period, hasLoaded]);
+        refresh();
+        document.addEventListener("visibilitychange", refresh);
+        return () => {
+            active = false;
+            document.removeEventListener("visibilitychange", refresh);
+        };
+    }, [period, hasLoaded, data]);
 
     const retry = () =>
         setCache((prev) => {

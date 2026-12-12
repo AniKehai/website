@@ -128,11 +128,13 @@ export async function fetchFaqs(): Promise<FaqEntry[] | null> {
     return data && Array.isArray(data.faqs) ? data.faqs : null;
 }
 
-export async function fetchAnnouncement(): Promise<Announcement | null> {
+export async function fetchAnnouncement(): Promise<
+    Announcement | null | undefined
+> {
     const data = await get<{ announcement: Announcement | null }>(
         "/v1/announcement",
     );
-    return data?.announcement ?? null;
+    return data?.announcement;
 }
 
 /**

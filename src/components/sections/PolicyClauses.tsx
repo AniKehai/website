@@ -71,7 +71,7 @@ export const PolicyClauses = () => (
                 />
                 <PolicyMiniCard
                     title="Anonymous Telemetry"
-                    body="The extension sends anonymous install, update, site-usage, and de-duplicated error reports to help us fix bugs. You can turn this off in the extension’s Account settings."
+                    body="The extension sends a daily usage ping with a random installation ID, browser, operating system and extension version. You can turn this off in the extension’s Account settings."
                 />
                 <PolicyMiniCard
                     title="Website & Analytics"
