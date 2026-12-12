@@ -1,5 +1,3 @@
-export type SiteTone = "primary" | "plum" | "discord" | "warning";
-
 export interface Site {
     /** Matches the extension's scraper key; also the page slug. */
     key: string;
@@ -8,8 +6,6 @@ export interface Site {
     domains: string[];
     /** Primary domain, `domains[0]`. */
     domain: string;
-    tone: SiteTone;
-    initials?: string;
     /** Listed first in "Other supported sites" on every site page. */
     featured?: boolean;
 }

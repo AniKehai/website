@@ -1,39 +1,42 @@
-import { SITE_ICONS } from "@/features/sites/icons";
-import type { Site, SiteTone } from "@/types/sites";
+"use client";
 
-const TONES: Record<SiteTone, string> = {
-    primary: "border-primary/30 bg-primary/15 text-primary",
-    plum: "border-plum/50 bg-plum/25 text-on-surface",
-    discord: "border-discord/40 bg-discord/20 text-on-surface",
-    warning: "border-warning/30 bg-warning/15 text-warning",
-};
+import Image from "next/image";
+import { useState } from "react";
+import { LuGlobe } from "react-icons/lu";
+import type { Site } from "@/types/sites";
 
-const SIZES = {
-    sm: "size-7 text-xs leading-4 tracking-[0.2px]",
-    md: "size-8 text-sm leading-5",
-    lg: "size-9 text-sm leading-5",
-};
+const SIZES = { sm: 28, md: 32, lg: 36 };
 
 interface SiteBadgeProps {
-    site: Pick<Site, "key" | "initials" | "tone">;
+    site: Pick<Site, "domain">;
     size?: keyof typeof SIZES;
 }
 
-/** Tinted rounded square with the site's initials or icon. */
 export const SiteBadge = ({
-    site: { key, initials, tone },
+    site: { domain },
     size = "lg",
 }: SiteBadgeProps) => {
-    const Icon = SITE_ICONS[key];
-
+    const [failedDomain, setFailedDomain] = useState<string | null>(null);
+    const icon = SIZES[size];
+    const host = domain.replace(/^www\./i, "");
     return (
         <span
-            className={`flex shrink-0 items-center justify-center rounded-base border font-display font-semibold ${SIZES[size]} ${TONES[tone]}`}
+            aria-hidden="true"
+            className="flex shrink-0 items-center justify-center text-on-surface-variant"
+            style={{ width: icon, height: icon }}
         >
-            {Icon ? (
-                <Icon size={size === "sm" ? 16 : 18} aria-hidden />
+            {host && failedDomain !== domain ? (
+                <Image
+                    key={domain}
+                    src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`}
+                    alt=""
+                    width={icon}
+                    height={icon}
+                    className="object-contain"
+                    onError={() => setFailedDomain(domain)}
+                />
             ) : (
-                initials
+                <LuGlobe size={icon} />
             )}
         </span>
     );

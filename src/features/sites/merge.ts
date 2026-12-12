@@ -1,5 +1,4 @@
 import { SITES } from "@/features/sites/catalog";
-import { getInitials } from "@/shared/format";
 import type { ApiSite } from "@/types/api";
 import type { Site } from "@/types/sites";
 
@@ -34,8 +33,6 @@ export function mergeSites(apiSites: ApiSite[] | null): Site[] {
                       name,
                       domain: domains[0],
                       domains: [...new Set(domains)],
-                      tone: "plum",
-                      initials: getInitials(name).slice(0, 2),
                   },
         );
     }
