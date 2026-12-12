@@ -8,6 +8,7 @@ import { EPISODES } from "@/features/home/episodes";
 import { useWeeklyLeaderboard } from "@/features/leaderboard/WeeklyLeaderboard";
 import { getAvatarUrl, getInitials } from "@/shared/format";
 import { Card } from "@/shared/ui/Card";
+import { useChangeMotion } from "@/shared/ui/useChangeMotion";
 import type { LeaderboardEntry } from "@/types/api";
 
 /** How long each simulated episode is shown before rotating. */
@@ -52,6 +53,8 @@ export const DiscordPreviewCard = () => {
     const total = toSeconds(duration);
     const progress = (playback.elapsed / total) * 100;
 
+    const changeRef = useChangeMotion(playback.index);
+
     return (
         <div className="relative isolate flex w-full flex-col items-center">
             {/* Ambient radial glow */}
@@ -82,7 +85,7 @@ export const DiscordPreviewCard = () => {
                         />
                     </div>
 
-                    <div className="flex items-center gap-3.5">
+                    <div ref={changeRef} className="flex items-center gap-3.5">
                         {/* Episode cover and play badge */}
                         <div className="relative size-17 shrink-0">
                             <Image
@@ -133,8 +136,10 @@ export const DiscordPreviewCard = () => {
                                 >
                                     <div
                                         key={playback.index}
-                                        className="h-full rounded-full bg-white transition-[width] duration-1000 ease-linear"
-                                        style={{ width: `${progress}%` }}
+                                        className="h-full origin-left rounded-full bg-white transition-transform duration-1000 ease-linear"
+                                        style={{
+                                            transform: `scaleX(${progress / 100})`,
+                                        }}
                                     />
                                 </div>
                                 <span>{duration}</span>

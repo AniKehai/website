@@ -13,6 +13,7 @@ import { Section } from "@/shared/ui/Section";
 import { SectionHeading } from "@/shared/ui/SectionHeading";
 import { StepNumber } from "@/shared/ui/StepNumber";
 import { Tabs } from "@/shared/ui/Tabs";
+import { useChangeMotion } from "@/shared/ui/useChangeMotion";
 
 const ID = "install";
 
@@ -29,6 +30,8 @@ export const InstallSwitcher = ({ version }: { version: string | null }) => {
 
     const target =
         INSTALL_TARGETS.find(({ id }) => id === active) ?? INSTALL_TARGETS[0];
+
+    const changeRef = useChangeMotion(target.id);
 
     return (
         <Section id={ID} width="4xl" className="py-16">
@@ -49,6 +52,7 @@ export const InstallSwitcher = ({ version }: { version: string | null }) => {
                     />
 
                     <Card
+                        ref={changeRef}
                         role="tabpanel"
                         id={`${ID}-panel`}
                         aria-labelledby={`${ID}-tab-${target.id}`}

@@ -12,7 +12,7 @@ interface SiteCardProps {
 export const SiteCard = ({ site, compact = false }: SiteCardProps) => (
     <Link
         href={`/sites/${getSiteSlug(site)}`}
-        className={`group flex items-center rounded-base border bg-surface-container transition-colors hover:border-outline/50 ${
+        className={`group flex items-center rounded-base border bg-surface-container site-motion hover:border-outline/50 ${
             compact ? "gap-2.5 px-3.5 py-2.5" : "gap-3 p-4"
         }`}
     >

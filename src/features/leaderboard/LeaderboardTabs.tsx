@@ -5,6 +5,7 @@ import { LeaderboardRow } from "@/features/leaderboard/LeaderboardRow";
 import { useWeeklyLeaderboard } from "@/features/leaderboard/WeeklyLeaderboard";
 import { Card } from "@/shared/ui/Card";
 import { Tabs } from "@/shared/ui/Tabs";
+import { useChangeMotion } from "@/shared/ui/useChangeMotion";
 import type { LeaderboardPeriod, LeaderboardResponse } from "@/types/api";
 
 const pending = new Map<
@@ -81,6 +82,8 @@ export const LeaderboardTabs = () => {
             return next;
         });
 
+    const changeRef = useChangeMotion(period);
+
     return (
         <div className="flex flex-col items-center gap-6">
             <Tabs
@@ -92,6 +95,7 @@ export const LeaderboardTabs = () => {
             />
 
             <Card
+                ref={changeRef}
                 role="tabpanel"
                 id={`${ID}-panel`}
                 aria-labelledby={`${ID}-tab-${period}`}

@@ -180,3 +180,29 @@
         scroll-behavior: auto !important;
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .action-motion,
+    .site-motion {
+        transition-property:
+            translate, scale, color, background-color, border-color;
+        transition-duration: var(--duration-state-change);
+        transition-timing-function: var(--ease-state-change);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .action-motion:hover {
+            translate: 0 -1px;
+        }
+
+        .site-motion:hover {
+            translate: 0 -2px;
+        }
+    }
+
+    .action-motion:active,
+    .site-motion:active {
+        translate: 0 0;
+        scale: 0.985;
+    }
+}
