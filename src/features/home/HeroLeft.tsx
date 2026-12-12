@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { LuCircleCheck, LuDownload, LuUsers } from "react-icons/lu";
+import { LuCircleCheck, LuUsers } from "react-icons/lu";
 import { TrustItem } from "@/features/home/HeroTrustItem";
+import { BrowserInstallButton } from "@/features/install/BrowserInstallButton";
 import { getSites, getStats } from "@/shared/api/queries";
 import { formatCompact } from "@/shared/format";
 import { getTrustItems } from "@/shared/layout/navigation";
@@ -32,9 +33,7 @@ export const HeroLeft = () => {
 
             {/* Primary + Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button href="/install/chrome" icon={LuDownload}>
-                    Add to Chrome
-                </Button>
+                <BrowserInstallButton />
                 <Button href={GITHUB_REPO_URL} variant="secondary">
                     View on GitHub
                 </Button>

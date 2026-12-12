@@ -6,6 +6,7 @@ import {
     DEFAULT_INSTALL_TARGET,
     INSTALL_TARGETS,
 } from "@/features/install/browsers";
+import { currentBrowser } from "@/features/install/detectBrowser";
 import { Button } from "@/shared/ui/Button";
 import { Card } from "@/shared/ui/Card";
 import { RichText } from "@/shared/ui/RichText";
@@ -22,10 +23,7 @@ export const InstallSwitcher = ({ version }: { version: string | null }) => {
 
     // Pre-select the visitor's browser after hydration
     useEffect(() => {
-        const ua = navigator.userAgent;
-        if (/android/i.test(ua)) setActive("android");
-        else if (/firefox/i.test(ua)) setActive("firefox");
-        else if (/edg/i.test(ua)) setActive("edge");
+        setActive(currentBrowser()?.guide ?? DEFAULT_INSTALL_TARGET);
     }, []);
 
     const target =
