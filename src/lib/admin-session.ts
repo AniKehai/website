@@ -1,6 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 export const ADMIN_COOKIE = "ak_admin";
 export const SESSION_SECONDS = 60 * 60 * 12;
@@ -44,6 +45,7 @@ const verifySession = (token: string | undefined) => {
 
 /** Call at the top of every admin page and every admin server action. */
 export async function requireAdmin() {
+    await connection();
     const token = (await cookies()).get(ADMIN_COOKIE)?.value;
     if (!verifySession(token)) redirect("/admin/login");
 }
