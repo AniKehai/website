@@ -74,8 +74,8 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
                     body="When you sign in, the API exchanges your Discord OAuth token for a 7-day session token. With leaderboard participation enabled, it stores your Discord ID, username, display name, avatar hash, server membership, and watch-time totals (daily, weekly, monthly, all-time). You appear on the public leaderboard only if you are also a member of the AniKehai Discord server."
                 />
                 <PolicyMiniCard
-                    title="Anonymous Telemetry"
-                    body="The extension sends a daily usage ping with a random installation ID, browser, operating system and extension version. You can turn this off in the extension’s Account settings."
+                    title="Optional usage statistics"
+                    body="When enabled, daily usage statistics include your browser, operating system, extension version and a random installation ID that links reports from the same installation. Firefox requires permission and the Account toggle. On Chrome and Edge, you can opt out in Account settings."
                 />
                 <PolicyMiniCard
                     title="Website & Analytics"
@@ -135,7 +135,7 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
                 <PolicyMiniCard
                     titleSize="sm"
                     title="Leaderboard & Telemetry"
-                    body="Turn off leaderboard participation to stop sharing watch-time totals, and opt out of anonymous telemetry, in the extension’s settings."
+                    body="Turn off leaderboard participation to stop sharing watch-time totals, and turn off usage statistics, in the extension’s settings."
                 />
                 <PolicyMiniCard
                     titleSize="sm"
