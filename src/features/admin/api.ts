@@ -1,5 +1,5 @@
 import "server-only";
-import { API_URL } from "@/shared/api/public";
+import { API_URL, retryDelay } from "@/shared/api/public";
 import type {
     Announcement,
     ApiSite,
@@ -40,10 +40,16 @@ export interface AnnouncementInput {
  * Server-side only: the bearer token never reaches the browser. The Worker
  * must implement the `/v1/admin/*` endpoints in docs/admin-api-spec.md.
  */
+let retryAt = 0;
 async function adminFetch<T>(
     path: string,
     init: { method?: string; body?: unknown } = {},
 ): Promise<AdminResult<T>> {
+    if (retryAt > Date.now())
+        return {
+            ok: false,
+            error: `Please try again in ${Math.ceil((retryAt - Date.now()) / 1000)} seconds.`,
+        };
     const token = process.env.ADMIN_API_TOKEN;
     if (!token) {
         return {
@@ -65,6 +71,14 @@ async function adminFetch<T>(
             signal: AbortSignal.timeout(10_000),
         });
 
+        if (res.status === 429 || res.status === 503) {
+            const wait = retryDelay(res);
+            retryAt = Math.max(retryAt, Date.now() + wait);
+            return {
+                ok: false,
+                error: `API temporarily busy. Please try again in ${Math.ceil(wait / 1000)} seconds.`,
+            };
+        }
         const text = await res.text();
         let json: unknown = null;
         try {

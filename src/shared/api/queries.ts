@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { mergeSites } from "@/features/sites/merge";
 import {
+    conservingQuota,
     fetchAnnouncement,
     fetchApiSites,
     fetchChangelogs,
@@ -31,7 +32,7 @@ function setLifetime(profile: Profile, failed: boolean) {
         content: { revalidate: 86400, expire: 172800 },
         announcement: { revalidate: 3600, expire: 7200 },
         live: {
-            revalidate: process.env.QUOTA_MODE === "conserve" ? 900 : 300,
+            revalidate: conservingQuota() ? 900 : 300,
             expire: 3600,
         },
     };

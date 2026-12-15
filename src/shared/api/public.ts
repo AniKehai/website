@@ -9,10 +9,25 @@ import type {
 } from "@/types/api";
 
 export const API_URL = (
-    process.env.NEXT_PUBLIC_API_URL || "https://api.anikehai.workers.dev"
+    process.env.NEXT_PUBLIC_API_URL || "https://api.anikehai.app"
 ).replace(/\/$/, "");
 
 const TIMEOUT_MS = 8000;
+
+const cooldowns = new Map<string, number>();
+let conserveUntil = 0;
+export function conservingQuota() {
+    return process.env.QUOTA_MODE === "conserve" || Date.now() < conserveUntil;
+}
+
+export function retryDelay(response: Response) {
+    const retry = response.headers.get("Retry-After");
+    if (!retry) return 60000;
+    const delay = Number.isFinite(Number(retry))
+        ? Number(retry) * 1000
+        : Date.parse(retry) - Date.now();
+    return Number.isFinite(delay) ? Math.max(1000, delay) : 60000;
+}
 
 // Only anonymous public GETs share pending work. Never reuse a settled request.
 const pending = new Map<string, Promise<unknown>>();
@@ -25,12 +40,25 @@ function get<T>(path: string): Promise<T | null> {
 }
 
 async function read<T>(path: string): Promise<T | null> {
+    const scope = path.startsWith("/v1/leaderboard") ? "leaderboard" : "public";
+    if ((cooldowns.get(scope) ?? 0) > Date.now()) return null;
     try {
         const res = await fetch(`${API_URL}${path}`, {
             cache: "no-store",
             headers: { accept: "application/json" },
             signal: AbortSignal.timeout(TIMEOUT_MS),
         });
+        if (res.headers.get("X-AniKehai-Quota") === "conserve")
+            conserveUntil = Date.now() + 3600000;
+        if (res.status === 429 || res.status === 503) {
+            cooldowns.set(
+                scope,
+                Math.max(
+                    cooldowns.get(scope) ?? 0,
+                    Date.now() + retryDelay(res),
+                ),
+            );
+        }
         if (!res.ok) return null;
         return (await res.json()) as T;
     } catch {
