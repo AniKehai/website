@@ -8,8 +8,7 @@ import type {
 } from "@/types/api";
 
 export type AdminResult<T> =
-    | { ok: true; data: T }
-    | { ok: false; error: string };
+    { ok: true; data: T } | { ok: false; error: string };
 
 export interface ChangelogInput {
     version: string;
