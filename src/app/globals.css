@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root {
+    color-scheme: dark;
+
+    /* ---- Surfaces (dark mode default) ---- */
+    --surface: #0b0a0f;
+    --on-surface: #f4f4f8;
+    --surface-container-low: #12101a;
+    --surface-container: #191624;
+    --surface-discord: #111214;
+    --surface-discord-raised: #1a1b1e;
+    --on-surface-variant: #b2afc4;
+
+    /* ---- Brand & semantics ---- */
+    --outline: #7c5d8c;
+    --primary: #7bc8f6;
+    --on-primary: #0b0a0f;
+    --accent: #7bc8f6;
+    --plum: #7c5d8c;
+
+    --discord: #5865f2;
+    --on-discord: #ffffff;
+
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --error: #ef4444;
+
+    /* ---- Tailwind defaults, backed by the tokens above ---- */
+    --background: var(--surface);
+    --foreground: var(--on-surface);
+
+    /* ---- Elevation & depth (no heavy drop shadows) ---- */
+    --border-color: rgba(244, 244, 248, 0.1);
+    --border-highlight: rgba(255, 255, 255, 0.06);
+    --glass-navbar: rgba(11, 10, 15, 0.8);
+    --glass-blur: blur(24px);
+
+    /* Sky Blue -> Plum-Violet ambient glow behind the hero Discord card */
+    --gradient-ambient-glow: radial-gradient(
+        ellipse 66% 85% at 50% 45%,
+        color-mix(in srgb, var(--primary) 22%, transparent) 0%,
+        color-mix(in srgb, var(--plum) 22%, transparent) 42%,
+        transparent 72%
+    );
+
+    /* ---- Motion ---- */
+    --duration-state-change: 150ms;
+    --ease-state-change: ease-out;
+    --duration-surface-enter: 200ms;
+    --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-surface-exit: 150ms;
+    --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+    /* ---- Typography (fonts loaded in layout.tsx) ---- */
+    --font-display: var(--font-pjs, "Plus Jakarta Sans", sans-serif);
+    --font-sans: var(--font-geist-sans, Geist, sans-serif);
+    --font-mono: var(--font-geist-mono, "Geist Mono", monospace);
+}
+
+/* Opt-in themes. The design is dark-only, so the OS colour scheme is
+   intentionally NOT followed; add `class="light"` to <html> to switch. */
+.light {
+    color-scheme: light;
+    --surface: #ffffff;
+    --on-surface: #171717;
+    --surface-container-low: #f5f3f8;
+    --surface-container: #e9e6f0;
+    --surface-discord: #f4f3f6;
+    --surface-discord-raised: #ffffff;
+    --on-surface-variant: #6e6a7a;
+    --outline: #7c5d8c;
+    --border-color: rgba(11, 10, 15, 0.08);
+    --border-highlight: rgba(255, 255, 255, 0.3);
+    --glass-navbar: rgba(255, 255, 255, 0.7);
+    --glass-blur: blur(24px);
+}
+
+.dark {
+    color-scheme: dark;
+    --surface: #0b0a0f;
+    --on-surface: #f4f4f8;
+    --surface-container-low: #12101a;
+    --surface-container: #191624;
+    --surface-discord: #111214;
+    --surface-discord-raised: #1a1b1e;
+    --on-surface-variant: #b2afc4;
+    --outline: #7c5d8c;
+    --border-color: rgba(244, 244, 248, 0.1);
+    --border-highlight: rgba(255, 255, 255, 0.06);
+    --glass-navbar: rgba(11, 10, 15, 0.8);
+    --glass-blur: blur(24px);
+}
+
+/* Shape scale (DESIGN.md): sm 6 / base 8 / md 12 / lg 16 / xl 20 */
+@theme {
+    --radius-sm: 6px;
+    --radius-base: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: ease-out;
+}
+
+@theme inline {
+    --color-surface: var(--surface);
+    --color-on-surface: var(--on-surface);
+    --color-surface-container-low: var(--surface-container-low);
+    --color-surface-container: var(--surface-container);
+    --color-surface-discord: var(--surface-discord);
+    --color-surface-discord-raised: var(--surface-discord-raised);
+    --color-on-surface-variant: var(--on-surface-variant);
+    --color-border: var(--border-color);
+    --color-glass: var(--glass-navbar);
+
+    --color-outline: var(--outline);
+    --color-primary: var(--primary);
+    --color-on-primary: var(--on-primary);
+    --color-accent: var(--accent);
+    --color-plum: var(--plum);
+
+    --color-discord: var(--discord);
+    --color-on-discord: var(--on-discord);
+
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-error: var(--error);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --shadow-elevated:
+        0 16px 40px -12px rgb(0 0 0 / 0.65),
+        inset 0 1px 0 var(--border-highlight);
+
+    --font-sans:
+        var(--font-geist-sans), Geist, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+    --font-display:
+        var(--font-pjs), "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+    /* Tailwind v4 defaults borders to currentColor; use the design token */
+    *,
+    ::before,
+    ::after {
+        border-color: var(--border-color);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4rem;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        margin: 0;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        /* biome-ignore lint/complexity/noImportantStyles: reduced-motion must beat utility classes */
+        animation-duration: 0.01ms !important;
+        /* biome-ignore lint/complexity/noImportantStyles: reduced-motion must beat utility classes */
+        transition-duration: 0.01ms !important;
+        /* biome-ignore lint/complexity/noImportantStyles: reduced-motion must beat utility classes */
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .action-motion,
+    .site-motion {
+        transition-property:
+            translate, scale, color, background-color, border-color;
+        transition-duration: var(--duration-state-change);
+        transition-timing-function: var(--ease-state-change);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .action-motion:hover {
+            translate: 0 -1px;
+        }
+
+        .site-motion:hover {
+            translate: 0 -2px;
+        }
+    }
+
+    .action-motion:active,
+    .site-motion:active {
+        translate: 0 0;
+        scale: 0.985;
+    }
+}
