@@ -1,4 +1,4 @@
-export const VERSION = "2.9.3";
+export const VERSION = "2.9.4";
 
 export const LINKS = {
 	firefox: "https://addons.mozilla.org/en-US/firefox/addon/anikehai/",
@@ -34,11 +34,6 @@ export const SITES: SiteMeta[] = [
 		favicon: "https://www.google.com/s2/favicons?sz=64&domain=anikototv.bz",
 	},
 	{
-		name: "Aniwave",
-		domains: ["aniwaves.ru"],
-		favicon: "https://www.google.com/s2/favicons?sz=64&domain=aniwaves.ru",
-	},
-	{
 		name: "AnimePahe",
 		domains: ["animepahe.pw"],
 		favicon: "https://www.google.com/s2/favicons?sz=64&domain=animepahe.pw",
@@ -62,16 +57,6 @@ export const SITES: SiteMeta[] = [
 		name: "Miruro",
 		domains: ["miruro.cx", "www.miruro.cx"],
 		favicon: "https://www.google.com/s2/favicons?sz=64&domain=miruro.cx",
-	},
-	{
-		name: "KissAssAnime",
-		domains: ["kaa.lt"],
-		favicon: "https://www.google.com/s2/favicons?sz=64&domain=kaa.lt",
-	},
-	{
-		name: "MyAnimeX",
-		domains: ["www.myanimex.com", "myanimex.com"],
-		favicon: "https://www.google.com/s2/favicons?sz=64&domain=myanimex.com",
 	},
 	{
 		name: "VoirAnime",
