@@ -83,10 +83,20 @@ export const SubmitButton = ({
 export const FormMessage = ({ state }: { state: FormState }) =>
     state?.message ? (
         <p
-            role={state.ok ? "status" : "alert"}
-            className={`text-sm leading-5.5 ${state.ok ? "text-success" : "text-error"}`}
+            role={state.ok && !state.warning ? "status" : "alert"}
+            className={`text-sm leading-5.5 ${state.ok && !state.warning ? "text-success" : "text-error"}`}
         >
             {state.message}
+            {state.discordUrl && (
+                <a
+                    href={state.discordUrl}
+                    className="ml-1 underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View message
+                </a>
+            )}
         </p>
     ) : null;
 
