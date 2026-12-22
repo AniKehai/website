@@ -32,14 +32,20 @@ import {
 } from "@/features/admin/validation";
 import { FAQS } from "@/features/faq/defaults";
 
-export type FormState = { ok: boolean; message: string; nonce: number } | null;
+export type FormState = {
+    ok: boolean;
+    message: string;
+    nonce: number;
+    discordUrl?: string;
+    warning?: boolean;
+} | null;
 
 const failure = (message: string): FormState => ({
     ok: false,
     message,
     nonce: Date.now(),
 });
-const success = (message: string): FormState => ({
+const success = (message: string): NonNullable<FormState> => ({
     ok: true,
     message,
     nonce: Date.now(),
@@ -106,15 +112,23 @@ export async function saveChangelogAction(
     refresh("changelogs");
     const saved = id ? "Changelog updated." : "Changelog published.";
     if (!body.notifyDiscord) return success(saved);
-    if (res.data?.discord === "sent")
-        return success(`${saved} Posted to Discord.`);
-    if (res.data?.discord === "unconfigured")
-        return success(
-            `${saved} Configure the Discord webhook before announcing.`,
-        );
-    return success(
-        `${saved} Discord delivery unconfirmed. Check the channel before announcing again from Edit.`,
-    );
+    const receipt = res.data?.discordMessage;
+    if (
+        res.data?.discord === "sent" &&
+        receipt &&
+        [receipt.guildId, receipt.channelId, receipt.id].every((value) =>
+            /^\d{16,20}$/.test(value),
+        )
+    ) {
+        return {
+            ...success(`${saved} Posted to Discord.`),
+            discordUrl: `https://discord.com/channels/${receipt.guildId}/${receipt.channelId}/${receipt.id}`,
+        };
+    }
+    const reason =
+        res.data?.discordError ??
+        "Discord delivery unconfirmed. Check the channel before announcing again from Edit.";
+    return { ...success(`${saved} ${reason}`), warning: true };
 }
 
 export async function deleteChangelogAction(

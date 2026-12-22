@@ -11,6 +11,8 @@ export type AdminResult<T> =
     { ok: true; data: T } | { ok: false; error: string };
 
 type ChangelogSave = {
+    discordMessage?: { guildId: string; channelId: string; id: string };
+    discordError?: string;
     discord?: "sent" | "skipped" | "failed" | "unconfigured";
 };
 export interface ChangelogInput {
