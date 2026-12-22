@@ -127,6 +127,16 @@ export const ChangelogManager = ({
                             }
                         />
                     </Field>
+                    <label className="flex items-center gap-2 text-sm">
+                        <input
+                            type="checkbox"
+                            name="notifyDiscord"
+                            defaultChecked={!editing}
+                        />
+                        {editing
+                            ? "Post a new announcement on Discord"
+                            : "Announce on Discord"}
+                    </label>
                     <div className="flex flex-wrap items-center gap-3">
                         <SubmitButton>
                             {editing ? "Save changes" : "Publish"}

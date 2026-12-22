@@ -97,13 +97,24 @@ export async function saveChangelogAction(
     if (!parsed.ok) return failure(parsed.error);
 
     const { id, ...body } = parsed.value;
+    body.notifyDiscord = data.has("notifyDiscord");
     const res = id
         ? await adminUpdateChangelog(id, body)
         : await adminCreateChangelog(body);
     if (!res.ok) return failure(res.error);
 
     refresh("changelogs");
-    return success(id ? "Changelog updated." : "Changelog published.");
+    const saved = id ? "Changelog updated." : "Changelog published.";
+    if (!body.notifyDiscord) return success(saved);
+    if (res.data?.discord === "sent")
+        return success(`${saved} Posted to Discord.`);
+    if (res.data?.discord === "unconfigured")
+        return success(
+            `${saved} Configure the Discord webhook before announcing.`,
+        );
+    return success(
+        `${saved} Discord delivery unconfirmed. Check the channel before announcing again from Edit.`,
+    );
 }
 
 export async function deleteChangelogAction(

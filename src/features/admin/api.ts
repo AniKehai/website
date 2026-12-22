@@ -10,7 +10,11 @@ import type {
 export type AdminResult<T> =
     { ok: true; data: T } | { ok: false; error: string };
 
+type ChangelogSave = {
+    discord?: "sent" | "skipped" | "failed" | "unconfigured";
+};
 export interface ChangelogInput {
+    notifyDiscord?: boolean;
     version: string;
     title: string;
     publishedAt: string;
@@ -129,10 +133,13 @@ export const adminGetAnnouncement = async (): Promise<
 /* ---- writes ---- */
 
 export const adminCreateChangelog = (body: ChangelogInput) =>
-    adminFetch("/v1/admin/changelogs", { method: "POST", body });
+    adminFetch<ChangelogSave>("/v1/admin/changelogs", { method: "POST", body });
 
 export const adminUpdateChangelog = (id: number, body: ChangelogInput) =>
-    adminFetch(`/v1/admin/changelogs/${id}`, { method: "PUT", body });
+    adminFetch<ChangelogSave>(`/v1/admin/changelogs/${id}`, {
+        method: "PUT",
+        body,
+    });
 
 export const adminDeleteChangelog = (id: number) =>
     adminFetch(`/v1/admin/changelogs/${id}`, { method: "DELETE" });
