@@ -8,12 +8,12 @@ const SUMMARY = [
     },
     {
         label: "Server storage",
-        value: "Profile & watch time",
+        value: "Profile & optional watch time",
         tone: "text-on-surface",
     },
     {
         label: "Tracking & ads",
-        value: "No ads · opt-out telemetry",
+        value: "No ads · optional reports",
         tone: "text-on-surface",
     },
     { label: "License", value: "MIT Open Source", tone: "text-primary" },

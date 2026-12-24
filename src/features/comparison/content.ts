@@ -31,7 +31,7 @@ export const COMPARISON_ROWS = [
 export const CHOOSE_ANIKEHAI = [
     "You only need anime and want zero-config setup.",
     "You want Rich Presence from an Android browser.",
-    "You want one-click Privacy Mode in the popup.",
+    "You want to hide your anime activity or show a private session.",
 ];
 
 export const CHOOSE_PREMID = [
