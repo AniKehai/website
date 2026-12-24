@@ -21,7 +21,7 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
             aside="Controller & Operator"
             title="Legal Entity & Data Controller"
         >
-            <PolicyText text="**AniKehai** is an independent, non-commercial, open-source software project published and maintained by **Minkxx** (“Project Maintainer”, “we”, or “us”) under the MIT License. For the purposes of applicable data protection laws (including GDPR, UK GDPR, and CCPA/CPRA), the Project Maintainer acts as the sole controller of the extension’s client-side operations and of the AniKehai API (api.anikehai.workers.dev) described below." />
+            <PolicyText text="**AniKehai** is an independent, non-commercial, open-source software project published and maintained by **Minkxx** (“Project Maintainer”, “we”, or “us”) under the MIT License. For the purposes of applicable data protection laws (including GDPR, UK GDPR, and CCPA/CPRA), the Project Maintainer acts as the sole controller of the extension’s client-side operations and of the AniKehai API (api.anikehai.app) described below." />
             <dl className="grid gap-3 rounded-base border bg-surface-container p-4 sm:grid-cols-2">
                 <div className="flex flex-col">
                     <dt className={LABEL}>Operator / Maintainer</dt>
@@ -63,23 +63,31 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
             number="02"
             title="Information We Process"
         >
-            <PolicyText text="AniKehai is a browser extension with an optional account backed by the AniKehai API, a Cloudflare Worker at api.anikehai.workers.dev. We do not sell or rent your data, and we do not collect your browsing history." />
+            <PolicyText text="Linking Discord creates or updates your AniKehai account at api.anikehai.app. Discord activity works without public leaderboard participation. We do not sell or rent your data. The extension processes tab changes and current page addresses to detect episodes, handle sign-in and clear stale activity. It does not query your saved browser history." />
             <div className="grid gap-3 md:grid-cols-2">
                 <PolicyMiniCard
                     title="Supported Site Metadata"
-                    body={`On the ${siteCount} supported anime sites only, the extension reads the episode title, episode number, cover artwork URL, and playback timestamps. This is processed in your browser to build your Rich Presence and is sent to Discord.`}
+                    body={`On the ${siteCount} supported sites and their players, the extension reads the watch page address, series title, episode information, artwork and playback state. A session snapshot helps the popup show current playback. Discord receives the activity details you enable, which can include the site name, artwork and timing. The activity does not include the watch page address.`}
                 />
                 <PolicyMiniCard
-                    title="Account & Leaderboard Data"
-                    body="When you sign in, the API exchanges your Discord OAuth token for a 7-day session token. With leaderboard participation enabled, it stores your Discord ID, username, display name, avatar hash, server membership, and watch-time totals (daily, weekly, monthly, all-time). You appear on the public leaderboard only if you are also a member of the AniKehai Discord server."
+                    title="Discord account"
+                    body="Our API uses your Discord access token to sign you in and issue a session token. It stores your Discord ID, username, display name, avatar hash, server membership and preferences. Our bot may also save your profile and membership when you join the Discord server, even before you link the extension."
+                />
+                <PolicyMiniCard
+                    title="Watch time"
+                    body="Public leaderboard is off for new accounts. Existing accounts keep their setting. When enabled, the extension uploads eligible watch time in batches with a stream ID and sequence number to prevent double counting. These uploads omit episode names and watch page addresses. We keep daily, weekly, monthly and all-time totals."
+                />
+                <PolicyMiniCard
+                    title="Public rankings"
+                    body="If you enable the leaderboard and belong to our Discord server, anyone can see your Discord ID, username, display name, avatar, rank and watch time. The weekly leader’s profile may also appear in the website’s Discord preview. The bot uses watch time to assign server roles."
                 />
                 <PolicyMiniCard
                     title="Optional usage statistics"
-                    body="When enabled, daily usage statistics include your browser, operating system, extension version and a random installation ID that links reports from the same installation. Firefox requires permission and the Account toggle. On Chrome and Edge, you can opt out in Account settings."
+                    body="When enabled, daily usage statistics include your browser, operating system, extension version and a random installation ID that links reports from the same installation. Daily usage statistics are on by default in Chrome and Edge. You can switch them off before linking Discord or later in Account. Firefox requires browser permission and your opt-in. Reports can be sent without signing in."
                 />
                 <PolicyMiniCard
                     title="Website & Analytics"
-                    body="This website uses no user accounts, no advertising trackers, and no third-party behavioral analytics cookies. It loads public changelog, leaderboard, and usage-count data from the AniKehai API."
+                    body="The website loads changelogs, public rankings and usage counts from our API. On supported browsers, anikehai.app can ask the extension for its installed version, sign-in status, Discord connection status and activity setting. This status check does not return account tokens or episode details."
                 />
             </div>
         </PolicySection>
@@ -89,7 +97,7 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
             number="03"
             title="Browser Permissions & Justification"
         >
-            <PolicyText text="AniKehai requests only the browser permissions it needs to detect anime playback, sign you in, and update your Discord Rich Presence:" />
+            <PolicyText text="The extension uses these permissions for playback detection, Discord sign-in, presence updates and optional watch-time sync." />
             <PermissionsTable siteCount={siteCount} />
         </PolicySection>
 
@@ -98,19 +106,23 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
             number="04"
             title="Third-Party Services & Data Transfers"
         >
-            <PolicyText text="When you actively use AniKehai, your browser communicates directly with the following independent third-party services, each governed by its own privacy policy:" />
+            <PolicyText text="The extension and our API use the following services. Each service has its own privacy policy." />
             <div className="flex flex-col gap-3">
                 <PolicyMiniCard
                     title="Discord Inc. (OAuth2 & WebSocket Gateway)"
-                    body="Receives your Rich Presence payload (anime title, episode, cover art, and timestamps) directly over an encrypted WebSocket connection from your browser."
+                    body="Discord handles authorization, profile and server membership checks. It receives Rich Presence updates directly from your browser over an encrypted connection. Your Discord activity settings affect who can see these updates."
                 />
                 <PolicyMiniCard
                     title="Cloudflare (AniKehai API hosting)"
-                    body="The AniKehai API runs on Cloudflare Workers, so requests from the extension and website are processed on Cloudflare’s infrastructure under its own privacy policy."
+                    body="Cloudflare processes requests to api.anikehai.app. Our API uses the connecting IP address to limit requests and protect service availability. The extension does not request GPS coordinates."
                 />
                 <PolicyMiniCard
                     title="AniList (Optional Cover Art Fallback)"
-                    body="When an anime site restricts hotlinking of its cover artwork, AniKehai queries AniList’s public GraphQL API using only the anime title to fetch a displayable cover image."
+                    body="When a usable cover is missing, the extension may send the anime title or AniList ID to AniList to find artwork."
+                />
+                <PolicyMiniCard
+                    title="Site icons and episode information"
+                    body="Google’s favicon service can receive domains from the supported sites list to display their icons, including sites you have never visited. Supported sites may receive series or episode identifiers when their own services supply missing details. Image hosts receive requests for profile pictures and artwork."
                 />
             </div>
         </PolicySection>
@@ -120,22 +132,22 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
             number="05"
             title="Data Retention, Controls & User Rights"
         >
-            <PolicyText text="Your settings live in your browser’s local extension storage. Account data held by the API is limited to what is described above, and you stay in control of it. Session tokens expire after 7 days." />
+            <PolicyText text="Local extension storage holds settings, authorization tokens, cached profile data and pending watch time. Session storage holds the current activity and connection status. The AniKehai API session token expires after 7 days. Discord authorization tokens have their own expiry and refresh cycle." />
             <div className="grid gap-3 md:grid-cols-2">
                 <PolicyMiniCard
                     titleSize="sm"
-                    title="Privacy Mode"
-                    body="Masks your title and episode as “Anime — Private Session”."
+                    title="Go Incognito"
+                    body="Shows “Anime — Private Session” on Discord without the title, episode details, site, artwork or progress. Play or pause state can still appear. New watch time does not count while this is on."
                 />
                 <PolicyMiniCard
                     titleSize="sm"
-                    title="Activity Toggle"
-                    body="Immediately halts all Discord status updates without signing out. You can also disable individual sites."
+                    title="Hide Activity"
+                    body="Clears AniKehai’s Discord activity and pauses watch-time tracking. It leaves your Discord online status alone. You can also disable individual sites."
                 />
                 <PolicyMiniCard
                     titleSize="sm"
-                    title="Leaderboard & Telemetry"
-                    body="Turn off leaderboard participation to stop sharing watch-time totals, and turn off usage statistics, in the extension’s settings."
+                    title="Public leaderboard"
+                    body="In Account, turn off Public leaderboard to stop new watch-time uploads and leave public rankings. Once the server confirms your choice, the extension discards unsynced time. Cached results may take time to refresh. This does not delete existing server records. The Daily usage statistics switch is separate."
                 />
                 <PolicyMiniCard
                     titleSize="sm"

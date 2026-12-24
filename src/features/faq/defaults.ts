@@ -12,7 +12,7 @@ export const FAQS = [
     },
     {
         question: "Can I hide what I’m watching without logging out?",
-        answer: "Yes. Turn on Privacy Mode to mask your title and episode, or switch the activity toggle off to stop all Discord updates. You stay signed in either way, and you can also disable individual sites in settings.",
+        answer: "Yes. Go Incognito shows a generic Private Session. Hide Activity clears your anime status on Discord. Both pause new watch-time tracking. You can also disable individual sites.",
     },
     {
         question: "Where do I install AniKehai?",
@@ -24,10 +24,10 @@ export const FAQS = [
     },
     {
         question: "What is the leaderboard, and is my watch time tracked?",
-        answer: "The community leaderboard ranks viewers by watch time. It’s opt-in: when you enable it in the extension, your watch-time totals are stored on the AniKehai API, and you appear publicly only if you’re also a member of the AniKehai Discord server. Turn it off any time.",
+        answer: "Public leaderboard is off for new accounts. Enable it in Account to sync watch time. If you also belong to the AniKehai Discord server, your Discord ID, username, display name, avatar, rank and watch time can appear publicly. Turning it off discards unsynced time.",
     },
     {
         question: "What data does AniKehai collect?",
-        answer: "Playback details stay in your browser and go to Discord to build your presence. If you sign in, the API stores a minimal Discord profile and your watch-time totals, and the extension sends anonymous install and error telemetry you can switch off. The full details are in the [privacy policy](/privacy).",
+        answer: "Discord receives your activity. AniKehai stores your Discord profile and membership, and syncs watch time when you enable the public leaderboard. Daily usage statistics include a random installation ID, browser, OS and extension version. They are on by default in Chrome and Edge and optional in Firefox. The full details are in the [privacy policy](/privacy).",
     },
 ];

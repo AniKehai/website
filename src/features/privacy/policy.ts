@@ -1,6 +1,6 @@
 /* ---------------- Privacy policy ---------------- */
 
-export const EFFECTIVE_DATE = "December 9, 2026";
+export const EFFECTIVE_DATE = "December 24, 2026";
 
 export const POLICY_SECTIONS = [
     { id: "legal-entity", label: "01. Legal Entity & Controller" },

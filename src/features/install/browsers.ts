@@ -199,7 +199,7 @@ export const INSTALL_GUIDES: Record<string, InstallGuide> = {
             },
             {
                 title: "Link Discord & watch",
-                body: `${LINK_STEP_BODY} Discord sign-in returns you to anikehai.vercel.app/auth, and the extension finishes the process automatically.`,
+                body: `${LINK_STEP_BODY} Discord sign-in returns you to anikehai.app/auth, and the extension finishes the process automatically.`,
             },
         ],
     },

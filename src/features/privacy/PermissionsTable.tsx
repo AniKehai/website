@@ -1,32 +1,32 @@
 const rows = (siteCount: number) => [
     {
         permission: "host_permissions",
-        purpose: `Runs content scripts on the ${siteCount} supported anime sites and connects to discord.com and gateway.discord.gg (sign-in and Rich Presence), graphql.anilist.co (cover art fallback), and api.anikehai.workers.dev (account, leaderboard, and telemetry).`,
+        purpose: `Allows playback detection on ${siteCount} supported sites and their embedded players. Discord handles sign-in and Rich Presence, graphql.anilist.co supplies cover art, and api.anikehai.app handles profiles, membership, settings, watch time, public data and usage reports.`,
     },
     {
         permission: "storage",
         purpose:
-            "Saves your settings (Privacy Mode, activity toggle, presence options, disabled sites) and your sign-in session locally in the browser.",
+            "Keeps your settings, sign-in tokens, profile, playback state, pending watch time and reporting preferences in your browser.",
     },
     {
         permission: "tabs",
         purpose:
-            "Detects which tab is playing an anime on a supported site, and completes the Discord sign-in redirect on Firefox and Android.",
+            "Uses tab IDs and URL changes to track playback, clear activity when you leave, rescan supported tabs and complete the fallback Discord sign-in flow.",
     },
     {
         permission: "scripting",
         purpose:
-            "Injects the playback-detection script into supported anime pages so title, episode, and progress can be read.",
+            "Runs the bundled playback detector in open supported tabs and player frames at startup or when you rescan tabs.",
     },
     {
         permission: "alarms",
         purpose:
-            "Schedules the periodic activity check and clears your presence after a configurable period of inactivity.",
+            "Schedules batched watch-time uploads and retries when you enable the public leaderboard and have time waiting to sync.",
     },
     {
         permission: "identity (Chromium)",
         purpose:
-            "Opens Discord’s official OAuth2 sign-in flow in Chromium browsers. Firefox and Android redirect through anikehai.vercel.app/auth instead.",
+            "Opens Discord’s sign-in window and handles the callback. Where the browser identity flow is unavailable, sign-in returns through anikehai.app/auth in a tab.",
     },
 ];
 
