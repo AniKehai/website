@@ -4,6 +4,14 @@ export const origin = "https://anikehai.app";
 export const guidePath = "/how-to-show-anime-on-discord";
 export const logo = `${origin}/images/anikehai-logo.png`;
 
+const shareImage = {
+    url: `${origin}/images/og-image-1200x630.png`,
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: "Share your anime on Discord. AniKehai shows the current episode and playback progress.",
+};
+
 export function pageMetadata(
     path: string,
     title: string,
@@ -21,15 +29,13 @@ export function pageMetadata(
             title: headline,
             siteName: "AniKehai",
             description,
-            images: [
-                { url: logo, width: 1024, height: 1024, alt: "AniKehai logo" },
-            ],
+            images: [shareImage],
         },
         twitter: {
-            card: "summary",
+            card: "summary_large_image",
             title: headline,
             description,
-            images: [logo],
+            images: [shareImage],
         },
     };
 }
