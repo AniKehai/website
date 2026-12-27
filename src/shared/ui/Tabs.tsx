@@ -11,7 +11,7 @@ export interface TabItem {
 
 interface TabsProps {
     label: string;
-    items: TabItem[];
+    items: readonly TabItem[];
     value: string;
     onChange: (id: string) => void;
     /** Shared id prefix; the active panel must use `${idPrefix}-panel`. */

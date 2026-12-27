@@ -83,7 +83,7 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
                 />
                 <PolicyMiniCard
                     title="Optional usage statistics"
-                    body="When enabled, daily usage statistics include your browser, operating system, extension version and a random installation ID that links reports from the same installation. Daily usage statistics are on by default in Chrome and Edge. You can switch them off before linking Discord or later in Account. Firefox requires browser permission and your opt-in. Reports can be sent without signing in."
+                    body="When enabled, daily usage statistics include your browser, operating system, extension version and a random installation ID that links reports from the same installation. Daily usage statistics are on by default in Chrome and Edge. You can switch them off before linking Discord or later in Account. In Firefox, reports are off by default. They require both Firefox’s optional technical and interaction data permission and the Daily usage statistics switch. You can stop reports in Account or in Firefox’s Add-ons Manager. Reports can be sent without signing in."
                 />
                 <PolicyMiniCard
                     title="Website & Analytics"
@@ -99,6 +99,10 @@ export const PolicyClauses = ({ siteCount }: { siteCount: number }) => (
         >
             <PolicyText text="The extension uses these permissions for playback detection, Discord sign-in, presence updates and optional watch-time sync." />
             <PermissionsTable siteCount={siteCount} />
+            <PolicyMiniCard
+                title="Firefox data permissions"
+                body="Firefox asks for authentication and personally identifying information because signing in uses your Discord access token and profile, including your Discord ID. Rich Presence uses browsing activity (the supported site name), website content (anime title, episode and artwork) and website activity (play, pause and progress). You can hide activity or disable individual sites. These permissions do not enable public rankings or daily usage statistics."
+            />
         </PolicySection>
 
         <PolicySection

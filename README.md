@@ -15,7 +15,7 @@
 This repository contains the source code for the official **AniKehai** website. Built to match the sleek, dark, minimalist aesthetic of the extension itself, it acts as a central hub for users to:
 
 - Learn about features (Live Rich Presence, zero overhead, mobile support, cover art).
-- Access step-by-step installation guides tailored to their detected browser (Firefox, Chrome, Android / Kiwi Browser).
+- Access step-by-step installation guides tailored to their detected browser (Chrome, Firefox, Edge and Android through official stores).
 - Explore supported anime streaming platforms with direct links and favicons.
 - Inspect a live interactive Discord profile card simulation demonstrating real-time playback and pause states.
 

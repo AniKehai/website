@@ -36,14 +36,6 @@
     --glass-navbar: rgba(11, 10, 15, 0.8);
     --glass-blur: blur(24px);
 
-    /* Sky Blue -> Plum-Violet ambient glow behind the hero Discord card */
-    --gradient-ambient-glow: radial-gradient(
-        ellipse 66% 85% at 50% 45%,
-        color-mix(in srgb, var(--primary) 22%, transparent) 0%,
-        color-mix(in srgb, var(--plum) 22%, transparent) 42%,
-        transparent 72%
-    );
-
     /* ---- Motion ---- */
     --duration-state-change: 150ms;
     --ease-state-change: ease-out;
@@ -166,6 +158,25 @@
         outline: 2px solid var(--primary);
         outline-offset: 2px;
     }
+}
+
+.discord-preview {
+    background-image: linear-gradient(120deg, #7bc8f60d, #7c5d8c20);
+    box-shadow:
+        inset 0 1px 0 var(--border-highlight),
+        0 18px 44px -24px rgb(0 0 0 / 0.6);
+}
+
+.discord-preview::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--cover, none) center 34% / cover;
+    filter: blur(14px) saturate(1.4);
+    opacity: 0.36;
+    mask-image: linear-gradient(120deg, transparent, #000 85%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -49,10 +49,9 @@ export default function Guide() {
                 <section className="flex flex-col gap-3">
                     <CardTitle>1. Choose your browser</CardTitle>
                     <p>
-                        Chrome, Brave, Opera and Vivaldi users can follow the
-                        Chrome guide to load the unpacked extension. Firefox and
-                        Edge users can install it from their browser’s add-on
-                        store. On a phone, start with the Android guide.
+                        On desktop, use the Chrome Web Store for Chrome, Brave,
+                        Opera or Vivaldi. Firefox and Edge have their own add-on
+                        stores. On a phone, start with the Android guide.
                     </p>
                     <OtherBrowsers />
                 </section>

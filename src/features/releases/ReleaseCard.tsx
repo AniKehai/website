@@ -1,5 +1,4 @@
 import { LuDownload } from "react-icons/lu";
-import { RELEASES_URL } from "@/shared/links";
 import { Button } from "@/shared/ui/Button";
 import { Card } from "@/shared/ui/Card";
 
@@ -14,19 +13,18 @@ export const ReleaseCard = ({ siteCount }: { siteCount: number }) => (
         </div>
 
         <p className="text-sm leading-5.5 text-on-surface-variant">
-            Firefox and Edge users receive updates automatically from their
-            add-on stores. For Chrome, Brave, Opera, Vivaldi, and Android
-            sideloading, grab the release ZIP below.
+            Install AniKehai from your browser’s official store. Your browser
+            handles updates automatically.
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
             <Button
-                href={RELEASES_URL}
+                href="/#install"
                 variant="secondary"
                 size="ctaSecondary"
                 icon={LuDownload}
             >
-                View latest release
+                Choose your browser
             </Button>
         </div>
     </Card>

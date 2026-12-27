@@ -31,7 +31,7 @@ export default function ComparePreMiD() {
                     <DecisionCard
                         title="Choose AniKehai if"
                         items={CHOOSE_ANIKEHAI}
-                        cta={{ href: "/install/chrome", label: "Try AniKehai" }}
+                        cta={{ href: "/#install", label: "Try AniKehai" }}
                     />
                     <DecisionCard
                         title="Choose PreMiD if"

@@ -16,27 +16,20 @@ export const getNavLinks = (siteCount: number) => [
     { href: "/#faq", label: "FAQ" },
 ];
 
-export const NAV_ACTIONS: { href: string; label: string; icon?: IconType }[] = [
+export const NAV_ACTIONS: { href: string; label: string; icon: IconType }[] = [
     { href: DISCORD_SERVER_URL, label: "Discord", icon: FaDiscord },
     { href: GITHUB_REPO_URL, label: "GitHub", icon: FaGithub },
-    { href: "/install/chrome", label: "Install" },
-];
-
-export const getTrustItems = (siteCount: number) => [
-    "100% Browser-Native",
-    "MIT Open Source",
-    `${siteCount} Sites Supported`,
 ];
 
 export const getFooterColumns = (version: string | null) => [
     {
         title: "Install",
         links: [
-            { label: "Discord setup guide", href: guidePath },
+            { label: "Chrome / Brave", href: "/install/chrome" },
             { label: "Firefox", href: "/install/firefox" },
             { label: "Edge", href: "/install/edge" },
-            { label: "Chrome / Brave", href: "/install/chrome" },
             { label: "Android", href: "/install/android" },
+            { label: "Discord setup guide", href: guidePath },
         ],
     },
     {

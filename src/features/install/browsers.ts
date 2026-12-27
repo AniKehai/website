@@ -1,233 +1,149 @@
-import type { IconType } from "react-icons";
 import { FaAndroid, FaChrome, FaEdge, FaFirefoxBrowser } from "react-icons/fa6";
 import {
+    CHROME_STORE_URL,
     EDGE_ADDON_URL,
     FIREFOX_ADDON_URL,
-    RELEASES_URL,
 } from "@/shared/links";
-/* ---------------- Install switcher ---------------- */
 
-export interface InstallTarget {
-    id: string;
-    label: string;
-    icon: IconType;
-    badge: string;
-    title: string;
-    description: string;
-    cta: string;
-    /** Official store listing, or the GitHub release ZIP for sideloading. */
-    href: string;
-    steps: { title: string; body: string }[];
-}
-
-const LINK_DISCORD_STEP = {
-    title: "Link Discord & watch",
-    body: "Click the AniKehai icon, approve Discord OAuth2, and play any episode.",
-};
-
-export const DEFAULT_INSTALL_TARGET = "chrome";
-
-export const INSTALL_TARGETS: InstallTarget[] = [
+export const INSTALL_TARGETS = [
+    {
+        id: "chrome",
+        label: "Chrome",
+        icon: FaChrome,
+        title: "How to install AniKehai on Chrome, Brave, Opera or Vivaldi",
+        description:
+            "Install AniKehai from the Chrome Web Store on desktop and link Discord to show anime titles and episode progress on your profile.",
+    },
     {
         id: "firefox",
         label: "Firefox",
         icon: FaFirefoxBrowser,
-        badge: `Firefox Add-ons`,
-        title: "AniKehai for Firefox",
+        title: "How to install AniKehai on Firefox",
         description:
-            "Install from the official Firefox Add-ons store on desktop and Android. Updates arrive automatically.",
-        cta: "Add to Firefox",
-        href: FIREFOX_ADDON_URL,
-        steps: [
-            {
-                title: "Open Firefox Add-ons",
-                body: `Visit the [AniKehai listing](${FIREFOX_ADDON_URL}) on addons.mozilla.org.`,
-            },
-            {
-                title: "Add to Firefox",
-                body: "Click Add to Firefox and approve the permissions prompt.",
-            },
-            LINK_DISCORD_STEP,
-        ],
+            "Install AniKehai from Firefox Add-ons on desktop or Android and share what you’re watching on Discord.",
     },
     {
         id: "edge",
         label: "Edge",
         icon: FaEdge,
-        badge: `Edge Add-ons`,
-        title: "AniKehai for Edge",
+        title: "How to install AniKehai on Microsoft Edge",
         description:
-            "Install from the official Microsoft Edge Add-ons store on desktop and Android. Updates arrive automatically.",
-        cta: "Add to Edge",
-        href: EDGE_ADDON_URL,
-        steps: [
-            {
-                title: "Open Edge Add-ons",
-                body: `Visit the [AniKehai listing](${EDGE_ADDON_URL}) on Microsoft Edge Add-ons.`,
-            },
-            {
-                title: "Get the extension",
-                body: "Click Get, then Add extension to approve the permissions prompt.",
-            },
-            LINK_DISCORD_STEP,
-        ],
-    },
-    {
-        id: "chrome",
-        label: "Chrome",
-        icon: FaChrome,
-        badge: `Load unpacked`,
-        title: "AniKehai for Chromium",
-        description:
-            "Works on Chrome, Brave, Vivaldi, and Opera while Chrome Web Store review completes.",
-        cta: "Download Extension ZIP",
-        href: RELEASES_URL,
-        steps: [
-            {
-                title: "Download & unzip",
-                body: "Extract the release ZIP from GitHub Releases to a permanent folder.",
-            },
-            {
-                title: "Load unpacked",
-                body: "Open `chrome://extensions`, enable Developer mode, and select the folder.",
-            },
-            LINK_DISCORD_STEP,
-        ],
+            "Get AniKehai from Microsoft Edge Add-ons and show anime episodes and playback progress on Discord.",
     },
     {
         id: "android",
         label: "Android",
         icon: FaAndroid,
-        badge: `Kiwi Browser`,
-        title: "AniKehai for Android",
+        title: "How to install AniKehai on Android",
         description:
-            "Use Firefox or Edge for Android with the official stores, or Kiwi Browser with the release ZIP.",
-        cta: "Download Extension ZIP",
-        href: RELEASES_URL,
-        steps: [
-            {
-                title: "Download the ZIP",
-                body: "Save the release ZIP from GitHub Releases to your device.",
-            },
-            {
-                title: "Install in Kiwi",
-                body: "Open `chrome://extensions` in Kiwi Browser, enable Developer mode, and add the ZIP.",
-            },
-            LINK_DISCORD_STEP,
-        ],
+            "Choose Firefox, Edge or a compatible Android browser to install AniKehai from an official store. Chrome for Android doesn’t run extensions.",
+    },
+] as const;
+
+export type TargetId = (typeof INSTALL_TARGETS)[number]["id"];
+export type StoreId = Exclude<TargetId, "android">;
+export const getInstallTarget = (id: string) =>
+    INSTALL_TARGETS.find((target) => target.id === id);
+
+export const STORES = {
+    chrome: { name: "Chrome Web Store", href: CHROME_STORE_URL },
+    firefox: { name: "Firefox Add-ons", href: FIREFOX_ADDON_URL },
+    edge: { name: "Microsoft Edge Add-ons", href: EDGE_ADDON_URL },
+};
+
+const DESKTOP = {
+    chrome: {
+        title: "AniKehai for Chrome",
+        description:
+            "Use the Chrome Web Store in Chrome, Brave, Opera or Vivaldi on desktop. Safari and iOS aren’t supported.",
+        action: "Select **Add to Chrome** or the equivalent button for your browser. Review the permissions and confirm.",
+    },
+    firefox: {
+        title: "AniKehai for Firefox",
+        description:
+            "Get AniKehai from Firefox Add-ons. Firefox keeps your extension up to date.",
+        action: "Select **Add to Firefox**, review the permissions and select **Add**.",
+    },
+    edge: {
+        title: "AniKehai for Edge",
+        description:
+            "Get AniKehai from Microsoft Edge Add-ons. Edge keeps your extension up to date.",
+        action: "Select **Get**, review the permissions and select **Add extension**.",
+    },
+};
+
+const ANDROID = {
+    firefox: {
+        title: "Firefox for Android",
+        description: "Open Firefox Add-ons in Firefox on your Android device.",
+        action: "Tap **Add to Firefox**, review the permissions and tap **Add**.",
+    },
+    edge: {
+        title: "Edge for Android",
+        description:
+            "Open Microsoft Edge Add-ons in Edge on your Android device. If AniKehai isn’t available in the mobile store, use Firefox instead.",
+        action: "If **Get** is available, tap it, review the permissions and confirm.",
+    },
+    chrome: {
+        title: "Chrome extensions on Android",
+        description:
+            "Chrome for Android doesn’t support extensions. Lemur Browser and Yandex Browser can open the Chrome Web Store and install compatible extensions.",
+        action: "If the store offers **Add**, tap it and confirm. If it only offers **Add to Desktop**, this browser can’t install AniKehai on your phone.",
+    },
+};
+
+const ANDROID_ALTERNATIVES = [
+    {
+        title: "Firefox for Android",
+        body: "Open the [Firefox guide](/install/firefox) in Firefox to install from Firefox Add-ons.",
+    },
+    {
+        title: "Edge for Android",
+        body: "Open the [Edge guide](/install/edge) in Edge to check mobile availability.",
+    },
+    {
+        title: "Other Chromium browsers",
+        body: "In Lemur or Yandex, check the Chrome Web Store for an **Add** button. **Add to Desktop** only installs on a computer.",
     },
 ];
 
-/* ---------------- Install guides (/install/[browser]) ---------------- */
-
-export const LAST_UPDATED = "Dec 9, 2026";
-
-export interface InstallGuide {
-    title: string;
-    intro: string;
-    /** `body` supports `code`, **bold** and [link](/href) markers; `code` renders a copy field. */
-    steps: { title: string; body: string; code?: string }[];
+export function installInstructions(
+    id: StoreId,
+    android: boolean,
+    unsupported: boolean,
+) {
+    const store = STORES[id];
+    if (unsupported) {
+        return {
+            name: store.name,
+            title: "Chrome on Android",
+            description:
+                "Chrome for Android doesn’t support extensions. Use Firefox or Edge, or try a Chromium browser that supports the Chrome Web Store.",
+            steps: ANDROID_ALTERNATIVES,
+        };
+    }
+    const details = android ? ANDROID[id] : DESKTOP[id];
+    const browser =
+        android && id === "chrome"
+            ? "Lemur or Yandex"
+            : getInstallTarget(id)?.label;
+    return {
+        ...details,
+        ...store,
+        cta:
+            android && id === "chrome"
+                ? "Open Chrome Web Store"
+                : `Add to ${browser}`,
+        steps: [
+            {
+                title: `Open ${store.name}`,
+                body: `Open the [AniKehai listing](${store.href}) in ${id === "chrome" && !android ? "your desktop browser" : browser}.`,
+            },
+            { title: "Add the extension", body: details.action },
+            {
+                title: "Link Discord and watch",
+                body: `Open AniKehai from ${android ? "your browser’s extensions menu" : "the toolbar"}, select **Link with Discord** and play an episode on a [supported site](/#sites).`,
+            },
+        ],
+    };
 }
-
-const INTRO_SUFFIX =
-    "Shows the anime you’re watching as a live Discord Rich Presence.";
-
-const EXTRACT_STEP = {
-    title: "Extract the ZIP",
-    body: "Unzip it into a normal folder you won’t delete later.",
-};
-
-const LINK_STEP_BODY =
-    "Click the AniKehai icon in your toolbar, press **Link with Discord**, and open any supported episode.";
-
-const DOWNLOAD_STEP = {
-    title: "Download the release ZIP",
-    body: `Grab the latest ZIP from [GitHub Releases](${RELEASES_URL}).`,
-};
-
-export const INSTALL_GUIDES: Record<string, InstallGuide> = {
-    chrome: {
-        title: "How to install AniKehai on Chrome, Brave, Opera & Vivaldi",
-        intro: `Loaded unpacked until we reach the Chrome Web Store. ${INTRO_SUFFIX}`,
-        steps: [
-            DOWNLOAD_STEP,
-            EXTRACT_STEP,
-            {
-                title: "Open the extensions page",
-                body: "Paste this into your address bar and press Enter:",
-                code: "chrome://extensions",
-            },
-            {
-                title: "Turn on Developer mode",
-                body: "Toggle the switch in the top-right corner of the extensions page.",
-            },
-            {
-                title: "Click “Load unpacked”",
-                body: `Select the folder you extracted. ${LINK_STEP_BODY}`,
-            },
-        ],
-    },
-    edge: {
-        title: "How to install AniKehai on Microsoft Edge",
-        intro: `Available on the official Microsoft Edge Add-ons store for desktop and Android. ${INTRO_SUFFIX}`,
-        steps: [
-            {
-                title: "Open Edge Add-ons",
-                body: `Visit the [AniKehai listing](${EDGE_ADDON_URL}) on Microsoft Edge Add-ons.`,
-            },
-            {
-                title: "Get the extension",
-                body: "Click **Get**, then **Add extension** to approve the permissions prompt.",
-            },
-            {
-                title: "Link Discord & watch",
-                body: LINK_STEP_BODY,
-            },
-        ],
-    },
-    firefox: {
-        title: "How to install AniKehai on Firefox",
-        intro: `Available on the official Firefox Add-ons store for desktop and Android. ${INTRO_SUFFIX}`,
-        steps: [
-            {
-                title: "Open Firefox Add-ons",
-                body: `Visit the [AniKehai listing](${FIREFOX_ADDON_URL}) on addons.mozilla.org.`,
-            },
-            {
-                title: "Add to Firefox",
-                body: "Click **Add to Firefox** and approve the permissions prompt.",
-            },
-            {
-                title: "Link Discord & watch",
-                body: `${LINK_STEP_BODY} Discord sign-in returns you to anikehai.app/auth, and the extension finishes the process automatically.`,
-            },
-        ],
-    },
-    android: {
-        title: "How to install AniKehai on Android",
-        intro: `Firefox and Edge for Android install from their official stores; Kiwi Browser uses the release ZIP. ${INTRO_SUFFIX}`,
-        steps: [
-            {
-                title: "Pick your Android browser",
-                body: `Use [Firefox](${FIREFOX_ADDON_URL}) or [Edge](${EDGE_ADDON_URL}) for a one-tap store install, or Kiwi Browser to sideload the ZIP below.`,
-            },
-            { ...DOWNLOAD_STEP, title: "Kiwi: download the release ZIP" },
-            {
-                title: "Kiwi: open the extensions page",
-                body: "Paste this into the address bar and press Enter:",
-                code: "chrome://extensions",
-            },
-            {
-                title: "Kiwi: turn on Developer mode",
-                body: "Toggle the switch at the top of the extensions page.",
-            },
-            {
-                title: "Kiwi: add the ZIP",
-                body: `Tap the + (from .zip) button and pick the ZIP. ${LINK_STEP_BODY}`,
-            },
-        ],
-    },
-};
-
-export const getInstallTarget = (id: string) =>
-    INSTALL_TARGETS.find((target) => target.id === id);

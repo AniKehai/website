@@ -20,6 +20,6 @@ export const TROUBLESHOOTING_STEPS = [
     },
     {
         title: "5. Use a supported browser",
-        body: "Works on Firefox, Chrome, Edge, Brave, Opera, Vivaldi, and Android extension browsers (Kiwi/Lemur). Safari and iOS are not supported.",
+        body: "On desktop, use Chrome, Brave, Opera, Vivaldi, Firefox or Edge. On [Android](/install/android), try Firefox or check availability in Edge. Chrome for Android, Safari and iOS are unsupported.",
     },
 ];

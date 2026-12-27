@@ -19,7 +19,7 @@ export const SiteHeader = ({ site }: { site: Site }) => (
             </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button href="/install/chrome" icon={LuDownload}>
+            <Button href="/#install" icon={LuDownload}>
                 Install AniKehai
             </Button>
             <Button href={ISSUES_URL} variant="secondary" size="lgSlim">

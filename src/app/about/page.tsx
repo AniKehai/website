@@ -41,7 +41,7 @@ export default async function AboutPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                    <Button href="/install/chrome" size="cta">
+                    <Button href="/#install" size="cta">
                         Install AniKehai
                     </Button>
                     <Button
