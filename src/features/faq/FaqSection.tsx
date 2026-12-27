@@ -6,7 +6,15 @@ import { SectionHeading } from "@/shared/ui/SectionHeading";
 
 export const FaqSection = async () => {
     const managed = await getFaqs();
-    const items = managed ?? FAQS;
+    // Older API entries still describe installation methods that are no longer offered.
+    const items =
+        managed?.map((entry) => {
+            if (!/\b(?:ZIP|unpacked)\b/i.test(entry.answer)) return entry;
+            return (
+                FAQS.find(({ question }) => question === entry.question) ??
+                entry
+            );
+        }) ?? FAQS;
 
     return (
         <Section id="faq" width="3xl" bordered={false} className="py-16">

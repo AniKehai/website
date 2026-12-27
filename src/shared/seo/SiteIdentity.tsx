@@ -1,4 +1,9 @@
-import { GITHUB_REPO_URL } from "@/shared/links";
+import {
+    CHROME_STORE_URL,
+    EDGE_ADDON_URL,
+    FIREFOX_ADDON_URL,
+    GITHUB_REPO_URL,
+} from "@/shared/links";
 import { logo, origin } from "@/shared/seo/metadata";
 
 const identity = {
@@ -19,6 +24,7 @@ const identity = {
             url: `${origin}/`,
             image: logo,
             sameAs: GITHUB_REPO_URL,
+            installUrl: [CHROME_STORE_URL, FIREFOX_ADDON_URL, EDGE_ADDON_URL],
             applicationCategory: "BrowserApplication",
             operatingSystem: "Windows, macOS, Linux, Android",
             description:

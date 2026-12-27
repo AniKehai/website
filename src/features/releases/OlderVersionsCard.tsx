@@ -8,8 +8,7 @@ export const OlderVersionsCard = () => (
         <div className="flex flex-col gap-1">
             <CardTitle>Older versions</CardTitle>
             <p className="max-w-[30rem] text-sm leading-5.5 text-on-surface-variant">
-                Every earlier release, changelog diff, and ZIP archive is hosted
-                on GitHub Releases.
+                Read the release notes for earlier versions on GitHub.
             </p>
         </div>
         <Button
@@ -18,7 +17,7 @@ export const OlderVersionsCard = () => (
             size="mdWide"
             trailingIcon={LuArrowUpRight}
         >
-            All releases
+            Past release notes
         </Button>
     </section>
 );

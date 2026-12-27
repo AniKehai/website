@@ -16,11 +16,11 @@ export const FAQS = [
     },
     {
         question: "Where do I install AniKehai?",
-        answer: "Firefox and Edge users can install from the official Firefox Add-ons and Microsoft Edge Add-ons stores, on desktop and Android. Chrome, Brave, Vivaldi, and Opera load the release ZIP as an unpacked extension while Chrome Web Store review completes.",
+        answer: "On desktop, use the Chrome Web Store for Chrome, Brave, Opera or Vivaldi. Firefox and Edge have their own add-on stores. [Choose your browser](/#install).",
     },
     {
         question: "Does AniKehai work on Android?",
-        answer: "Yes. Firefox for Android and Edge for Android install from their official stores. Kiwi Browser works too—install the release ZIP the same way as on desktop Chromium.",
+        answer: "Yes. Use Firefox Add-ons or check Microsoft Edge Add-ons for mobile availability. Chrome for Android doesn’t run extensions. [See Android options](/install/android).",
     },
     {
         question: "What is the leaderboard, and is my watch time tracked?",

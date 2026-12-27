@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { BrowserInstallButton } from "@/features/install/BrowserInstallButton";
 import { ActionButton } from "@/shared/layout/ActionButton";
 import { HamburgerButton } from "@/shared/layout/HamburgerButton";
 import { MobileMenu } from "@/shared/layout/MobileMenu";
@@ -57,6 +58,7 @@ export const Navbar = ({ siteCount }: { siteCount: number }) => {
                             {NAV_ACTIONS.map((action) => (
                                 <ActionButton key={action.href} {...action} />
                             ))}
+                            <BrowserInstallButton placement="nav" />
                         </div>
 
                         {/* Mobile: Hamburger toggle */}

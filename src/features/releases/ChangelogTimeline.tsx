@@ -1,6 +1,6 @@
 import { LuArrowUpRight, LuDownload } from "react-icons/lu";
 import { cleanVersion, formatMonthYear } from "@/shared/format";
-import { getReleaseNotesUrl, RELEASES_URL } from "@/shared/links";
+import { getReleaseNotesUrl } from "@/shared/links";
 import { Button } from "@/shared/ui/Button";
 import { Card } from "@/shared/ui/Card";
 import { CardTitle } from "@/shared/ui/CardTitle";
@@ -84,12 +84,12 @@ const EntryCard = ({
                         View release notes
                     </Button>
                     <Button
-                        href={RELEASES_URL}
+                        href="/#install"
                         variant="secondary"
                         size="ctaSecondary"
                         icon={LuDownload}
                     >
-                        Download ZIP
+                        Install AniKehai
                     </Button>
                 </div>
             )}

@@ -3,6 +3,7 @@ import { getAnnouncement } from "@/shared/api/queries";
 import { isExternal } from "@/shared/links";
 import { Container } from "@/shared/ui/Section";
 import type { AnnouncementLevel } from "@/types/api";
+import { AnnouncementSlot } from "./AnnouncementSlot";
 
 const DOT: Record<AnnouncementLevel, string> = {
     info: "bg-primary",
@@ -18,7 +19,7 @@ export const AnnouncementBanner = async () => {
     const { message, level, href } = announcement;
 
     return (
-        <div role="status" className="border-b bg-surface-container-low">
+        <AnnouncementSlot>
             <Container className="flex items-center justify-center gap-3 py-2 text-sm leading-5.5">
                 <span
                     aria-hidden
@@ -36,6 +37,6 @@ export const AnnouncementBanner = async () => {
                     </Link>
                 )}
             </Container>
-        </div>
+        </AnnouncementSlot>
     );
 };

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { FaXmark } from "react-icons/fa6";
+import { BrowserInstallButton } from "@/features/install/BrowserInstallButton";
 import { NavLink } from "@/shared/layout/NavLink";
 import { NAV_ACTIONS } from "@/shared/layout/navigation";
 import { Button } from "@/shared/ui/Button";
@@ -64,13 +65,14 @@ export const MobileMenu = ({ links, isOpen, onClose }: MobileMenuProps) => {
                             key={href}
                             href={href}
                             icon={icon}
-                            variant={icon ? "muted" : "primary"}
+                            variant="muted"
                             className="w-full"
                             onClick={onClose}
                         >
                             {label}
                         </Button>
                     ))}
+                    <BrowserInstallButton placement="menu" onClick={onClose} />
                 </div>
             </div>
         </dialog>

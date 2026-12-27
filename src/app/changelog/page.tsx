@@ -13,7 +13,7 @@ import { Container } from "@/shared/ui/Section";
 export const metadata: Metadata = pageMetadata(
     "/changelog",
     "AniKehai changelog and extension release notes",
-    "See the latest AniKehai extension features, fixes and improvements. Find release notes and download links for previous versions.",
+    "See the latest AniKehai extension features, fixes and improvements. Browse release notes and find the official browser stores.",
 );
 
 export default async function ChangelogPage() {
@@ -40,8 +40,8 @@ export default async function ChangelogPage() {
                                 .{" "}
                             </>
                         )}
-                        Full release notes and ZIP archives are published on
-                        GitHub.
+                        Your browser installs updates as they become available
+                        in its store.
                     </p>
                 </header>
 
