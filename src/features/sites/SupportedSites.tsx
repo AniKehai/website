@@ -25,7 +25,7 @@ export const SupportedSites = ({ sites }: { sites: Site[] }) => {
                 <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <SectionHeading
                         title={`${sites.length} Supported Anime Sites`}
-                        description="Automatic title, episode, and progress detection across every listed domain."
+                        description="Choose a site to set up your Discord status, check supported domains and troubleshoot episode detection."
                     />
 
                     <div className="flex flex-wrap items-center gap-3">

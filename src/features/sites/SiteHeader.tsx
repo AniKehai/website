@@ -10,12 +10,12 @@ export const SiteHeader = ({ site }: { site: Site }) => (
                 {site.domain}
             </span>
             <h1 className="font-display text-[32px] font-semibold leading-9.5 tracking-[-0.8px] text-on-surface">
-                {site.name} Discord Rich Presence
+                Discord Status for {site.name}
             </h1>
             <p className="max-w-2xl text-[17px] leading-6.5 tracking-[-0.1px] text-on-surface-variant">
-                Show the anime you’re watching on {site.name} on your Discord
-                profile with title, episode, cover art, and live progress—no
-                desktop app required.
+                AniKehai uses Discord Rich Presence to show what you’re watching
+                on {site.name}. Share your anime title, episode and live
+                progress from your browser. No desktop app required.
             </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 pt-1">

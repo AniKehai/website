@@ -9,6 +9,7 @@ export function mergeSites(apiSites: ApiSite[] | null): Site[] {
         if (
             !row ||
             typeof row.key !== "string" ||
+            row.key === "kaa" ||
             !row.key ||
             typeof row.displayName !== "string" ||
             !Array.isArray(row.domains)

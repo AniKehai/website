@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { SITES } from "@/features/sites/catalog";
 import { getSiteSlug } from "@/features/sites/helpers";
 import { RelatedSites } from "@/features/sites/RelatedSites";
@@ -23,24 +24,49 @@ export async function generateMetadata({
 
     return pageMetadata(
         `/sites/${encodeURIComponent(site.key)}`,
-        `${site.name} Discord Rich Presence`,
-        `Show what you’re watching on ${site.name} in Discord. Check supported domains including ${site.domain}, link your account and start an episode.`,
+        `Discord Status for ${site.name}`,
+        `Show your anime and episode from ${site.domain} on Discord with AniKehai Rich Presence. Set up ${site.name}, check supported domains and fix detection issues.`,
     );
 }
 
-export default async function SitePage({ params }: PageProps<"/sites/[slug]">) {
+async function SiteContent({
+    params,
+}: Pick<PageProps<"/sites/[slug]">, "params">) {
     const { slug } = await params;
     const sites = await getSites();
     const site = sites.find((s) => s.key === slug);
     if (!site) notFound();
 
     return (
+        <>
+            <SiteHeader site={site} />
+            <SiteDetails site={site} />
+            <TroubleshootCallout siteName={site.name} />
+            <RelatedSites site={site} sites={sites} />
+        </>
+    );
+}
+
+function SiteSkeleton() {
+    return (
+        <div role="status" className="space-y-10 motion-safe:animate-pulse">
+            <span className="sr-only">Loading site details…</span>
+            <div className="h-48 rounded-base bg-surface-container" />
+            <div className="grid gap-6 lg:grid-cols-12">
+                <div className="h-64 rounded-base bg-surface-container lg:col-span-5" />
+                <div className="h-80 rounded-base bg-surface-container lg:col-span-7" />
+            </div>
+        </div>
+    );
+}
+
+export default function SitePage({ params }: PageProps<"/sites/[slug]">) {
+    return (
         <main className="flex-1">
             <Container width="4xl" className="flex flex-col gap-10 py-12">
-                <SiteHeader site={site} />
-                <SiteDetails site={site} />
-                <TroubleshootCallout siteName={site.name} />
-                <RelatedSites site={site} sites={sites} />
+                <Suspense fallback={<SiteSkeleton />}>
+                    <SiteContent params={params} />
+                </Suspense>
             </Container>
         </main>
     );
