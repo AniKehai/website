@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { INSTALL_TARGETS } from "@/features/install/browsers";
 import { getSiteSlug } from "@/features/sites/helpers";
+import { translations } from "@/features/sites/translations";
 import { getSites } from "@/shared/api/queries";
 import { guidePath, origin } from "@/shared/seo/metadata";
 
@@ -12,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         "/guides/anime-discord-rpc",
         "/compare/malsync",
         "/sites",
+        ...translations.map(({ lang, slug }) => `/${lang}/sites/${slug}`),
         "/about",
         "/compare/premid",
         "/changelog",

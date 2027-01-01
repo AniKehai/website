@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SITES } from "@/features/sites/catalog";
@@ -8,6 +9,7 @@ import { RelatedSites } from "@/features/sites/RelatedSites";
 import { SiteDetails } from "@/features/sites/SiteDetails";
 import { SiteHeader } from "@/features/sites/SiteHeader";
 import { TroubleshootCallout } from "@/features/sites/TroubleshootCallout";
+import { translationFor } from "@/features/sites/translations";
 import { getSites } from "@/shared/api/queries";
 import { pageMetadata } from "@/shared/seo/metadata";
 import { Container } from "@/shared/ui/Section";
@@ -28,6 +30,7 @@ export async function generateMetadata({
         `/sites/${getSiteSlug(site)}`,
         `${site.name} Discord Rich Presence (RPC)`,
         `Show ${site.name} on Discord with AniKehai. Set up ${site.domain} and check episode detection. ${check?.question ?? "See supported domains and setup tips."}`,
+        translationFor(slug)?.alternates,
     );
 }
 
@@ -38,10 +41,28 @@ async function SiteContent({
     const sites = await getSites();
     const site = sites.find((s) => s.key === slug);
     if (!site) notFound();
+    const translation = translationFor(slug);
 
     return (
         <>
-            <SiteHeader site={site} />
+            <div className="flex flex-col gap-4">
+                <nav
+                    aria-label="Site guides"
+                    className="flex flex-wrap items-center justify-between gap-3 text-sm text-primary underline underline-offset-4"
+                >
+                    <Link href="/sites">All site guides</Link>
+                    {translation && (
+                        <Link
+                            href={translation.path}
+                            hrefLang={translation.lang}
+                            lang={translation.lang}
+                        >
+                            {translation.label}
+                        </Link>
+                    )}
+                </nav>
+                <SiteHeader site={site} />
+            </div>
             <SiteDetails site={site} />
             <TroubleshootCallout siteName={site.name} />
             <RelatedSites site={site} sites={sites} />
