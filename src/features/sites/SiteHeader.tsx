@@ -13,10 +13,9 @@ export const SiteHeader = ({ site }: { site: Site }) => (
                 How to show {site.name} on Discord
             </h1>
             <p className="max-w-2xl text-[17px] leading-6.5 tracking-[-0.1px] text-on-surface-variant">
-                AniKehai turns playback on {site.name} into Discord Rich
-                Presence (RPC). Your friends can see your anime, episode and
-                progress while you watch in your browser. No desktop companion
-                app is needed.
+                Show your {site.name} episode and progress on your Discord
+                profile with AniKehai. The extension updates Discord Rich
+                Presence (RPC) as you play or pause, directly from your browser.
             </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 pt-1">

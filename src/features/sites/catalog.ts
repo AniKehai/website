@@ -62,7 +62,7 @@ export const SITES = defineSites([
     },
     {
         key: "animesaturn",
-        reader: "heading",
+        reader: "address",
         name: "AnimeSaturn",
         domains: ["animesaturn.net", "www.animesaturn.net"],
     },

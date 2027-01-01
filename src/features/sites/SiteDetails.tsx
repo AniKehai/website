@@ -64,8 +64,9 @@ export const SiteDetails = ({ site }: { site: Site }) => {
                     <li className="flex items-start gap-3">
                         <StepNumber>3</StepNumber>
                         <p>
-                            Play any episode on {name}—your Discord profile
-                            updates as you play or pause.
+                            Start an episode on {name}. Check the Now tab in
+                            AniKehai, then open your Discord profile to see your
+                            activity.
                         </p>
                     </li>
                 </ol>

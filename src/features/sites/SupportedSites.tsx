@@ -18,7 +18,11 @@ export const SupportedSites = ({
 }) => {
     const [query, setQuery] = useState("");
 
-    const term = query.trim().toLowerCase();
+    const term = query
+        .trim()
+        .toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .split("/")[0];
     const visible = sites.filter(
         ({ key, name, domains }) =>
             key.toLowerCase().includes(term) ||
