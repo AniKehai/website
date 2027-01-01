@@ -16,13 +16,14 @@ export function pageMetadata(
     path: string,
     title: string,
     description: string,
+    languages?: Record<string, string>,
 ): Metadata {
     const url = new URL(path, origin).href;
     const headline = title.includes("AniKehai") ? title : `${title} | AniKehai`;
     return {
         title: headline,
         description,
-        alternates: { canonical: url },
+        alternates: { canonical: url, languages },
         openGraph: {
             type: "website",
             url,

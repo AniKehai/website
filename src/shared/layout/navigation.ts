@@ -9,7 +9,7 @@ import { guidePath } from "@/shared/seo/metadata";
 
 export const getNavLinks = (siteCount: number) => [
     { href: "/", label: "Home" },
-    { href: "/#sites", label: `Supported Sites (${siteCount})` },
+    { href: "/sites", label: `Supported Sites (${siteCount})` },
     { href: "/troubleshooting", label: "Troubleshooting" },
     { href: "/changelog", label: "Changelog" },
     { href: "/about", label: "About" },
@@ -30,13 +30,16 @@ export const getFooterColumns = (version: string | null) => [
             { label: "Edge", href: "/install/edge" },
             { label: "Android", href: "/install/android" },
             { label: "Discord setup guide", href: guidePath },
+            { label: "How anime RPC works", href: "/guides/anime-discord-rpc" },
         ],
     },
     {
         title: "Project",
         links: [
+            { label: "Supported sites", href: "/sites" },
             { label: "Changelog", href: "/changelog" },
             { label: "Privacy", href: "/privacy" },
+            { label: "MAL-Sync comparison", href: "/compare/malsync" },
             { label: "PreMiD alternative", href: "/compare/premid" },
             { label: "Troubleshooting", href: "/troubleshooting" },
         ],
@@ -61,6 +64,8 @@ export const DEFAULT_DISCLAIMER =
 
 /** Per-route footer disclaimer overrides. */
 export const FOOTER_DISCLAIMERS: Record<string, string> = {
+    "/compare/malsync":
+        "Not affiliated with MAL-Sync, Discord Inc., or any listed anime site.",
     "/compare/premid":
         "Not affiliated with PreMiD, Discord Inc., or any listed anime site.",
 };

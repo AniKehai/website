@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ComparisonTable } from "@/features/comparison/ComparisonTable";
 import { CHOOSE_ANIKEHAI, CHOOSE_PREMID } from "@/features/comparison/content";
 import { DecisionCard } from "@/features/comparison/DecisionCard";
@@ -7,7 +8,7 @@ import { Container } from "@/shared/ui/Section";
 
 export const metadata: Metadata = pageMetadata(
     "/compare/premid",
-    "AniKehai vs PreMiD for anime on Discord",
+    "AniKehai vs PreMiD – Anime Discord RPC alternatives",
     "Compare setup, browser support and anime playback features to decide which Discord Rich Presence tool fits how you watch.",
 );
 
@@ -26,6 +27,23 @@ export default function ComparePreMiD() {
                 </div>
 
                 <ComparisonTable />
+                <p className="text-on-surface-variant">
+                    Check your{" "}
+                    <Link
+                        className="text-primary underline underline-offset-4"
+                        href="/sites"
+                    >
+                        anime site
+                    </Link>{" "}
+                    before choosing. For automatic list updates, see{" "}
+                    <Link
+                        className="text-primary underline underline-offset-4"
+                        href="/compare/malsync"
+                    >
+                        AniKehai vs MAL-Sync
+                    </Link>
+                    .
+                </p>
 
                 <div className="flex flex-col gap-4 md:flex-row">
                     <DecisionCard

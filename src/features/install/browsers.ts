@@ -142,7 +142,7 @@ export function installInstructions(
             { title: "Add the extension", body: details.action },
             {
                 title: "Link Discord and watch",
-                body: `Open AniKehai from ${android ? "your browser’s extensions menu" : "the toolbar"}, select **Link with Discord** and play an episode on a [supported site](/#sites).`,
+                body: `Open AniKehai from ${android ? "your browser’s extensions menu" : "the toolbar"}, select **Link with Discord** and play an episode on a [supported site](/sites).`,
             },
         ],
     };

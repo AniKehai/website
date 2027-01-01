@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { detectionTips } from "@/features/sites/detectionTips";
+import { OtherBrowsers } from "@/features/install/OtherBrowsers";
+import { episodeChecks } from "@/features/sites/detectionTips";
+import { EpisodePreview } from "@/features/sites/EpisodePreview";
 import { SiteBadge } from "@/features/sites/SiteBadge";
 import { guidePath } from "@/shared/seo/metadata";
 import { Card } from "@/shared/ui/Card";
@@ -9,7 +11,7 @@ import type { Site } from "@/types/sites";
 
 export const SiteDetails = ({ site }: { site: Site }) => {
     const { name, domains } = site;
-    const tip = detectionTips[site.key];
+    const check = episodeChecks[site.key];
 
     return (
         <div className="grid gap-6 lg:grid-cols-12">
@@ -22,7 +24,7 @@ export const SiteDetails = ({ site }: { site: Site }) => {
                             className="flex items-center gap-3 rounded-base border bg-surface-container px-4 py-3"
                         >
                             <SiteBadge site={site} size="md" />
-                            <span className="font-mono text-xs font-medium leading-4 text-on-surface">
+                            <span className="wrap-anywhere font-mono text-xs font-medium leading-4 text-on-surface">
                                 {domain}
                             </span>
                         </li>
@@ -35,7 +37,7 @@ export const SiteDetails = ({ site }: { site: Site }) => {
             </Card>
 
             <Card className="flex flex-col gap-4 bg-surface-container-low p-6 lg:col-span-7">
-                <CardTitle>How to show {name} on Discord</CardTitle>
+                <CardTitle>Set up {name} activity</CardTitle>
                 <ol className="flex flex-col gap-3 text-sm leading-5.5 text-on-surface-variant">
                     <li className="flex items-start gap-3">
                         <StepNumber>1</StepNumber>
@@ -56,26 +58,38 @@ export const SiteDetails = ({ site }: { site: Site }) => {
                             <strong className="font-medium text-on-surface">
                                 Link with Discord
                             </strong>
-                            , and approve OAuth2.
+                            , and approve the connection.
                         </p>
                     </li>
                     <li className="flex items-start gap-3">
                         <StepNumber>3</StepNumber>
                         <p>
-                            Play any episode on {name}—your Discord profile
-                            updates as you play or pause.
+                            Start an episode on {name}. Check the Now tab in
+                            AniKehai, then open your Discord profile to see your
+                            activity.
                         </p>
                     </li>
                 </ol>
-                {tip && (
-                    <aside className="border-t pt-4 text-sm leading-6 text-on-surface-variant">
-                        <h3 className="font-semibold text-on-surface">
-                            Checking episode detection on {name}
-                        </h3>
-                        {tip}
-                    </aside>
-                )}
             </Card>
+            <section className="flex flex-col gap-3 lg:col-span-12">
+                <CardTitle>Choose the browser you use for {name}</CardTitle>
+                <OtherBrowsers />
+            </section>
+            {check && (
+                <section className="grid items-center gap-5 lg:col-span-12 sm:grid-cols-2">
+                    <div className="flex flex-col gap-3">
+                        <CardTitle>{check.question}</CardTitle>
+                        <p className="text-sm leading-6 text-on-surface-variant">
+                            {check.answer}
+                        </p>
+                    </div>
+                    <EpisodePreview
+                        site={name}
+                        example={check.example}
+                        number={check.number}
+                    />
+                </section>
+            )}
         </div>
     );
 };

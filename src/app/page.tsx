@@ -19,7 +19,7 @@ import { Container } from "@/shared/ui/Section";
 
 export const metadata = pageMetadata(
     "/",
-    "AniKehai – Anime Discord Rich Presence Extension",
+    "AniKehai – Anime Discord Rich Presence (RPC) Extension",
     "Show what anime you’re watching on Discord with episode titles, cover art and live progress. Install the free extension for Chrome, Firefox, Edge or Android.",
 );
 async function InstallSection() {

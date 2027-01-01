@@ -37,7 +37,7 @@ export function BrowserInstallButton({
     }
     return (
         <Button
-            href={installed ? "/#sites" : destination}
+            href={installed ? "/sites" : destination}
             size={placement === "nav" ? "sm" : "lg"}
             icon={hero ? (installed ? LuGlobe : LuDownload) : undefined}
             className={placement === "menu" ? "w-full" : ""}

@@ -29,7 +29,7 @@ export const COMPARISON_ROWS = [
 ];
 
 export const CHOOSE_ANIKEHAI = [
-    "You only need anime and want zero-config setup.",
+    "You want to share anime activity from your browser.",
     "You want Rich Presence from an Android browser.",
     "You want to hide your anime activity or show a private session.",
 ];

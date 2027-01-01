@@ -6,6 +6,8 @@ export interface Site {
     domains: string[];
     /** Primary domain, `domains[0]`. */
     domain: string;
-    /** Listed first in "Other supported sites" on every site page. */
+    /** Where to check the current episode when playback changes. */
+    reader?: "address" | "selection" | "heading" | "season";
+    /** Fill remaining related links after neighbors and similar readers. */
     featured?: boolean;
 }

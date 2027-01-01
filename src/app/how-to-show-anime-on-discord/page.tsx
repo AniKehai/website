@@ -42,8 +42,10 @@ export default function Guide() {
                         link your Discord account and play an episode on a
                         supported site. Discord Rich Presence can then show the
                         series, episode and playback progress on your profile.
-                        You don’t need to type a new custom status for each
-                        episode.
+                        <Link className={link} href="/guides/anime-discord-rpc">
+                            See how anime RPC works without a desktop app
+                        </Link>
+                        .
                     </p>
                 </header>
                 <section className="flex flex-col gap-3">
@@ -80,7 +82,7 @@ export default function Guide() {
                     </CardTitle>
                     <p>
                         Open a player on a{" "}
-                        <Link className={link} href="/#sites">
+                        <Link className={link} href="/sites">
                             supported anime site
                         </Link>
                         . A series listing alone won’t start playback. Once the
