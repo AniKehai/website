@@ -9,6 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const paths = [
         "/",
         guidePath,
+        "/guides/anime-discord-rpc",
+        "/compare/malsync",
         "/sites",
         "/about",
         "/compare/premid",

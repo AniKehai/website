@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OtherBrowsers } from "@/features/install/OtherBrowsers";
 import { episodeChecks } from "@/features/sites/detectionTips";
 import { EpisodePreview } from "@/features/sites/EpisodePreview";
 import { SiteBadge } from "@/features/sites/SiteBadge";
@@ -69,6 +70,10 @@ export const SiteDetails = ({ site }: { site: Site }) => {
                     </li>
                 </ol>
             </Card>
+            <section className="flex flex-col gap-3 lg:col-span-12">
+                <CardTitle>Choose the browser you use for {name}</CardTitle>
+                <OtherBrowsers />
+            </section>
             {check && (
                 <section className="grid items-center gap-5 lg:col-span-12 sm:grid-cols-2">
                     <div className="flex flex-col gap-3">
