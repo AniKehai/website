@@ -9,7 +9,7 @@ import { guidePath } from "@/shared/seo/metadata";
 
 export const getNavLinks = (siteCount: number) => [
     { href: "/", label: "Home" },
-    { href: "/#sites", label: `Supported Sites (${siteCount})` },
+    { href: "/sites", label: `Supported Sites (${siteCount})` },
     { href: "/troubleshooting", label: "Troubleshooting" },
     { href: "/changelog", label: "Changelog" },
     { href: "/about", label: "About" },
@@ -35,6 +35,7 @@ export const getFooterColumns = (version: string | null) => [
     {
         title: "Project",
         links: [
+            { label: "Supported sites", href: "/sites" },
             { label: "Changelog", href: "/changelog" },
             { label: "Privacy", href: "/privacy" },
             { label: "PreMiD alternative", href: "/compare/premid" },

@@ -80,7 +80,7 @@ export default function Guide() {
                     </CardTitle>
                     <p>
                         Open a player on a{" "}
-                        <Link className={link} href="/#sites">
+                        <Link className={link} href="/sites">
                             supported anime site
                         </Link>
                         . A series listing alone won’t start playback. Once the
