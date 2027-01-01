@@ -19,6 +19,22 @@ This repository contains the source code for the official **AniKehai** website. 
 - Explore supported anime streaming platforms with direct links and favicons.
 - Inspect a live interactive Discord profile card simulation demonstrating real-time playback and pause states.
 
+## Production URLs
+
+The canonical host for the sitemap, page metadata and Discord callback is
+`anikehai.app`. To migrate from the old redirect to `www` without a loop,
+
+1. In Vercel, assign `anikehai.app` to production and remove its redirect to
+   `www`. Confirm that `https://anikehai.app/auth` and the homepage return 200
+   directly. Keep the Discord callback URI unchanged.
+2. Point `www.anikehai.app` and `anikehai.vercel.app` at the project. Remove
+   platform redirects to `www`. Set `ANIKEHAI_APEX_PRIMARY=1` for the production
+   build and redeploy. This enables 308 redirects for just those two aliases.
+   Leave preview, API and tiers hosts independent.
+3. Check that `https://www.anikehai.app/auth?code=test&state=example` redirects
+   to the same path and query on the apex. Verify extension sign-in and submit
+   `https://anikehai.app/sitemap.xml` to Search Console.
+
 ## License
 
 Distributed under the [MIT License](https://github.com/AniKehai/extension/blob/main/LICENSE).
