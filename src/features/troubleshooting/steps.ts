@@ -8,7 +8,7 @@ export const TROUBLESHOOTING_STEPS = [
     },
     {
         title: "2. Play an episode on a supported site",
-        body: `AniKehai only updates while an episode is playing on a supported domain. [Check supported sites](/sites).`,
+        body: `Check the exact domain in the [site directory](/sites). Open an episode and compare the **Now** tab with the player. On [AnimeSuge](/sites/anisuge), look for the episode in the address. On [AnimeUnity](/sites/animeunity), check the browser tab title.`,
     },
     {
         title: "3. Turn on Discord’s “Share your activity” setting",
@@ -19,7 +19,11 @@ export const TROUBLESHOOTING_STEPS = [
         body: "Turn off **Hide Activity** to share your status. If the title is private, check **Go Incognito**. To show episode names, enable **Show Episode Title**.",
     },
     {
-        title: "5. Use a supported browser",
+        title: "5. Check the episode after autoplay",
+        body: "If Discord shows the previous episode, compare the [HiAnime server notice](/sites/hianime), [Miruro watch page](/sites/miruro) or [AnimePahe episode menu](/sites/animepahe) with **Now**. Reselect the episode and resume playback.",
+    },
+    {
+        title: "6. Use a supported browser",
         body: "On desktop, use Chrome, Brave, Opera, Vivaldi, Firefox or Edge. On [Android](/install/android), try Firefox or check availability in Edge. Chrome for Android, Safari and iOS are unsupported.",
     },
 ];

@@ -22,7 +22,7 @@ export async function generateMetadata({
     const title =
         browser === "android"
             ? "How to show anime on Discord on Android"
-            : `AniKehai for ${target.label} – Anime Discord Rich Presence`;
+            : `Anime Discord RPC Extension for ${target.label}`;
     return pageMetadata(`/install/${target.id}`, title, target.description);
 }
 

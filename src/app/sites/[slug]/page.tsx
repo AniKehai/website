@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SITES } from "@/features/sites/catalog";
+import { episodeChecks } from "@/features/sites/detectionTips";
 import { getSiteSlug } from "@/features/sites/helpers";
 import { RelatedSites } from "@/features/sites/RelatedSites";
 import { SiteDetails } from "@/features/sites/SiteDetails";
@@ -22,10 +23,11 @@ export async function generateMetadata({
     const site = (await getSites()).find((s) => s.key === slug);
     if (!site) return {};
 
+    const check = episodeChecks[site.key];
     return pageMetadata(
-        `/sites/${encodeURIComponent(site.key)}`,
-        `Discord Status for ${site.name}`,
-        `Show your anime and episode from ${site.domain} on Discord with AniKehai Rich Presence. Set up ${site.name}, check supported domains and fix detection issues.`,
+        `/sites/${getSiteSlug(site)}`,
+        `${site.name} Discord Rich Presence (RPC)`,
+        `Show ${site.name} on Discord with AniKehai. Set up ${site.domain} and check episode detection. ${check?.question ?? "See supported domains and setup tips."}`,
     );
 }
 

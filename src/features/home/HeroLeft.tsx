@@ -17,8 +17,8 @@ export const HeroLeft = () => {
 
             <p className="max-w-xl text-[17px] leading-6.5 tracking-[-0.1px] text-on-surface-variant">
                 AniKehai turns your active anime tab into a live Discord Rich
-                Presence with cover art, episode titles, and real-time progress.
-                It runs in your browser.{" "}
+                Presence (RPC) with cover art, episode titles and real-time
+                progress. It runs in your browser.{" "}
                 <Link
                     className="text-primary underline underline-offset-4"
                     href={guidePath}

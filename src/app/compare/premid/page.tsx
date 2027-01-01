@@ -7,7 +7,7 @@ import { Container } from "@/shared/ui/Section";
 
 export const metadata: Metadata = pageMetadata(
     "/compare/premid",
-    "AniKehai vs PreMiD for anime on Discord",
+    "AniKehai vs PreMiD – Anime Discord RPC alternatives",
     "Compare setup, browser support and anime playback features to decide which Discord Rich Presence tool fits how you watch.",
 );
 
